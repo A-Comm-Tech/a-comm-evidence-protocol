@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   SPDX-License-Identifier: Apache-2.0
-  Copyright 2025-2026 A-Comm Technologies, Inc. Licensed under the Apache License, Version 2.0.
+  Copyright 2025-2026 A-Comm Inc. Licensed under the Apache License, Version 2.0.
   See the LICENSE and NOTICE files in this repository.
 -->
 <html lang="en">
@@ -9,26 +9,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>A-Comm Evidence Protocol (AEP) — Specification v1.0.3-rc.2 (Draft)</title>
-
-  <meta name="description" content="The open, Apache-2.0 evidence standard for agentic commerce: a tamper-evident hash chain of transaction artifacts with dispute-grade export. Draft v1.0.3-rc.2 — public comment period July 13 – August 14, 2026." />
-  <link rel="canonical" href="https://aep.a-comm.ai/v1.0.3-rc.2" />
-
-  <!-- Open Graph -->
-  <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="A-Comm Evidence Protocol" />
-  <meta property="og:title" content="A-Comm Evidence Protocol (AEP) — Public Comment Draft" />
-  <meta property="og:description" content="The open evidence standard for agentic commerce. Draft v1.0.3-rc.2 is open for ecosystem comment through August 14, 2026 — payment networks, issuers, acquirers, PSPs, merchants, and agent platforms welcome." />
-  <meta property="og:url" content="https://aep.a-comm.ai/v1.0.3-rc.2" />
-  <meta property="og:image" content="https://aep.a-comm.ai/og-aep.png" />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
-
-  <!-- Twitter -->
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="A-Comm Evidence Protocol (AEP) — Public Comment Draft" />
-  <meta name="twitter:description" content="The open evidence standard for agentic commerce. Draft v1.0.3-rc.2 is open for comment through August 14, 2026." />
-  <meta name="twitter:image" content="https://aep.a-comm.ai/og-aep.png" />
-
   <style>
     /* ── Reset & Base ── */
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -650,48 +630,20 @@
       .sidebar { display: none; }
       .main { padding: 24px 20px 60px; }
     }
-    /* ── Public comment banner ── */
-    .comment-banner {
-      background: var(--accent);
-      color: #fff;
-      padding: 12px 20px;
-      text-align: center;
-      font-size: 14px;
-      line-height: 1.5;
-    }
-    .comment-banner strong { font-weight: 700; }
-    .comment-banner a {
-      color: #74c0fc;
-      font-weight: 600;
-      text-decoration: none;
-      margin-left: 14px;
-      white-space: nowrap;
-    }
-    .comment-banner a:hover { text-decoration: underline; }
-    @media (max-width: 720px) {
-      .comment-banner { font-size: 13px; padding: 10px 14px; }
-      .comment-banner a { display: inline-block; margin: 4px 8px 0 8px; }
-    }
   </style>
 </head>
 <body>
 
-<!-- NOTE: this file is the IMMUTABLE rc.2 snapshot for stable section references; do not edit. Original note: this page is the LIVING current draft, published intentionally without an access
-     gate for the open comment round (decision 2026-07-02). The frozen rc.2 snapshot lives
-     at /v1.0.3-rc.2 for stable section references. -->
-
-<div class="comment-banner" role="region" aria-label="Public comment period">
-  <strong>Frozen rc.2 snapshot</strong> &mdash; the living current draft is at <a href="https://aep.a-comm.ai/">aep.a-comm.ai</a>. Public comment period: July 13 &ndash; August 14, 2026.
-  <a href="https://github.com/A-Comm-Tech/a-comm-evidence-protocol/issues/new/choose">Comment on GitHub &rarr;</a>
-  <a href="https://github.com/A-Comm-Tech/a-comm-evidence-protocol/blob/main/COMMENT-ROUND.md">How to comment</a>
-</div>
+<!-- NOTE: the email access-request gate present on aep-spec-full.html has been intentionally
+     REMOVED from this DRAFT page for internal review (the preview deployment is protected by
+     Vercel password protection). RESTORE THE GATE before publishing this page on production. -->
 
 <div class="layout">
 
   <!-- ── Sidebar Navigation ── -->
   <nav class="sidebar" aria-label="Specification navigation">
     <div class="sidebar-header">
-      <div class="sidebar-logo">A-Comm Technologies, Inc.</div>
+      <div class="sidebar-logo">A-Comm Inc.</div>
       <div class="sidebar-title">A-Comm Evidence Protocol</div>
       <div class="sidebar-version">v1.0.3-rc.2 (Draft) — Apache 2.0</div>
     </div>
@@ -796,7 +748,7 @@
       <div class="nav-section-label">Appendices</div>
       <a class="nav-link" href="#appendix-a">A. Glossary</a>
       <a class="nav-link" href="#appendix-b">B. JSON Schema</a>
-      <a class="nav-link" href="#appendix-c">C. PSP Dispute-Evidence Mapping</a>
+      <a class="nav-link" href="#appendix-c">C. Stripe Evidence Mapping</a>
       <a class="nav-link" href="#appendix-d">D. Changelog</a>
     </div>
   </nav>
@@ -813,7 +765,7 @@
         <div class="doc-meta">
           <span class="badge badge-green">v1.0.3-rc.2 (Draft)</span>
           <span class="badge badge-blue">Apache License 2.0</span>
-          <span class="badge badge-gray">Published by A-Comm Technologies, Inc.</span>
+          <span class="badge badge-gray">Published by A-Comm Inc.</span>
           <span class="badge badge-gray">2026-07-02</span>
         </div>
       </div>
@@ -822,7 +774,7 @@
       <section id="abstract" class="section-anchor">
         <h2>Abstract</h2>
         <p>The A-Comm Evidence Protocol (AEP) defines a standard for generating, storing, and verifying cryptographic evidence of agentic commerce transactions. As AI agents increasingly drive product discovery and purchase decisions, merchants and payment processors require a dispute-grade audit trail that can demonstrate the provenance of any transaction — from the AI platform that surfaced the product through to payment authorization and fulfillment.</p>
-        <p>AEP specifies a sequential hash chain of typed artifacts, each immutably linked to its predecessor via SHA-256. The chain spans <strong>eight defined layers</strong>: <strong>discovery, referral, intent, delegation, policy, cart, authorization,</strong> and <strong>fulfillment</strong>. Any insertion, deletion, or modification of an artifact is cryptographically detectable at every subsequent node in the chain. This does not make a chain a complete account of the transaction: an event that was never submitted, or the most recent post-seal artifacts being dropped, is not detectable from the chain alone (see <a href="#s5-completeness">&sect;5, Completeness is not claimed</a>). The protocol is designed to be implementable by any PSP, commerce platform, or merchant independently of A-Comm Technologies, Inc.'s infrastructure, under Apache License 2.0 with explicit Apache &sect;3 patent grant on all claims A-Comm Technologies, Inc. holds in the Necessary Claims for this specification.</p>
+        <p>AEP specifies a sequential hash chain of typed artifacts, each immutably linked to its predecessor via SHA-256. The chain spans <strong>eight defined layers</strong>: <strong>discovery, referral, intent, delegation, policy, cart, authorization,</strong> and <strong>fulfillment</strong>. Any insertion, deletion, or modification of an artifact is cryptographically detectable at every subsequent node in the chain. The protocol is designed to be implementable by any PSP, commerce platform, or merchant independently of A-Comm Inc.'s infrastructure, under Apache License 2.0 with explicit Apache &sect;3 patent grant on all claims A-Comm Inc. holds in the Necessary Claims for this specification.</p>
         <p>v1.0.3 extends the &sect;3.9 delegation wrappers to cover <strong>Skyfire KYA</strong> (agent identity, trust/identity-transport layer) and <strong>Skyfire KYA Pay</strong> (identity-linked payment, settlement layer), and the <strong>Web Bot Auth</strong> wire-identity envelope (Cloudflare / IETF <code>draft-meunier-web-bot-auth-architecture</code>). It adds an optional <code>request_binding</code> primitive — a witness-side observation record binding a bearer credential to the specific HTTP request it accompanied — and promotes <strong>non-card settlement</strong> (stablecoin / account / real-time rails) to first-class in &sect;3.6. The cross-protocol witness now spans every shipping agentic-commerce trust and payment artifact known as of 2026-06-29.</p>
       </section>
 
@@ -833,10 +785,10 @@
           <div class="callout-icon">&#9432;</div>
           <div class="callout-body">
             <strong>Draft Standard — v1.0.3-rc.2 (ecosystem comment round)</strong>
-            This is AEP v1.0.3-rc.2 (Draft), an additive MINOR revision over v1.0.2 under AEP's SemVer policy (&sect;0.2): it adds sub-wrappers and optional fields, all gated by <code>spec_version</code>. v1.0.2 chains remain verifiable under v1.0.2 rules; verifiers MUST gate behavior by <code>spec_version</code> per &sect;2.7. This revision aligns AEP with Skyfire KYA / KYA Pay (<code>draft-skyfire-kyapayprofile-02</code>, 2026-06-20) and Web Bot Auth (<code>draft-meunier-web-bot-auth-architecture-05</code>), in addition to the v1.0.2 protocol set (AP2 v0.2, A2A v1.0.1, UCP 2026-04-08, ACP 2026-04-17, TAP v0, MCP 2025-11-25, x402 v2, Mastercard Verifiable Intent v0.1-draft). The Mastercard VI (&sect;3.9.15) and Visa IC (&sect;3.9.13) wrappers are re-marked <strong style="display:inline;">PROVISIONAL</strong> pending primary-spec confirmation. A v1.1.0 stabilization release is reserved for after this comment round. The <strong style="display:inline;">public comment period for this draft runs July 13 &ndash; August 14, 2026</strong>: feedback and interoperability reports are welcome via the public repository at <a href="https://github.com/A-Comm-Tech/a-comm-evidence-protocol">github.com/A-Comm-Tech/a-comm-evidence-protocol</a> (issues and discussions; see <a href="https://github.com/A-Comm-Tech/a-comm-evidence-protocol/blob/main/COMMENT-ROUND.md">COMMENT-ROUND.md</a> for the process and the public disposition log). This URL always serves the current version of the specification; the immutable rc.2 snapshot for stable section references is at <a href="https://aep.a-comm.ai/v1.0.3-rc.2">aep.a-comm.ai/v1.0.3-rc.2</a>. This specification is published under Apache License 2.0.
+            This is AEP v1.0.3-rc.2 (Draft), an additive MINOR revision over v1.0.2 under AEP's SemVer policy (&sect;0.2): it adds sub-wrappers and optional fields, all gated by <code>spec_version</code>. v1.0.2 chains remain verifiable under v1.0.2 rules; verifiers MUST gate behavior by <code>spec_version</code> per &sect;2.7. This revision aligns AEP with Skyfire KYA / KYA Pay (<code>draft-skyfire-kyapayprofile-02</code>, 2026-06-20) and Web Bot Auth (<code>draft-meunier-web-bot-auth-architecture-05</code>), in addition to the v1.0.2 protocol set (AP2 v0.2, A2A v1.0.1, UCP 2026-04-08, ACP 2026-04-17, TAP v0, MCP 2025-11-25, x402 v2, Mastercard Verifiable Intent v0.1-draft). The Mastercard VI (&sect;3.9.15) and Visa IC (&sect;3.9.13) wrappers are re-marked <strong style="display:inline;">PROVISIONAL</strong> pending primary-spec confirmation. A v1.1.0 stabilization release is reserved for after this comment round. Feedback and interoperability reports are welcome via the public repository at <a href="https://github.com/A-Comm-Tech/aep-spec">github.com/A-Comm-Tech/aep-spec</a> (issues and discussions). This specification is published under Apache License 2.0.
           </div>
         </div>
-        <p>A-Comm Technologies, Inc. maintains the reference implementation. The protocol itself is open and implementable by any party without restriction, royalty, or permission from A-Comm Technologies, Inc.</p>
+        <p>A-Comm Inc. maintains the reference implementation. The protocol itself is open and implementable by any party without restriction, royalty, or permission from A-Comm Inc.</p>
       </section>
 
       <!-- ── License ── -->
@@ -844,17 +796,17 @@
         <h2>License</h2>
 
         <h3>License.1 Apache 2.0</h3>
-        <p>Copyright 2025&ndash;2026 A-Comm Technologies, Inc. Licensed under the Apache License, Version 2.0 (the "License"). You may not use this specification except in compliance with the License. You may obtain a copy of the License at <a href="https://www.apache.org/licenses/LICENSE-2.0">https://www.apache.org/licenses/LICENSE-2.0</a>.</p>
+        <p>Copyright 2025&ndash;2026 A-Comm Inc. Licensed under the Apache License, Version 2.0 (the "License"). You may not use this specification except in compliance with the License. You may obtain a copy of the License at <a href="https://www.apache.org/licenses/LICENSE-2.0">https://www.apache.org/licenses/LICENSE-2.0</a>.</p>
         <p>Unless required by applicable law or agreed to in writing, materials distributed under the License are distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.</p>
 
         <h3>License.2 Patent Grant</h3>
-        <p>A-Comm Technologies, Inc. grants to every implementer of this specification, under the terms of Apache License 2.0 &sect;3 (Grant of Patent License), a perpetual, worldwide, non-exclusive, royalty-free, irrevocable license under any Necessary Claims (as defined in Apache 2.0) that A-Comm Technologies, Inc. owns or controls, to make, have made, use, offer to sell, sell, import, and otherwise transfer implementations of AEP, solely to the extent such implementation conforms to the normative requirements of this specification. This grant covers any provisional or issued patent A-Comm Technologies, Inc. has filed or may file that reads on the AEP wire format, hash-chain construction, signal classification, or evidence-tier ranking.</p>
+        <p>A-Comm Inc. grants to every implementer of this specification, under the terms of Apache License 2.0 &sect;3 (Grant of Patent License), a perpetual, worldwide, non-exclusive, royalty-free, irrevocable license under any Necessary Claims (as defined in Apache 2.0) that A-Comm Inc. owns or controls, to make, have made, use, offer to sell, sell, import, and otherwise transfer implementations of AEP, solely to the extent such implementation conforms to the normative requirements of this specification. This grant covers any provisional or issued patent A-Comm Inc. has filed or may file that reads on the AEP wire format, hash-chain construction, signal classification, or evidence-tier ranking.</p>
 
         <h3>License.3 Contributions</h3>
         <p>Contributions to the AEP specification are accepted under the terms of the Apache License 2.0 &sect;5 (Submission of Contributions). All Contributors MUST sign off on their commits using a Developer Certificate of Origin (DCO) style sign-off (<code>Signed-off-by: Name &lt;email&gt;</code>); pull requests without a DCO sign-off MUST NOT be merged. Substantive normative contributions SHOULD be discussed in a public issue or discussion thread before submission.</p>
 
         <h3>License.4 Trademarks</h3>
-        <p>The protocol name "A-Comm Evidence Protocol" and the abbreviation "AEP" are generic identifiers for this specification and its conformant implementations and are NOT trademarked by A-Comm Technologies, Inc. "A-Comm", "A-Comm Technologies, Inc.", "Vault" (when used in the context of A-Comm's reference implementation), and the A-Comm logo are trademarks of A-Comm Technologies, Inc. Use of these marks in connection with conformant AEP implementations is permitted only as factual references (e.g., "this implementation interoperates with A-Comm Vault") and not as endorsements of unrelated products or services.</p>
+        <p>The protocol name "A-Comm Evidence Protocol" and the abbreviation "AEP" are generic identifiers for this specification and its conformant implementations and are NOT trademarked by A-Comm Inc. "A-Comm", "A-Comm Inc.", "Vault" (when used in the context of A-Comm's reference implementation), and the A-Comm logo are trademarks of A-Comm Inc. Use of these marks in connection with conformant AEP implementations is permitted only as factual references (e.g., "this implementation interoperates with A-Comm Vault") and not as endorsements of unrelated products or services.</p>
       </section>
 
       <!-- ── 0.1 Terminology and Conformance ── -->
@@ -866,20 +818,14 @@
 
         <h4>Defined Roles</h4>
         <ul>
-          <li><strong>Implementer</strong> — any party that produces conformant AEP chains, exports conformant DisputeBundles, or verifies conformant AEP chains, regardless of whether that party uses the A-Comm Technologies, Inc. reference implementation. Implementers include PSPs, acquirers, commerce platforms, merchants, dispute-management platforms, fraud decisioning systems, and independent verifiers.</li>
+          <li><strong>Implementer</strong> — any party that produces conformant AEP chains, exports conformant DisputeBundles, or verifies conformant AEP chains, regardless of whether that party uses the A-Comm Inc. reference implementation. Implementers include PSPs, acquirers, commerce platforms, merchants, dispute-management platforms, fraud decisioning systems, and independent verifiers.</li>
           <li><strong>Verifier</strong> — an Implementer in the verification role. A Verifier MUST advertise the set of <code>spec_version</code> values it supports (per &sect;0.2) and MUST reject any artifact whose <code>spec_version</code> is not in that set.</li>
           <li><strong>Conformant chain</strong> — a transaction chain whose every artifact satisfies the requirements of &sect;2, &sect;3, &sect;4, and &sect;3.9 for the declared <code>spec_version</code>.</li>
           <li><strong>Conformant exporter</strong> — an Implementer that produces DisputeBundles satisfying &sect;6 for the declared <code>spec_version</code>.</li>
         </ul>
 
-        <h4>Conformance Claims <span class="badge badge-blue" style="font-size:11px;margin-left:6px;">NEW in v1.0.3</span></h4>
-        <p>An Implementer states its conformance as one or more of four separate claims: <strong>core-chain producer</strong> (it produces conformant chains), <strong>exporter</strong> (it is a conformant exporter), <strong>Evidence Custodian</strong> (it holds the raw plane under &sect;8.2.1), and <strong>network renderer</strong> (it implements a &sect;6.4 renderer profile). Core-chain conformance does not require an Implementer to operate the raw plane or serve as an Evidence Custodian. An Implementer MUST satisfy &sect;8.2.1 when it claims the Evidence Custodian role, and MUST have the required raw-plane values when it claims a &sect;6.4 renderer profile. A conformant exporter that does not claim those profiles MAY omit optional raw-plane-backed members. Absence of the raw plane does not affect cryptographic chain validity or reduced-profile completeness (&sect;8.6), but the capabilities an Implementer does not claim MUST be disclosed rather than implied.</p>
-
         <h4>Normative Reference Style</h4>
         <p>When this specification cites a numeric clause (e.g., "&sect;3.9.11 rule 4"), the cited clause is normative unless the surrounding prose marks it as informative ("e.g.," "Note:," "Rationale:"). When this specification references an external normative document (RFC, EIP, CAIP, ISO, EMVCo), the referenced document is incorporated by reference at the version published as of this specification's publication date.</p>
-
-        <h4>Encodings</h4>
-        <p><code>base64url</code> means the URL-safe encoding without trailing <code>=</code> padding (<a href="https://datatracker.ietf.org/doc/html/rfc7515#section-2">RFC 7515</a>).</p>
       </section>
 
       <!-- ── 0.2 Versioning Policy ── -->
@@ -911,7 +857,7 @@
         </ol>
 
         <h4>Backward-Compatibility Window</h4>
-        <p>Every published <code>spec_version</code> MUST remain verifiable for at least <strong>24 months</strong> after the next MAJOR is released. Maintainers of A-Comm Technologies, Inc.'s reference implementation MUST publish a tagged release of the verifier per <code>spec_version</code> and keep the tagged verifier available at <a href="https://github.com/A-Comm-Tech/a-comm-evidence-protocol/releases">github.com/A-Comm-Tech/a-comm-evidence-protocol/releases</a> for at least the backward-compat window.</p>
+        <p>Every published <code>spec_version</code> MUST remain verifiable for at least <strong>24 months</strong> after the next MAJOR is released. Maintainers of A-Comm Inc.'s reference implementation MUST publish a tagged release of the verifier per <code>spec_version</code> and keep the tagged verifier available at <a href="https://github.com/A-Comm-Tech/aep-spec/releases">github.com/A-Comm-Tech/aep-spec/releases</a> for at least the backward-compat window.</p>
 
         <h4>Pre-SemVer History</h4>
         <p>The v1.0.1 "+ / ++ / +++" suffixes used between 2026-03-31 and 2026-04-23 (see Appendix D footnote) are NOT SemVer-conformant and are preserved in the changelog for historical reference only. From v1.0.2 forward, suffix-style versioning is deprecated; pre-release identifiers MUST use SemVer <code>-rc.N</code> or <code>-alpha.N</code> syntax (e.g., <code>v1.1.0-rc.1</code>).</p>
@@ -927,7 +873,7 @@
 
         <section id="s1-1">
           <h3>1.1 Problem Statement</h3>
-          <p>AI-mediated commerce is growing rapidly. Consumers increasingly discover and purchase products through AI chat interfaces where product recommendations drive real transactions. This creates a new class of dispute risk:</p>
+          <p>AI-mediated commerce is growing rapidly. Consumers increasingly discover and purchase products through AI chat interfaces — ChatGPT, Google Gemini, Perplexity, Microsoft Copilot — where product recommendations drive real transactions. This creates a new class of dispute risk:</p>
           <ul>
             <li>The consumer interacted with an AI agent, not a human or traditional web UI</li>
             <li>No browser-native referrer chain is reliable across AI platforms</li>
@@ -943,11 +889,11 @@
           <h3>1.2 Design Goals</h3>
           <ul>
             <li><strong>Tamper-evident:</strong> Any modification to any artifact in the chain is detectable at all subsequent nodes without requiring a trusted third party.</li>
-            <li><strong>Dispute-grade:</strong> The evidence bundle maps directly to PSP and card-network representment evidence fields.</li>
+            <li><strong>Dispute-grade:</strong> The evidence bundle maps directly to Stripe, Adyen, and card network representment evidence fields.</li>
             <li><strong>PII-minimal:</strong> Consumer identifiers are pseudonymized. No raw card data, no PAN, no personal identifiers in any artifact payload.</li>
-            <li><strong>Platform-agnostic:</strong> Works across any commerce platform and any PSP.</li>
-            <li><strong>Open:</strong> Apache 2.0. Any implementation can generate and verify AEP chains without dependency on A-Comm Technologies, Inc.</li>
-            <li><strong>Attribution-aware:</strong> Records the inbound AI referral when a consumer arrives from an AI surface, plus an optional AI-platform citation attestation when the platform itself reports it. AEP asserts no visibility into the AI surface.</li>
+            <li><strong>Platform-agnostic:</strong> Works across Shopify, WooCommerce, BigCommerce, Magento, and any PSP.</li>
+            <li><strong>Open:</strong> Apache 2.0. Any implementation can generate and verify AEP chains without dependency on A-Comm Inc.</li>
+            <li><strong>Attribution-aware:</strong> Bridges AI platform citation events (ChatGPT, Gemini, Perplexity, Copilot) into the cryptographic chain as a first-class artifact type.</li>
             <li><strong>Cross-protocol witness:</strong> An AEP chain is the only evidence artifact that records <em>which</em> protocol(s) carried a given transaction. No competing protocol produces this cross-protocol interoperability record on its own.</li>
             <li><strong>Open/Closed mandate-aware:</strong> Evidence captures the open-mandate vs closed-mandate distinction across AP2 (<code>mandate.checkout.open.1</code> vs <code>mandate.checkout.1</code>) and Mastercard VI (<code>kb-sd-jwt</code> vs <code>kb-sd-jwt+kb</code>). An autonomous-mode agent-signed-only transaction is materially weaker evidence than a user-signed-at-checkout transaction and is explicitly tier-distinguished in &sect;3.9.12.</li>
             <li><strong>Cryptographic binding over semantic matching:</strong> Cart&harr;payment integrity is verified by hash equivalence (<code>checkout_hash</code> == <code>transaction_id</code>), not by semantic field comparison. Implementations MUST NOT depend on item-name normalization or amount-range tolerances for binding integrity.</li>
@@ -974,10 +920,10 @@
               <div class="artifact-card-title">Discovery <span class="badge badge-blue" style="font-size:11px;margin-left:8px;">ai_referral types only</span></div>
             </div>
             <div class="artifact-card-body">
-              <p>An <strong>optional, platform-attested</strong> record of a product citation inside an AI surface. It can be populated <strong>only when the AI platform itself reports the citation</strong> — AEP has no visibility into what happens inside an AI chat surface, so a merchant cannot observe or reconstruct it, and <strong>most chains carry no Discovery artifact</strong>. The observable inbound signal is the Referral artifact (&sect;3.2). Records the cited product URL and the attribution method used to link the AI referral to the inbound session; it never records the consumer's raw query.</p>
+              <p>Captures the AI platform citation event — the moment a product was surfaced in a ChatGPT, Gemini, Perplexity, or Copilot response. Records the platform, the consumer's query, the product URL cited, and the attribution method used to link the AI citation to the inbound session.</p>
               <ul>
-                <li>Actor type: <code>agent</code> (AI platform, self-reported) — populated only when the platform attests the citation</li>
-                <li>Key payload fields: <code>platform</code>, <code>product_url_cited</code>, <code>attribution_method</code>, <code>attribution_confidence</code>, <code>citation_position</code> (optional) — no raw query</li>
+                <li>Actor type: <code>agent</code> (AI platform) or <code>merchant</code> (tracked link)</li>
+                <li>Key payload fields: <code>platform</code>, <code>query</code>, <code>referral_url</code>, <code>citation_position</code>, <code>attribution_method</code></li>
               </ul>
             </div>
           </div>
@@ -1048,7 +994,7 @@
               <div class="artifact-card-title">Authorization <span class="badge badge-orange" style="font-size:11px;margin-left:8px;">Seal Point</span></div>
             </div>
             <div class="artifact-card-body">
-              <p>Records the PSP payment authorization result. The <code>current_hash</code> of this artifact becomes the <code>sealed_bundle_hash</code> — the immutable seal of the transaction. Post-seal, only the post-seal artifact types listed in &sect;2.5 may be appended.</p>
+              <p>Records the PSP payment authorization result. The <code>current_hash</code> of this artifact becomes the <code>sealed_bundle_hash</code> — the immutable seal of the transaction. Post-seal, only fulfillment artifacts may be appended.</p>
               <ul>
                 <li>Actor type: <code>psp</code></li>
                 <li>Key payload fields: <code>payment_method_token</code> (never raw card data), <code>psp</code>, <code>authorization_code</code>, <code>amount_authorized</code>, <code>currency</code></li>
@@ -1074,7 +1020,7 @@
             <div class="callout-icon">&#9432;</div>
             <div class="callout-body">
               <strong>Editorial note — layer count</strong>
-              v1.0.1 described seven layers and listed <code>delegation</code> only inside &sect;3.9 prose; the artifact-type enum in Appendix B omitted it. v1.0.2 promotes <code>delegation</code> to a first-class layer in the journey.
+              v1.0.1 described seven layers and listed <code>delegation</code> only inside &sect;3.9 prose; the artifact-type enum in Appendix B omitted it. v1.0.2 promotes <code>delegation</code> to a first-class layer in the journey, consistent with the reference implementation (<code>acls-core/vault/integrity/artifact-hash.ts:85-95</code>).
             </div>
           </div>
         </section>
@@ -1097,7 +1043,7 @@
               <tbody>
                 <tr>
                   <td><code>ai_referral_agent_session</code></td>
-                  <td>External AI surface</td>
+                  <td>External AI (ChatGPT, Gemini, etc.)</td>
                   <td>Merchant voice/chat agent</td>
                   <td><strong>8</strong></td>
                   <td>All layers present including delegation. Full discovery + referral + agent interaction trail.</td>
@@ -1105,7 +1051,7 @@
                 <tr>
                   <td><code>ai_referral_standard_checkout</code></td>
                   <td>External AI referral</td>
-                  <td>Standard storefront checkout (any commerce platform)</td>
+                  <td>Standard storefront checkout (Shopify, WooCommerce, etc.)</td>
                   <td><strong>7</strong></td>
                   <td>Delegation present; cart and auth sourced from platform webhook.</td>
                 </tr>
@@ -1131,7 +1077,7 @@
             <div class="callout-icon">&#10003;</div>
             <div class="callout-body">
               <strong>Chain completeness check</strong>
-              Verification implementations MUST compute <code>chain_complete</code> by the layer rule in &sect;5: <code>chain_complete</code> is true when every layer expected for the transaction type is present at least once, counting only artifacts whose hash and signature checks pass (<code>requiredLayers(transaction_type, delegationPresent)</code>, Appendix B). The Expected Artifacts column is a minimum, not an exact count: it is the number of artifacts when each layer of the type, including optional discovery, appears once. Discovery is optional on every transaction type and is never an expected layer (&sect;3.1). <code>delegationPresent</code> is whether the chain contains a delegation artifact; for a type whose row includes delegation, the column count is one lower when the chain contains none (&sect;3.9.2). <code>ai_referral_standard_checkout</code>, whose layers this version does not list, is handled as stated in &sect;5. Repeat fulfillment artifacts, post-seal <code>refund</code> artifacts (&sect;3.10) and annotation/rebuttal records (&sect;6.5) do not affect <code>chain_complete</code>. A chain missing an expected layer is marked <code>chain_complete: false</code> but remains valid if all present artifacts verify correctly. Under the Minimal Merchant Profile (&sect;8.6), expected layers apply only to the Full profile.
+              Verification implementations MUST check <code>total_artifacts == expectedArtifactCount(transaction_type)</code> per &sect;5 and Appendix B. Counts are minimums for agent-mediated transactions where a <code>delegation</code> artifact is present; counts may be lower when no agentic protocol is in play AND <code>delegation</code> is omitted per &sect;3.9.2 (<code>protocol == "GENERIC"</code>). The reference implementation's <code>expectedArtifactCount</code> function returns 8/7/6/5 as of v1.0.2. A chain with fewer artifacts than expected is marked <code>chain_complete: false</code> but remains valid if all present artifacts verify correctly. The post-seal <code>refund</code> artifact (&sect;3.10, added in rc.2) does NOT count toward the expected minimum counts. Under the Minimal Merchant Profile (&sect;8.6), expected counts apply only to the Full profile.
             </div>
           </div>
         </section>
@@ -1153,7 +1099,7 @@
                 <tr>
                   <td><strong>AEP (sequential)</strong></td>
                   <td><code>current_hash = SHA256(canonical({...all_fields, previous_hash}))</code></td>
-                  <td>Any insertion, deletion, or mutation is detectable at <em>every subsequent artifact</em>; events never submitted and dropped trailing post-seal artifacts are not (see <a href="#s5-completeness">&sect;5, Completeness is not claimed</a>)</td>
+                  <td>Any insertion, deletion, or mutation is detectable at <em>every subsequent artifact</em></td>
                 </tr>
                 <tr>
                   <td>Reference-pointer model</td>
@@ -1325,7 +1271,7 @@
                 <tr><td><strong>ACP</strong></td><td>OpenAI + Stripe + Meta (TSC)</td><td>Apache 2.0</td><td>commerce-delegation</td><td>pre-shared HMAC by <code>merchant_id</code></td><td>Agent &harr; Merchant</td><td>Checkout session lifecycle + Stripe SPT</td></tr>
                 <tr><td><strong>UCP</strong></td><td>Google + Shopify (Tech Council)</td><td>Apache 2.0</td><td>commerce-delegation</td><td><code>merchant_public_keys_url</code> (JWKS)</td><td>Agent &harr; Merchant</td><td>Canonical checkout intent + RFC 9421 signed exchanges</td></tr>
                 <tr><td><strong>MCP</strong></td><td>modelcontextprotocol.io (SEP-governed)</td><td>MIT</td><td>tool-invocation</td><td>OAuth <code>iss</code>/<code>kid</code> (RFC 8707)</td><td>Agent &harr; Tool Server</td><td>Tool invocation (call + result + receipt)</td></tr>
-                <tr><td><strong>x402</strong></td><td>Linux Foundation (x402 Foundation TSC)</td><td>Apache 2.0</td><td>settlement</td><td><code>payer</code> (EIP-712 recovered; &sect;3.9.11 rule 7 scope only)</td><td>Agent &harr; Merchant / PSP</td><td>HTTP-native payment + on-chain settlement proof</td></tr>
+                <tr><td><strong>x402</strong></td><td>Linux Foundation (x402 Foundation TSC)</td><td>Apache 2.0</td><td>settlement</td><td><code>facilitator_signer</code> (EIP-712 recovered)</td><td>Agent &harr; Merchant / PSP</td><td>HTTP-native payment + on-chain settlement proof</td></tr>
                 <tr><td><strong>A2A</strong></td><td>Linux Foundation (TSC)</td><td>Apache 2.0</td><td>identity-transport (carrier)</td><td><code>a2a_jwks_url</code> (signed Agent Card)</td><td>Agent &harr; Agent (upstream)</td><td>Agent-to-agent coordination metadata + extension URIs</td></tr>
                 <tr><td><strong>SKYFIRE_KYA</strong> <span class="badge badge-blue" style="font-size:10px;">NEW v1.0.3</span></td><td>Skyfire (centralized issuer)</td><td>Open spec (v1.0 unreleased); IETF I-D</td><td>identity-transport + settlement</td><td>issuer JWKS per the profile's issuer-discovery rules (<code>iss</code>+<code>kid</code>; non-normative example: <code>app.skyfire.xyz/.well-known/jwks.json</code>)</td><td>Agent &harr; Merchant</td><td>ES256 JWT agent-identity credential (<code>kya+jwt</code>) and/or payment token (<code>pay</code>/<code>kya-pay</code>; <code>sti</code> = card token or USDC) — one protocol, two payload facets (&sect;3.9.16 / &sect;3.9.17)</td></tr>
                 <tr><td><strong>WEB_BOT_AUTH</strong> <span class="badge badge-blue" style="font-size:10px;">NEW v1.0.3</span></td><td>Cloudflare + Google (IETF individual I-D)</td><td>Open draft</td><td>identity-transport (wire)</td><td>signature directory (<code>/.well-known/http-message-signatures-directory</code>) / <code>Signature-Agent</code></td><td>Agent &harr; Merchant</td><td>RFC 9421 per-request agent-identity signature</td></tr>
@@ -1354,7 +1300,7 @@
 
         <section id="s2-7">
           <h3>2.7 Cross-Artifact Required Fields</h3>
-          <p>The following fields MUST appear on every artifact in every chain, regardless of type. They establish chain identity, scoping, and deterministic ordering. The last column states where a verifier reads each field. The chain-level fields (<code>chain_id</code>, <code>merchant_id</code>, <code>session_id_hash</code>, <code>spec_version</code>) MUST appear inside the hashed <code>metadata</code> of every artifact (&sect;4.1) in a chain whose <code>spec_version</code> is 1.0.3 or later, so they are covered by that artifact's <code>current_hash</code> and <code>server_signature</code>. For a chain whose <code>spec_version</code> is earlier than 1.0.3, including <code>aep-1.0.3-rc.2</code> (a pre-release of 1.0.3 under SemVer, &sect;0.2), verifiers MUST accept chain-level fields carried at the bundle level or only partly inside <code>metadata</code>, as those versions allowed.</p>
+          <p>The following fields MUST appear on every artifact in every chain, regardless of type. They establish chain identity, scoping, and deterministic ordering. Implementations MAY carry the chain-level fields (<code>chain_id</code>, <code>merchant_id</code>, <code>session_id_hash</code>, <code>spec_version</code>) at the bundle level rather than duplicating them per artifact. The chain-level fields MUST appear on every artifact record (or at the bundle level) and are integrity-protected by the chain seal (&sect;2.5) and the bundle signature (&sect;4.3) — but they are NOT part of the per-artifact hash input, which is defined solely by &sect;4.1 and Appendix B.</p>
 
           <div class="table-wrap">
             <table>
@@ -1363,7 +1309,7 @@
                   <th>Field</th>
                   <th>Type</th>
                   <th>Description</th>
-                  <th>Where it lives</th>
+                  <th>Scope</th>
                 </tr>
               </thead>
               <tbody>
@@ -1371,70 +1317,73 @@
                   <td><code>chain_id</code></td>
                   <td>string (UUID)</td>
                   <td>Globally unique identifier for the transaction chain this artifact belongs to.</td>
-                  <td>hash input, <code>metadata</code> (&sect;4.1)</td>
+                  <td>Chain-level</td>
                 </tr>
                 <tr>
                   <td><code>merchant_id</code></td>
                   <td>string</td>
                   <td>The merchant whose chain this is. All verification MUST scope queries by this value — a bundle referencing a merchant_id the verifier does not recognize MUST be rejected.</td>
-                  <td>hash input, <code>metadata</code> (&sect;4.1)</td>
+                  <td>Chain-level</td>
                 </tr>
                 <tr>
                   <td><code>session_id_hash</code></td>
                   <td>string <code>sha256:...</code></td>
                   <td>HMAC-SHA256 of the internal session token with a per-merchant server-side salt. Never the raw token.</td>
-                  <td>hash input, <code>metadata</code> (&sect;4.1)</td>
+                  <td>Chain-level</td>
                 </tr>
                 <tr>
                   <td><code>spec_version</code></td>
                   <td>string</td>
                   <td>AEP specification version the artifact conforms to (e.g. <code>aep-1.0.3</code>). Verifiers MUST refuse to verify a chain whose <code>spec_version</code> they do not support.</td>
-                  <td>hash input, <code>metadata</code> (&sect;4.1)</td>
+                  <td>Chain-level</td>
                 </tr>
                 <tr>
-                  <td><code>sequence_number</code></td>
+                  <td><code>seq</code></td>
                   <td>integer ≥ 1</td>
-                  <td>Sequential position of this artifact in the chain. It is not one of the hash-input fields; position is committed through <code>previous_hash</code>.</td>
-                  <td>artifact record</td>
+                  <td>Sequential position of this artifact in the chain.</td>
+                  <td>Per-artifact</td>
                 </tr>
                 <tr>
-                  <td><code>artifact_type</code></td>
+                  <td><code>type</code></td>
                   <td>string (enum)</td>
                   <td>Artifact type (<code>discovery | referral | intent | delegation | policy | cart | authorization | fulfillment | refund</code>). <code>refund</code> added in rc.2 (&sect;3.10; post-seal).</td>
-                  <td>hash input (&sect;4.1)</td>
+                  <td>Per-artifact</td>
                 </tr>
                 <tr>
-                  <td><code>actor_type</code></td>
+                  <td><code>actor</code></td>
                   <td>string (enum)</td>
                   <td>The party whose action this artifact records. The enum comprises the actor types defined in &sect;2.4, including <code>credentials_provider</code> (added v1.0.2) and <code>identity_verifier</code> (added v1.0.3).</td>
-                  <td>hash input (&sect;4.1)</td>
+                  <td>Per-artifact</td>
                 </tr>
                 <tr>
-                  <td colspan="4">The signing actors for each artifact type are stated in that type's section (&sect;3.2 onward; &sect;3.9.3 for delegation). This version defines no <code>signing_actor</code> field.</td>
+                  <td><code>signing_actor</code></td>
+                  <td>string (enum)</td>
+                  <td>The party (or combined parties) that cryptographically signed the artifact. May differ from <code>actor</code> — e.g. a user-initiated referral is signed by the merchant's server.</td>
+                  <td>Per-artifact</td>
                 </tr>
                 <tr>
                   <td><code>captured_at</code></td>
                   <td>string (ISO 8601 UTC)</td>
-                  <td>When the artifact was captured. <code>captured_at</code> is the top-level <code>payload.captured_at</code>. It MUST be monotonically non-decreasing in <code>sequence_number</code> order.</td>
-                  <td>hash input, top level of <code>payload</code></td>
+                  <td>When the artifact was captured. MUST be monotonically non-decreasing across the chain.</td>
+                  <td>Per-artifact</td>
                 </tr>
                 <tr>
                   <td><code>idempotency_key</code></td>
                   <td>string</td>
                   <td>Stable key used to deduplicate retries of the same logical event. Verifiers MAY use this to detect replay attempts.</td>
-                  <td>hash input, top level of <code>payload</code></td>
+                  <td>Per-artifact payload</td>
                 </tr>
                 <tr>
                   <td><code>previous_hash</code></td>
                   <td>string <code>sha256:...</code></td>
                   <td>SHA-256 of the preceding artifact. <code>null</code> for the genesis artifact.</td>
-                  <td>hash input (&sect;4.1)</td>
+                  <td>Per-artifact (hash chain)</td>
                 </tr>
                 <tr>
                   <td><code>current_hash</code></td>
                   <td>string <code>sha256:...</code></td>
                   <td>SHA-256 of this artifact's canonical JSON (with <code>current_hash</code> itself excluded from the hash input).</td>
-                  <td>artifact record</td>
+                  <td>Per-artifact (hash chain)</td>
                 </tr>
               </tbody>
             </table>
@@ -1507,11 +1456,7 @@
 
           <p><strong>Verification class is recipient-relative for HMAC-derived fields.</strong> HMAC-derived fields (<code>session_id_hash</code>, <code>consumer_ip_hash</code>, <code>query_hash</code>, address hashes) are Deterministic only for verifiers with access to the relevant &sect;2.7 salt; for any verifier without salt access they carry the Asserted class for that verifier.</p>
 
-          <p><strong>Merchant authenticity (NEW in v1.0.3).</strong> Whether a chain's merchant is the merchant it names is classed by the wrappers present, because only some wrappers resolve to a key the merchant controls. Of the key-discovery paths in &sect;3.9.11 rule 1, only UCP (<code>merchant_public_keys_url</code>) resolves to a merchant-controlled key; ACP uses a pre-shared HMAC, AP2 an inline <code>cnf.jwk</code>, and x402 the payer's signature. Merchant authenticity is therefore <strong>Asserted</strong> in any wrapper composition that carries no merchant-controlled key, and <strong>Attested</strong> only where a wrapper that does is present. The class MUST survive export (&sect;6), as above. Neither the &sect;4.3 server signature nor the &sect;2.7 recipient allowlist binds a chain to the merchant's domain, so neither makes merchant authenticity Attested. A passing verification result therefore does not by itself establish merchant authenticity.</p>
-
           <p><strong>Strengthening signals is an implementation goal.</strong> A chain with many Attested and Deterministic fields is evidentiarily stronger than one with many Asserted fields. &sect;3.9.12 defines an evidence strength tier (S/A/B/C/D) derived from the Delegation artifact's signal composition; future AEP revisions MAY extend the tier calculation across the full chain.</p>
-
-          <p><strong>Pre-execution attestation (NEW in v1.0.3).</strong> The class of a &sect;3.9.21 attestation follows who issued it and who anchored it. <code>issuer_relationship</code> <code>self_operated</code> with only a self-controlled anchor is <strong>Asserted</strong>. A verified independent anchor upgrades the temporal-precedence claim to <strong>Attested</strong> even when the issuer is self-operated, because the anchor is the independent party. An <code>independent</code> or <code>psp_operated</code> issuer with a verified anchor is Attested. Any other <code>issuer_relationship</code> is classed as <code>self_operated</code>.</p>
 
           <p>The evidence-strength tier defined in &sect;3.9.12 is a chain-level aggregate of per-field signal classes. A chain whose Delegation artifact carries many Attested fields (cryptographically signed) tiers higher than one whose Delegation artifact relies on Asserted fields (unsigned merchant claims). Tier computation is deterministic and recomputable from any archived chain.</p>
         </section>
@@ -1528,14 +1473,13 @@
 
         <section id="s3-discovery">
           <h3>3.1 Discovery Artifact</h3>
-          <p>The discovery artifact is an <strong>optional, platform-attested</strong> record of the moment an AI platform surfaced a merchant product in a consumer-facing response. It can be populated <strong>only by the AI platform itself</strong> (see the Minimal Platform Profile, &sect;8.7): AEP has no visibility into an AI chat surface, so this artifact cannot be observed or reconstructed by a merchant and is <strong>absent from most chains</strong>. The consumer-observable signal — arrival from an AI surface — is recorded by the Referral artifact (&sect;3.2), not here.</p>
-          <p>Discovery is optional on every transaction type and is never an expected layer. Its absence does not affect <code>chain_complete</code> (&sect;5); when present, it is verified like any other artifact.</p>
+          <p>The discovery artifact bridges the citation monitoring system into the evidence chain. It records the moment an AI platform surfaced a merchant product in a consumer-facing response — before any click, referral, or purchase event.</p>
 
           <div class="callout callout-tip">
             <div class="callout-icon">&#10003;</div>
             <div class="callout-body">
-              <strong>What Discovery adds &mdash; only when the platform participates</strong>
-              When an AI platform attests a citation, a reviewer can trace an AI-mediated transaction back to the platform and product citation that originated the journey. Because this attestation is optional and platform-supplied, the durable, always-present attribution signal is the Referral artifact (&sect;3.2); Discovery enriches it only when the platform participates.
+              <strong>Why discovery matters for disputes</strong>
+              Card network reviewers examining a chargeback on an AI-mediated transaction can trace the chain back to the specific AI platform, query, and product citation that originated the journey. This is the layer that makes agentic commerce disputes provable — not just to the PSP, but to the card network itself.
             </div>
           </div>
 
@@ -1555,11 +1499,12 @@
   "citation_position":      "number — rank in AI response (asserted; only available if agent
                              reports it; OPTIONAL for platform emitters per §8.7)",
 
-  // Optional — coarse query topic, platform-supplied only
-  "query_category":         "string — coarse query-topic enum (e.g. 'electronics',
-                             'apparel'), OPTIONAL and platform-supplied only. The consumer's
-                             raw query is a black box to AEP and is NEVER captured or stored;
-                             there is no raw-query or query-hash field.",
+  // Asserted — the consumer's query (only if agent leaks it; rare)
+  "query_hash":             "string — 'sha256:...' of the query; MUST use the §2.7 HMAC
+                             construction (never a bare unsalted SHA-256); raw query never
+                             stored. Platform emitters SHOULD NOT emit this field (optional)",
+  "query_category":         "string — coarse query-topic enum; alternative to query_hash
+                             for platform emitters (optional)",
 
   // Two-plane device signals (NEW in rc.2 — §8.2.1; SHOULD when available)
   "customer_device_id":          "string — ≥15 chars; clear text in the raw plane (optional)",
@@ -1585,7 +1530,7 @@
 
           <p><strong>Rationale for <code>discovery_source</code>.</strong> The <code>discovery_source</code> block records the <em>catalog protocol</em> that surfaced the product — Klarna Agentic Product Protocol, Google Shopping Feed, Amazon catalog, Shopify, ACP product feed. These are catalog metadata only; they have no handshake, no signatures, no delegation. They are recorded as pre-evidence reference on the discovery artifact, NOT as &sect;3.9 sub-wrappers.</p>
 
-          <p><strong>Purpose limitation (normative; NEW in rc.2).</strong> Recipients of exported bundles MUST NOT aggregate <code>citation_position</code>, <code>query_category</code>, or platform-attribution fields across chains to reconstruct a platform's ranking or citation behavior; such use is non-conformant. <em>Note (informative):</em> the <code>platform</code> enum is expected to move to a registry process maintained independently of this specification.</p>
+          <p><strong>Purpose limitation (normative; NEW in rc.2).</strong> Recipients of exported bundles MUST NOT aggregate <code>citation_position</code>, <code>query_hash</code>, or platform-attribution fields across chains to reconstruct a platform's ranking or citation behavior; such use is non-conformant. <em>Note (informative):</em> the <code>platform</code> enum is expected to move to a registry process maintained independently of this specification.</p>
 
           <h4>AI Platform Coverage</h4>
           <div class="platform-strip">
@@ -1691,7 +1636,7 @@
             <div class="callout-icon">&#9888;</div>
             <div class="callout-body">
               <strong>Migration required — reference implementation only</strong>
-              The Referral payload MUST NOT carry <code>session_token</code>: persisting a raw session token here is a <strong style="display:inline;">credential leak when DisputeBundles are exported to PSPs or card networks</strong>. Session continuity is carried instead by <code>session_id_hash</code> at the chain level (&sect;2.7).
+              Reference implementation <code>payload-schemas.ts:87-100</code> (v1.0.1) still carries <code>session_token</code> in the Referral payload, contradicting the v1.0.1++ spec change. This is a <strong style="display:inline;">credential leak when DisputeBundles are exported to PSPs or card networks</strong> (P1.W#5). Conformant v1.0.2+ implementations MUST migrate the Referral payload to remove <code>session_token</code> before merchant-facing v1.0.2 ship.
             </div>
           </div>
 
@@ -1742,19 +1687,10 @@
   "policy_engine_vendor": "string — e.g. 'a-comm', 'sift', 'kount', 'internal' (required)",
   "policy_version":       "string — e.g. '2026.04.17' (required)",
   "outcome":              "'approved' | 'blocked' | 'escalated' (required)",
-  "escalated":            "boolean (required); equals outcome == 'escalated' (see Escalation target)",
-  "risk_score":           "number 0–100, integer, or null (optional; NEW in v1.0.3: previously required).
-                           Signal class: Attested (model output attested by its producer; see §2.8).
-                           Absent or null when the producer computed no score (see Risk score)",
-  "rules_triggered":      "array of strings — rule identifiers that fired (required, may be empty);
-                           carries no ordering semantics (see Rule ordering)",
-  "deciding_rule":        "string (optional; NEW in v1.0.3): identifier of the rule that produced outcome",
-  "enforcement_result":   "'enforced' | 'observed' | 'overridden' | 'failed_open' | 'failed_closed' |
-                           'not_applicable' (optional; NEW in v1.0.3): descriptive only (see Enforcement result)",
-  "escalation_target":    "'merchant' | 'consumer' (optional; NEW in v1.0.3): absent unless outcome is
-                           'escalated' (see Escalation target)",
-  "auto_generated":       "boolean (optional; NEW in v1.0.3): true only on an artifact generated without
-                           a policy engine evaluation (see Auto-generated policy artifacts)",
+  "escalated":            "boolean (required)",
+  "risk_score":           "number 0–100, integer (required) — signal class: Attested
+                           (model output attested by its producer; see §2.8)",
+  "rules_triggered":      "array of strings — rule identifiers that fired (required, may be empty)",
   "reason":               "string — required if outcome is 'blocked' or 'escalated'",
   "evaluated_at":         "string — ISO 8601 UTC when the policy engine returned (required)",
 
@@ -1763,25 +1699,7 @@
   "idempotency_key":      "string — stable per-decision key (required)"
 }</code></pre>
 
-          <p>Actor type and signing actor: <code>merchant</code>. In pilot deployments without a full policy engine, this artifact is auto-generated by the reference implementation with <code>outcome: "approved"</code>, <code>policy_engine_vendor: "a-comm"</code>, <code>policy_version: "default-v1"</code>, <code>auto_generated: true</code>, no <code>risk_score</code>, and <code>rules_triggered: []</code>.</p>
-
-          <p><strong>Auto-generated policy artifacts (NEW in v1.0.3).</strong> An auto-generated policy artifact, an absent one, and an evaluated one are three different facts, and a recipient MUST be able to tell them apart from the artifact itself rather than from the values of <code>policy_engine_vendor</code> or <code>policy_version</code>. For chains at <code>spec_version</code> 1.0.3 or later, a policy artifact generated without a policy engine evaluation MUST carry <code>auto_generated: true</code>, MUST omit <code>risk_score</code> or set it to <code>null</code>, and MUST NOT carry <code>enforcement_result</code>, <code>deciding_rule</code> or <code>escalation_target</code>. <code>auto_generated</code> MUST NOT be <code>true</code> on an artifact that records an engine evaluation. An auto-generated artifact records that no policy engine evaluated the transaction: its <code>outcome: "approved"</code> is not evidence that any control ran.</p>
-
-          <p><strong>Risk score (NEW in v1.0.3).</strong> <code>risk_score</code> is OPTIONAL and nullable. A producer that computed no score, such as a deterministic rule engine, omits it or sets it to <code>null</code>. For chains at <code>spec_version</code> 1.0.3 or later, a producer MUST NOT emit <code>0</code>, or any other value, in place of a score it did not compute. When present and non-null, the value is a model output attested by its producer (&sect;2.8).</p>
-
-          <p><strong>Rule ordering (NEW in v1.0.3).</strong> <code>rules_triggered</code> carries no ordering semantics. Producers MAY emit its elements in any order, and consumers MUST NOT infer the deciding rule, or any precedence among rules, from array position. Canonicalization (&sect;4.1) fixes the hashed bytes, including element order as emitted; it does not give that order a meaning. A producer that can name the rule that produced <code>outcome</code> MAY record its identifier in the OPTIONAL <code>deciding_rule</code>.</p>
-
-          <p><strong>Enforcement result (NEW in v1.0.3).</strong> <code>enforcement_result</code> is OPTIONAL and descriptive only. It records how the verdict in <code>outcome</code> was applied. It carries no gating semantics and imposes nothing on any authorization or settlement path (&sect;9.2, &sect;9.3). An absent <code>enforcement_result</code> means the artifact does not attest how the verdict was applied, which is different from asserting that it was applied. The value records what decided the outcome; where more than one value applies, the producer MUST use the first that applies in this order: <code>overridden</code>, <code>failed_open</code> / <code>failed_closed</code>, <code>enforced</code>, <code>observed</code>, <code>not_applicable</code>.</p>
-          <ul>
-            <li><code>overridden</code>: an allowlist or emergency switch decided the outcome in place of the rule evaluation. An allowlist that wins over a failed dependency is <code>overridden</code>.</li>
-            <li><code>failed_open</code> / <code>failed_closed</code>: the evaluator, or a dependency it relies on, failed and the configured failure policy decided the outcome. <code>failed_open</code> is permitted only with <code>outcome: "approved"</code>, and <code>failed_closed</code> only with <code>outcome: "blocked"</code>.</li>
-            <li><code>enforced</code>: every applicable rule configured to block was evaluated, and the outcome is the result of that evaluation. With <code>outcome: "approved"</code>, it means that every applicable rule configured to block was evaluated and none blocked. Rules running in observation mode alongside them do not change the value.</li>
-            <li><code>observed</code>: no applicable rule could block; rules were evaluated in observation mode only. Permitted with any <code>outcome</code>. An <code>observed</code> artifact with <code>outcome: "blocked"</code> can legitimately be followed by an Authorization artifact, and that sequence is not by itself a departure from this section.</li>
-            <li><code>not_applicable</code>: a policy engine ran and no rule applied to the operation. Permitted only with <code>outcome: "approved"</code>. It is not used for an auto-generated artifact, on which no engine ran.</li>
-          </ul>
-          <p>The value is the producer's own report of what its engine knew. A degradation the engine itself did not detect still produces <code>enforced</code>: the field surfaces failures the engine can see, not ones it cannot, and is the producer's statement about its own enforcement.</p>
-
-          <p><strong>Escalation target (NEW in v1.0.3).</strong> <code>escalation_target</code> is OPTIONAL and records where the merchant sent an escalation: <code>merchant</code> for approval by a person on the merchant side, or <code>consumer</code> for confirmation requested from the buyer out of band. It MUST be absent unless <code>outcome</code> is <code>escalated</code>. The field is the merchant's statement and is Asserted (&sect;2.8). <code>consumer</code> records routing only and is not evidence that the buyer confirmed; that evidence is the answer to the escalation, not this field. For chains at <code>spec_version</code> 1.0.3 or later, the <code>escalated</code> boolean MUST equal <code>outcome == "escalated"</code>.</p>
+          <p>Actor type and signing actor: <code>merchant</code>. In pilot deployments without a full policy engine, this artifact is auto-generated by the reference implementation with <code>outcome: "approved"</code>, <code>policy_engine_vendor: "a-comm"</code>, <code>policy_version: "default-v1"</code>, <code>risk_score: 0</code>, and <code>rules_triggered: []</code>.</p>
         </section>
 
         <section id="s3-cart">
@@ -1852,14 +1770,14 @@
             <div class="callout-icon">&#9432;</div>
             <div class="callout-body">
               <strong>Reference-implementation note</strong>
-              Cart monetary fields — <code>total</code>, <code>subtotal</code>, <code>shipping</code>, <code>tax</code>, <code>discounts</code>, and <code>items[*].unit_price</code> — MUST be integer minor units, not strings. Verifiers MUST reject Cart payloads whose numeric fields are not integers.
+              Reference implementation <code>payload-schemas.ts</code> (v1.0.1) ships <code>total</code>, <code>subtotal</code>, <code>shipping</code>, <code>tax</code>, <code>discounts</code>, and <code>items[*].unit_price</code> as <code>string</code> (P1.W#2). The v1.0.2+ reference implementation MUST migrate to integer minor units consistent with the spec text. Verifiers MUST reject Cart payloads whose numeric fields are not integers.
             </div>
           </div>
         </section>
 
         <section id="s3-authorization">
           <h3>3.6 Authorization Artifact</h3>
-          <p>Records the PSP authorization result. This artifact is the <strong>seal point</strong>. Its <code>current_hash</code> becomes <code>sealed_bundle_hash</code> on the transaction chain. The fields in this artifact are specifically chosen to map to card-network representment evidence schemas (Visa CE 3.0, Mastercard Second Presentment (First Chargeback cycle) evidence, and PSP dispute-evidence APIs). Mapping profiles are defined in &sect;6 and Appendix C; several network evidence programs require raw-plane values per &sect;8.2.1.</p>
+          <p>Records the PSP authorization result. This artifact is the <strong>seal point</strong>. Its <code>current_hash</code> becomes <code>sealed_bundle_hash</code> on the transaction chain. The fields in this artifact are specifically chosen to map to card-network representment evidence schemas (Visa CE 3.0, Mastercard Second Presentment (First Chargeback cycle) evidence, Stripe Evidence API, Adyen RevenueProtect). Mapping profiles are defined in &sect;6 and Appendix C; several network evidence programs require raw-plane values per &sect;8.2.1.</p>
 
           <div class="callout callout-danger">
             <div class="callout-icon">&#128683;</div>
@@ -1931,7 +1849,7 @@
   "liability_shift":         "'issuer' | 'merchant' | 'none' | null (optional)",
 
   // Attested — fraud decisioning output (model output attested by its producer; §2.8)
-  "fraud_score":             "number — PSP's fraud score (optional)",
+  "fraud_score":             "number — PSP's fraud score (e.g. Stripe Radar score) (optional)",
   "fraud_engine":            "string — e.g. 'stripe_radar', 'adyen_revenueprotect' (optional)",
 
   // Settlement rail (NEW in v1.0.3 — non-card settlement first-class)
@@ -1953,7 +1871,7 @@
             <div class="callout-icon">&#9432;</div>
             <div class="callout-body">
               <strong>Representment-field coverage by PSP</strong>
-              All 14 card-network fields in this schema are returned in the standard webhook or API response from major PSPs. Implementations MUST capture every field the PSP returns; fields the PSP omits should be set to <code>null</code> rather than missing. &sect;6 Dispute Evidence Export describes the field-by-field mapping to Visa CE 3.0, Mastercard Second Presentment (First Chargeback cycle), and PSP dispute-evidence APIs.
+              All 14 card-network fields in this schema are returned in the standard webhook or API response from Stripe (<code>payment_intent.succeeded</code> + <code>payment_method.card</code>), Adyen (<code>AUTHORISATION</code> notification), Square (<code>payment.updated</code>), and Braintree. Implementations MUST capture every field the PSP returns; fields the PSP omits should be set to <code>null</code> rather than missing. &sect;6 Dispute Evidence Export describes the field-by-field mapping to Visa CE 3.0, Mastercard Second Presentment (First Chargeback cycle), and Stripe Evidence API.
             </div>
           </div>
 
@@ -1971,7 +1889,7 @@
             <div class="callout-icon">&#9432;</div>
             <div class="callout-body">
               <strong>Reference-implementation note</strong>
-              Implementations MUST populate the full &sect;3.6 Authorization field set: <code>network_transaction_id</code>, <code>card_brand</code>, <code>card_last4</code>, <code>card_funding</code>, <code>card_country</code>, <code>avs_result</code>, <code>cvv_result</code>, <code>three_ds_result</code>, <code>three_ds_version</code>, <code>fraud_score</code>, and <code>fraud_engine</code>, in addition to the base authorization fields.
+              Reference implementation <code>payload-schemas.ts:414-432</code> (v1.0.1) ships only 6 of the 14 representment fields defined in this section (P1.W#2). The v1.0.2+ reference implementation MUST extend the Authorization payload schema to the full &sect;3.6 field set (<code>network_transaction_id</code>, <code>card_brand</code>, <code>card_last4</code>, <code>card_funding</code>, <code>card_country</code>, <code>avs_result</code>, <code>cvv_result</code>, <code>three_ds_result</code>, <code>three_ds_version</code>, <code>fraud_score</code>, <code>fraud_engine</code>, plus the v1.0.1 base 6) before any external partner audit of the engine.
             </div>
           </div>
 
@@ -1986,7 +1904,7 @@
           <pre><code>{
   // Deterministic identifiers
   "fulfillment_id":           "string — UUID (required)",
-  "platform_order_id":        "string — merchant-platform order ID (required)",
+  "platform_order_id":        "string — merchant-platform order ID, e.g. Shopify GID (required)",
 
   // Deterministic shipping data
   "carrier":                  "string — e.g. 'ups', 'fedex', 'usps', 'dhl' (required)",
@@ -2010,7 +1928,7 @@
 
           <p>Actor type: <code>fulfillment_provider</code>. Signing actors: <code>fulfillment_provider (carrier-attested) + merchant (wrapper)</code>. The merchant's server signs the artifact wrapper. The fulfillment provider contributes attested data — tracking number, delivery confirmation, proof-of-delivery URL, signature-captured boolean — sourced from the carrier's API or, where the carrier exposes signing infrastructure, a direct carrier signature on the data subset. When fulfillment is handled by the merchant's own logistics (no third-party carrier), the merchant signs both wrapper and data; signing_actor is then <code>merchant</code> alone.</p>
 
-          <p><code>delivery_address_match: true</code> is the single most valuable representment signal a chargeback reviewer looks for when the dispute reason is "item not received." Its value is computed from two hashes already in the chain, so a recipient can recompute it; the &sect;5 checks in this version do not recompute it, and a signed value that disagrees with the two hashes still passes them. Recomputation detects a <code>delivery_address_match</code> that disagrees with the two address hashes. It cannot detect a fulfillment whose address hashes were both derived from a false address, because nothing in the chain records which address is true.</p>
+          <p><code>delivery_address_match: true</code> is the single most valuable representment signal a chargeback reviewer looks for when the dispute reason is "item not received." Its value is deterministic — computed from two already-present hashes — and cannot be forged without breaking the hash chain upstream.</p>
         </section>
 
         <section id="s3-ref">
@@ -2136,7 +2054,7 @@
               Delegation MUST be omitted when <code>protocol = GENERIC</code> AND no sub-wrapper is populated (traditional web checkout with no agent involvement). Delegation MUST be present when ANY of the following protocols is in play: TAP, AP2, ACP, UCP, MCP, x402, A2A, MASTERCARD_VI. When omitted, the chain proceeds directly from <code>intent</code> to <code>policy</code>.
             </div>
           </div>
-          <p class="note-sm">Delegation is present exactly when the rule above requires it. A transaction type that includes an agent session does not by itself require it.</p>
+          <p class="note-sm">This resolves the spec-vs-code divergence noted in P1.W#1 (reference implementation <code>chain-rules.ts:18-22</code> already requires delegation for agent sessions per a 2026-05-18 decision).</p>
 
           <h4>3.9.3 Permitted Actors</h4>
           <ul>
@@ -2182,15 +2100,11 @@
 
       // Cross-wrapper integrity (NEW in v1.0.3)
       "request_binding":      { ... } | null,          // §3.9.19
-      "pre_execution_attestation": { ... } | null,     // §3.9.21 (NEW in v1.0.3)
 
       "raw_protocol_payload": "string"                 // base64; opaque fallback
-    },
-    "captured_at": "string (ISO 8601 UTC)",           // required at spec_version 1.0.3 or later; §2.7 cross-artifact field
-    "idempotency_key": "string"                       // required at spec_version 1.0.3 or later; stable per-handshake key (§2.7)
+    }
   }
 }</pre>
-          <p>As on every other artifact type, <code>captured_at</code> and <code>idempotency_key</code> appear at the top level of <code>payload</code>, next to <code>protocol_metadata</code>, so a verifier reads the &sect;2.7 fields from the same place on every artifact. Both are REQUIRED on a delegation artifact in a chain whose <code>spec_version</code> is 1.0.3 or later. For a chain whose <code>spec_version</code> is earlier than 1.0.3, including <code>aep-1.0.3-rc.2</code>, verifiers MUST accept a delegation artifact without them, and where this specification refers to the delegation artifact's top-level <code>captured_at</code>, they use <code>protocol_metadata.captured_at</code> in its place. <code>protocol_metadata.captured_at</code> is unchanged.</p>
           <p>The v1.0.1 <code>session_binding</code> slot is <strong>removed</strong>; v1.0.2+ verifiers MUST read from <code>session_binding_acp</code> and <code>session_binding_ucp</code> separately. The <code>agent_coordination</code>, <code>mastercard_verifiable_intent</code>, and <code>vic_payment_payload</code> slots were added in v1.0.2; the <code>kya_identity</code>, <code>kya_payment</code>, <code>web_bot_auth</code>, and <code>request_binding</code> slots were added in v1.0.3. All new slots are additive and nullable.</p>
 
           <h5 id="s3-9-5">3.9.5 <code>protocol</code> enum</h5>
@@ -2211,8 +2125,6 @@
   "tap_signature_input": "string — RFC 9421 Signature-Input header value",
   "tap_signature_agent": "string — RFC 9421 Signature-Agent header value",
   "tap_algorithm": "'ed25519' | 'rsa-pss-sha256' | 'es256' (required)",
-  "tap_key_id": "string — RFC 9421 keyid of the signing key, as carried in
-                 tap_signature_input (required; NEW in v1.0.3)",
   "tap_authority": "string — RFC 9421 @authority covered by the signature
                     (merchant domain). RENAMED FROM tap_domain.",
   "tap_intent": "'agent-browser-auth' | 'agent-payer-auth' (required) —
@@ -2233,7 +2145,6 @@
 }</pre>
           <p><strong>Removed fields (hard break from v1.0.1):</strong> <code>tap_session_id</code> (TAP has no equivalent — the nonce IS the session identifier), and the implicit JWS-compact-serialization framing of <code>tap_signature</code>.</p>
           <p><strong>Renamed fields (soft break with alias):</strong> <code>tap_domain</code> &rarr; <code>tap_authority</code>. v1.0.2+ verifiers MUST accept <code>tap_domain</code> as an alias for <code>tap_authority</code> for one MINOR cycle (deprecation target: v1.1.0). The legacy <code>tap_operation</code> values <code>"payment"</code> and <code>"checkout"</code> MUST alias to <code>tap_intent</code> values <code>agent-payer-auth</code> and <code>agent-browser-auth</code> respectively for one MINOR cycle.</p>
-          <p><strong>Key id (NEW in v1.0.3).</strong> <code>tap_key_id</code> records the RFC 9421 <code>keyid</code> parameter of the TAP signature and selects the verification key in the JWKS directory or in witnessed key material (&sect;4.3). It is REQUIRED when <code>agent_identity</code> is present in a chain whose <code>spec_version</code> is 1.0.3 or later. For one MINOR cycle (deprecation target: v1.1.0), verifiers MUST accept an <code>agent_identity</code> without <code>tap_key_id</code> when the <code>keyid</code> parameter can be parsed from <code>tap_signature_input</code>, and use the parsed value in its place.</p>
           <p>Verification: &sect;3.9.11 rule 3.</p>
 
           <h5 id="s3-9-7">3.9.7 <code>consumer_authorization</code> — AP2 wrapper</h5>
@@ -2285,7 +2196,7 @@
   "quote_id": "string | null",
   "payment_handler_id": "string | null",
   "delegated_payment_token": {
-    "token": "string — a PSP shared payment token",
+    "token": "string — Stripe Shared Payment Token (vt_…)",
     "expires_at": "string — ISO 8601",
     "max_amount": "integer — minor units",
     "currency": "string — ISO 4217",
@@ -2397,19 +2308,11 @@
 
   // Scalar projections (extracted from envelopes for indexing / display)
   "scheme": "'exact' | 'upto' | 'auth-capture' | 'batch-settlement'",
-  "network": "string — CAIP-2 RECOMMENDED (e.g., 'eip155:84532', 'solana:…');
-               legacy names alias per the network alias table below",
+  "network": "string — CAIP-2 (e.g., 'eip155:84532', 'solana:…')",
   "facilitator_url": "string",
-  "facilitator_signer": "string — the facilitator's declared signer (e.g., from
-                         GET /supported); NOT recovered from x402_payment_signature",
-  "facilitator_identity_source": "'supported_endpoint' | 'settlement_response' |
-                                  'merchant_configuration' | null  (NEW in v1.0.3)",
-  "transaction_submitter": "string | null — chain-native address that submitted the
-                            settlement transaction, when observed (NEW in v1.0.3)",
-  "capture_authorizer": "string | null — auth-capture only: the party authorized to
-                         capture held funds; recorded, not verified (NEW in v1.0.3)",
+  "facilitator_signer": "string — from GET /supported",
   "transaction_hash": "string — on-chain settlement hash (if finalized)",
-  "payer": "string — chain-native address; the signer of x402_payment_signature",
+  "payer": "string — chain-native address",
   "pay_to": "string",
   "amount_atomic": "string — base-units string (e.g., '5000000' = 5 USDC at 6 dec)",
   "asset": "string — token contract / mint",
@@ -2420,28 +2323,11 @@
   "settlement_finalized": "boolean",
   "partial_settlement": "boolean — true when scheme='upto'"
 }</pre>
-          <p>Verification: &sect;3.9.11 rule 7 — payer authorization by EIP-712 signature recovery when <code>scheme === "exact"</code> AND <code>network</code>, after normalization under the alias table below, starts with <code>"eip155:"</code>. No other x402 signature-verification rule is defined in v1.0.x.</p>
-          <p><strong>Rail roles (NEW in v1.0.3).</strong> An x402 payment can involve distinct parties: the <code>payer</code> who signs the payment payload, the facilitator who verifies or submits it, the <code>transaction_submitter</code> who sends the settlement transaction, and, for <code>auth-capture</code>, the <code>capture_authorizer</code>. Each role is recorded under its own field. Two roles MAY be recorded as the same party only where that is demonstrated; verifiers MUST NOT infer one role's identity from another's, and in particular MUST NOT treat the signer recovered under &sect;3.9.11 rule 7 as the facilitator. Signal classes (&sect;2.8): <code>facilitator_signer</code> is Asserted, with <code>facilitator_identity_source</code> recording where the claim came from, because v1.0.x defines no rule that verifies facilitator identity; <code>transaction_submitter</code> is Deterministic when taken from the finalized on-chain transaction identified by <code>transaction_hash</code>, and Asserted otherwise; <code>capture_authorizer</code> is Asserted.</p>
-          <p><strong>Network alias table (NEW in v1.0.3).</strong> <code>network</code> SHOULD carry a CAIP-2 chain identifier. Before applying &sect;3.9.11 rule 7, verifiers MUST normalize a legacy x402 network name listed below to its CAIP-2 identifier. A value that is neither CAIP-2 nor listed is outside rule 7's scope. The table lists the EVM network names of the x402 reference implementation's legacy network set (<code>coinbase/x402</code>, <code>typescript/packages/legacy/x402/src/types/shared/network.ts</code>); non-EVM names fall outside rule 7 whether or not they are normalized, and their normalization is deferred to v1.0.4.</p>
-          <div class="table-wrap">
-            <table>
-              <thead><tr><th>Legacy <code>network</code></th><th>CAIP-2</th><th>Legacy <code>network</code></th><th>CAIP-2</th></tr></thead>
-              <tbody>
-                <tr><td><code>base</code></td><td><code>eip155:8453</code></td><td><code>base-sepolia</code></td><td><code>eip155:84532</code></td></tr>
-                <tr><td><code>polygon</code></td><td><code>eip155:137</code></td><td><code>polygon-amoy</code></td><td><code>eip155:80002</code></td></tr>
-                <tr><td><code>avalanche</code></td><td><code>eip155:43114</code></td><td><code>avalanche-fuji</code></td><td><code>eip155:43113</code></td></tr>
-                <tr><td><code>abstract</code></td><td><code>eip155:2741</code></td><td><code>abstract-testnet</code></td><td><code>eip155:11124</code></td></tr>
-                <tr><td><code>sei</code></td><td><code>eip155:1329</code></td><td><code>sei-testnet</code></td><td><code>eip155:1328</code></td></tr>
-                <tr><td><code>iotex</code></td><td><code>eip155:4689</code></td><td><code>peaq</code></td><td><code>eip155:3338</code></td></tr>
-                <tr><td><code>story</code></td><td><code>eip155:1514</code></td><td><code>educhain</code></td><td><code>eip155:41923</code></td></tr>
-                <tr><td><code>skale-base-sepolia</code></td><td><code>eip155:324705682</code></td><td></td><td></td></tr>
-              </tbody>
-            </table>
-          </div>
+          <p>Verification: &sect;3.9.11 rule 7 — EIP-712 signature recovery when <code>scheme === "exact"</code> AND <code>network</code> starts with <code>"eip155:"</code>.</p>
           <p><strong>Soft-break aliases (one MINOR cycle):</strong> when <code>x402_version == 1</code>, the legacy v1 header names <code>X-PAYMENT</code> and <code>X-PAYMENT-RESPONSE</code> MUST alias to <code>x402_payment_signature</code> and <code>x402_payment_response</code> respectively.</p>
 
           <h4 id="s3-9-11">3.9.11 Verification Requirements</h4>
-          <p>Verification MAY use third-party key material witnessed at capture time per the &sect;4.3 key-witness snapshot rule (e.g., when an upstream key has rotated since capture); when witnessed rather than live keys are used, that fact MUST be recorded in the verification result by setting <code>witnessed</code> to <code>true</code> on the envelope's <code>protocol_envelopes_verified</code> entry (&sect;5).</p>
+          <p>Verification MAY use third-party key material witnessed at capture time per the &sect;4.3 key-witness snapshot rule (e.g., when an upstream key has rotated since capture); when witnessed rather than live keys are used, that fact MUST be recorded in the verification result.</p>
           <ol>
             <li><strong>Signature verification with canonical key discovery.</strong> Every non-null sub-wrapper's signatures MUST verify against keys discovered via that sub-wrapper's canonical key-discovery path:
               <ul>
@@ -2451,23 +2337,21 @@
                 <li><strong>UCP:</strong> <code>merchant_public_keys_url</code> (JWKS at <code>/.well-known/ucp</code>)</li>
                 <li><strong>ACP:</strong> pre-shared HMAC indexed by <code>merchant_id</code></li>
                 <li><strong>MCP:</strong> OAuth <code>iss</code> + <code>kid</code> (RFC 8707 resource binding)</li>
-                <li><strong>x402:</strong> <code>payer</code>, recovered from the EIP-712 signature over the PaymentPayload in <code>x402_payment_signature</code> (rule 7 scope only; this establishes payer authorization, not facilitator identity)</li>
+                <li><strong>x402:</strong> <code>facilitator_signer</code> (recovered from EIP-712 signature)</li>
                 <li><strong>MASTERCARD_VI:</strong> layered key model per rule 8 (L1: credential provider's published keys; L2/L3: keys bound via the preceding layer's <code>cnf</code>); ES256 only</li>
               </ul>
             </li>
-            <li><strong>Timestamp skew.</strong> A credential issued in advance of the transaction it authorizes, such as the AP2 Open Checkout Mandate (&sect;3.9.7), is bound by its own <code>exp</code> and not by a skew bound. Every other sub-wrapper timestamp, in particular those of per-request envelopes (TAP, Web Bot Auth, <code>request_binding</code>), where a stale timestamp is evidence of replay, MUST be within 24 hours of the delegation artifact's top-level <code>captured_at</code>. Per-protocol skew rules apply where the protocol specifies one (TAP <code>expires &minus; created</code> &le; 480 s; AP2 mandate <code>exp</code> rule per SD-JWT-VC; x402 <code>valid_after</code>/<code>valid_before</code>).</li>
-            <li><strong>TAP authority and expiry.</strong> When <code>agent_identity</code> is present, the <code>@authority</code> component covered by the TAP signature MUST match the merchant domain on file for this chain, AND <code>tap_expires &minus; tap_created</code> MUST NOT exceed 480 seconds, AND, when both <code>tap_key_id</code> and the <code>keyid</code> parameter of <code>tap_signature_input</code> are present, they MUST be equal.</li>
-            <li><strong>AP2 cryptographic cart-payment binding (replaces v1.0.1 semantic matching).</strong> When <code>consumer_authorization</code> is present, <code>ap2_checkout_hash</code> MUST equal <code>base64url(sha-256(ap2_checkout_jwt))</code> AND the Cart artifact's <code>cart_payment_binding.binding_value</code> MUST equal that hash. Cryptographic equivalence replaces v1.0.1 rule 4's semantic items+amount matching. The comparisons in this rule are exact string comparisons. A verifier MUST NOT decode either value first, so a value with trailing <code>=</code> fails.</li>
+            <li><strong>Timestamp skew.</strong> Sub-wrapper timestamps MUST be within 24 hours of the delegation artifact's top-level <code>captured_at</code>. Per-protocol skew rules apply where the protocol specifies one (TAP <code>expires &minus; created</code> &le; 480 s; AP2 mandate <code>exp</code> rule per SD-JWT-VC; x402 <code>valid_after</code>/<code>valid_before</code>).</li>
+            <li><strong>TAP authority and expiry.</strong> When <code>agent_identity</code> is present, the <code>@authority</code> component covered by the TAP signature MUST match the merchant domain on file for this chain, AND <code>tap_expires &minus; tap_created</code> MUST NOT exceed 480 seconds.</li>
+            <li><strong>AP2 cryptographic cart-payment binding (replaces v1.0.1 semantic matching).</strong> When <code>consumer_authorization</code> is present, <code>ap2_checkout_hash</code> MUST equal <code>base64url(sha-256(ap2_checkout_jwt))</code> AND the Cart artifact's <code>cart_payment_binding.binding_value</code> MUST equal that hash. Cryptographic equivalence replaces v1.0.1 rule 4's semantic items+amount matching.</li>
             <li><strong>Opaque raw payload.</strong> The <code>raw_protocol_payload</code> field, when present, is opaque to AEP verification and is preserved for downstream tooling.</li>
             <li><strong>ACP SPT cap.</strong> When <code>session_binding_acp.delegated_payment_token</code> is present, Cart <code>total</code> &le; <code>max_amount</code>, Cart <code>currency</code> == token <code>currency</code>, Cart <code>cart_confirmed_at</code> &le; <code>expires_at</code>.</li>
-            <li><strong>x402 payer authorization (EIP-712 signer recovery).</strong> When <code>http_payment.scheme === "exact"</code> AND <code>http_payment.network</code>, after normalization under the &sect;3.9.10 network alias table, starts with <code>"eip155:"</code>, verifiers MUST recover the EIP-712 signer from <code>x402_payment_signature</code> and assert that the recovered address equals <code>payer</code>. This establishes payer authorization only; it does not establish facilitator identity or any other rail role (&sect;3.9.10). Rule 7 is the complete x402 signature-verification rule in v1.0.x: for any other scheme (including <code>upto</code>, <code>auth-capture</code> and <code>batch-settlement</code>) or network (including non-EVM chains), no x402 signature-verification rule is defined, and verifiers MUST report the envelope with <code>status</code> <code>unverifiable</code> and <code>unverifiable_reason</code> <code>no_rule</code> (&sect;5), never as <code>verified</code>.</li>
+            <li><strong>x402 EIP-712 signer recovery.</strong> When <code>http_payment.scheme === "exact"</code> AND <code>http_payment.network</code> starts with <code>"eip155:"</code>, verifiers MUST recover the EIP-712 signer from <code>x402_payment_signature</code> and assert that the recovered address equals <code>payer</code>.</li>
             <li><strong>Mastercard VI SD-JWT / KB-SD-JWT chain.</strong> When <code>mastercard_verifiable_intent</code> is present, the layered credential chain MUST verify per its key model: L1 verifies against the credential provider's published keys; L2 verifies against the user key bound via L1's <code>cnf</code>; L3 verifies against the agent key bound via L2. The <code>sd_hash</code> chain MUST validate, and ES256 MUST be the only accepted <code>alg</code>.</li>
-            <li><strong>Skyfire KYA (NEW in v1.0.3).</strong> When <code>kya_identity</code> is present, dispatch on <code>identity_profile</code>. For <code>skyfire_kya</code> (the value when it is absent), verify the <code>kya_token</code> ES256 signature against the JWKS at <code>jwks_url</code> selected by <code>kid</code>; assert <code>aud</code> matches the chain's merchant/seller-agent id and <code>exp</code> is unexpired. Record <code>hid.verifier</code>/<code>verified</code> provenance via signal classification (&sect;2.8) — a Skyfire-self-asserted <code>verified=false</code> is <strong>Asserted</strong>; an external <code>identity_verifier</code>-attested <code>verified=true</code> is <strong>Attested</strong>. For any other profile, apply the checks that profile states; a profile this specification does not define is reported with <code>status</code> <code>unverifiable</code> and <code>unverifiable_reason</code> <code>no_rule</code> (&sect;5), never as <code>verified</code>.</li>
+            <li><strong>Skyfire KYA (NEW in v1.0.3).</strong> When <code>kya_identity</code> is present, verify the <code>kya_token</code> ES256 signature against the JWKS at <code>jwks_url</code> selected by <code>kid</code>; assert <code>aud</code> matches the chain's merchant/seller-agent id and <code>exp</code> is unexpired. Record <code>hid.verifier</code>/<code>verified</code> provenance via signal classification (&sect;2.8) — a Skyfire-self-asserted <code>verified=false</code> is <strong>Asserted</strong>; an external <code>identity_verifier</code>-attested <code>verified=true</code> is <strong>Attested</strong>.</li>
             <li><strong>Skyfire KYA Pay (NEW in v1.0.3).</strong> When <code>kya_payment</code> is present, verify the payment token's ES256 signature (when only <code>pay_token_sha256</code> is persisted per &sect;3.9.20, signature verification is performed at capture time and its result recorded); assert Cart <code>total</code> &le; token <code>amt</code> (same <code>cur</code>); the <code>charges[].value</code> entries MUST sum to &le; <code>amt</code>; each <code>charges[].charged_at</code> MUST be &le; the token's chargeable-until time — token <code>exp</code> plus the profile's charge grace window — a bound distinct from settlement deferral, which governs only when a charge settles.</li>
-            <li><strong>Web Bot Auth (NEW in v1.0.3).</strong> When <code>web_bot_auth</code> is present, verify the RFC 9421 signature against the key discovered via <code>wba_signature_agent</code> / directory; assert <code>wba_tag</code> is present and consistent with the framework identified by <code>wba_signature_agent</code> (&sect;3.9.18), the <code>@authority</code> covered component matches the merchant domain, and <code>wba_expires &minus; wba_created</code> is within policy.</li>
+            <li><strong>Web Bot Auth (NEW in v1.0.3).</strong> When <code>web_bot_auth</code> is present, verify the RFC 9421 signature against the key discovered via <code>wba_signature_agent</code> / directory; assert <code>wba_tag</code> contains <code>web-bot-auth</code>, the <code>@authority</code> covered component matches the merchant domain, and <code>wba_expires &minus; wba_created</code> is within policy.</li>
             <li><strong>Request binding (when present; NEW in v1.0.3).</strong> Recompute and match <code>request_body_sha256</code> and <code>target_uri</code> against the request the <code>bound_envelope</code> rode on. A mismatch MUST be surfaced as a <code>request_binding_mismatch</code> warning (non-fatal unless the verifier's policy elevates it).</li>
-            <li><strong>Visa Intelligent Commerce objects (NEW in v1.0.3).</strong> When <code>vic_payment_payload</code> is present, for each of <code>consumer_recognition</code>, <code>payment_container</code> and <code>payment_container.browsing_iou</code> that carries a <code>signature</code>: its <code>nonce</code>, where it has one, MUST equal <code>tap_nonce</code> of the message signature (&sect;3.9.6); the signature base is all of the object's fields in the order received, excluding <code>signature</code>; and the key is selected by <code>kid</code> through the TAP key-discovery path (rule 1) or, failing that, from witnessed key material (&sect;4.3).</li>
-            <li><strong>Pre-execution attestation (NEW in v1.0.3).</strong> When <code>pre_execution_attestation</code> is present: (a) <code>signature</code> MUST verify against the issuer's published key via the issuer's canonical key-discovery path; (b) <code>anchor.proof</code> MUST verify independently, and <code>anchor.time</code> MUST precede the &sect;3.6 <code>authorized_at</code> (verifiers SHOULD apply a documented clock-skew tolerance and MUST record the delta in the verification result); (c) <code>binding.chain_id</code> MUST equal the chain's <code>chain_id</code>, and in <code>closed</code> mode <code>binding.cart_hash</code> MUST equal the &sect;3.5 cart artifact's <code>current_hash</code>, so that a token cannot be replayed across chains; (d) <code>authorized_at</code> MUST NOT exceed <code>expires_at</code>; (e) bounds conformance (the amount within <code>max_amount</code>, the merchant in <code>merchant_allowlist</code>) is computed and recorded as a deterministic boolean in the verification result. Incremental authorizations and partial captures can legitimately move the final settled amount after approval, so the boolean attests conformance at authorization time only.</li>
           </ol>
 
           <h4 id="s3-9-12">3.9.12 Evidence Strength Ranking (Verification Classes; Informative for Adjudication)</h4>
@@ -2480,7 +2364,7 @@
           </div>
           <p><strong>S-tier (Strongest).</strong> Any one of:</p>
           <ul>
-            <li>AP2-Direct (<code>ap2_mode = direct</code>, both Closed mandates verify) + <code>session_binding_ucp</code> OR <code>session_binding_acp</code> + an <code>http_payment</code> (x402) payment authorization verified under &sect;3.9.11 (envelope <code>status</code> <code>verified</code>, &sect;5); settlement finalization is not required. In v1.0.x, only &sect;3.9.11 rule 7 defines such a verification; a payment under any other scheme or network is reported <code>unverifiable</code> and does not satisfy this route.</li>
+            <li>AP2-Direct (<code>ap2_mode = direct</code>, both Closed mandates verify) + <code>session_binding_ucp</code> OR <code>session_binding_acp</code> + on-chain <code>x402.transaction_hash</code> (finalized)</li>
             <li><code>mastercard_verifiable_intent</code> (any mode) + AP2 cross-references verified</li>
             <li>TAP with BOTH <code>tap_consumer_recognition</code> AND <code>tap_payment_container</code> populated and verified, alongside any commerce-delegation wrapper</li>
           </ul>
@@ -2507,14 +2391,13 @@
             <li><code>kya_payment</code> (verified) without a commerce-delegation wrapper — a constrained spend authorization <em>(added in rc.2)</em></li>
             <li><code>web_bot_auth</code> only <em>(added in v1.0.3)</em></li>
           </ul>
-          <p><strong>D-tier.</strong> No delegation artifact (<code>protocol</code> is <code>GENERIC</code> and no sub-wrapper is populated).</p>
-          <p>A tier criterion that requires an envelope to be verified is satisfied only by an envelope whose &sect;5 <code>status</code> is <code>verified</code>. An <code>unverifiable</code> or <code>failed</code> envelope satisfies no such criterion.</p>
+          <p><strong>D-tier.</strong> GENERIC (no sub-wrappers).</p>
 
           <div class="callout callout-note">
             <div class="callout-icon">&#9432;</div>
             <div class="callout-body">
               <strong>Agent-attributable is NOT user-authorized</strong>
-              <code>agent_identity</code> (TAP) alone is <strong style="display:inline;">agent-attributable but NOT user-authorized</strong>. TAP proves <em>which</em> agent operated on the merchant domain; it does NOT prove the consumer delegated purchase authority to that agent. The same caveat applies to <code>kya_identity</code> and <code>web_bot_auth</code>: they prove which agent acted; they do not prove the consumer delegated purchase authority. Consumer authorization comes from <code>consumer_authorization</code> (AP2) or <code>mastercard_verifiable_intent</code>; <code>vic_payment_payload</code> evidences consumer recognition/identity, not purchase delegation, and does not satisfy this requirement. To elevate above B-tier, a commerce-delegation wrapper carrying user authorization MUST be present. A <code>kya_payment</code> spend authorization is a constrained mandate, not a per-transaction consumer signature, and is tier-distinguished from an AP2 closed mandate. A present-and-matching <code>request_binding</code> raises confidence within a tier but does not by itself change the tier. The same holds for a verified &sect;3.9.21 <code>pre_execution_attestation</code>; this version defines no tier uplift for it.
+              <code>agent_identity</code> (TAP) alone is <strong style="display:inline;">agent-attributable but NOT user-authorized</strong>. TAP proves <em>which</em> agent operated on the merchant domain; it does NOT prove the consumer delegated purchase authority to that agent. The same caveat applies to <code>kya_identity</code> and <code>web_bot_auth</code>: they prove which agent acted; they do not prove the consumer delegated purchase authority. Consumer authorization comes from <code>consumer_authorization</code> (AP2) or <code>mastercard_verifiable_intent</code>; <code>vic_payment_payload</code> evidences consumer recognition/identity, not purchase delegation, and does not satisfy this requirement. To elevate above B-tier, a commerce-delegation wrapper carrying user authorization MUST be present. A <code>kya_payment</code> spend authorization is a constrained mandate, not a per-transaction consumer signature, and is tier-distinguished from an AP2 closed mandate. A present-and-matching <code>request_binding</code> raises confidence within a tier but does not by itself change the tier.
             </div>
           </div>
 
@@ -2533,81 +2416,40 @@
             <div class="callout-icon">&#9888;</div>
             <div class="callout-body">
               <strong>PROVISIONAL (re-marked in v1.0.3)</strong>
-              The field-level shape of this sub-wrapper was derived partly from sources not confirmable at the spec level. Implementers SHOULD treat this schema as subject to change in v1.0.4 and SHOULD NOT gate production behavior on its exact field names until confirmed against primary Visa specifications. The v1.0.3 corrections below were confirmed against the published Visa TAP Merchant Specifications for the consumer-recognition and payment-container artifacts only; the remaining field sets are access-gated, so the flag stays.
+              The field-level shape of this sub-wrapper was derived partly from sources not confirmable at the spec level. Implementers SHOULD treat this schema as subject to change in v1.0.4 and SHOULD NOT gate production behavior on its exact field names until confirmed against primary Visa specifications.
             </div>
           </div>
 <pre>{
   "consumer_recognition": {              // Agentic Consumer Recognition object
     "nonce": "string",
-    "kid": "string | null — equals the message-signature keyid (NEW in v1.0.3)",
-    "alg": "string | null — e.g. 'PS256' (NEW in v1.0.3)",
-    "signature": "string | null — over all fields in the order received, excluding
-                  signature (NEW in v1.0.3)",
     "id_token_jwt": "string — scheme-issued JWT carrying obfuscated consumer
                      identifiers (masked phone / email); opaque envelope —
                      §3.9.20 applies",
-    "additional_identifiers": [          // NEW in v1.0.3 — consented supplementary identifiers
-      {
-        "identifier_type": "'loyalty' | 'email' | 'phone' | 'third_party_identity_token' | 'other'",
-        "issuer": "string | null — the party that issued the identifier",
-        "value_hash": "string — 'sha256:...' (chain plane)",
-        "value_ref": "string | null — custodian reference for the raw value",
-        "delivery": "'query_parameter' | 'recognition_object'"
-      }
-    ] | null,
     "contextual_data": {
       "country_code": "string — ISO 3166-1 alpha-2",
       "zip": "string",
       "ip_address_hash": "string — 'sha256:...'",
       "device_data": "object"
-    },
-    "id_token_claims": {                 // NEW in v1.0.3 — optional extraction; see ID-token claims
-      "iss": "string",
-      "sub": "string | null — locally unique, never-reassigned consumer identifier;
-              raw-plane only by default (§8.2.1)",
-      "sub_hash": "string | null — 'sha256:...' digest of sub (chain plane)",
-      "iat": "integer",
-      "auth_time": "integer | null",
-      "amr": ["string"] | null,
-      "phone_number_verified": "boolean | null",
-      "email_verified": "boolean | null"
-    } | null
+    }
   } | null,
   "payment_container": {                 // Agentic Payment Container (encrypted / opaque)
-    "nonce": "string | null — (NEW in v1.0.3)",
-    "kid": "string | null — (NEW in v1.0.3)",
-    "alg": "string | null — (NEW in v1.0.3)",
-    "signature": "string | null — over all fields in the order received, excluding
-                  signature (NEW in v1.0.3)",
     "container_sha256": "string — 'sha256:...' digest of the container as
                          presented; the container value itself MUST NOT be
                          persisted (§3.9.20)",
-    "container_type": "'encrypted_api_payload' | 'browsing_iou' | 'credential_hash'
-                       — credential_hash NEW in v1.0.3 (guest-checkout / key-entry flows)",
+    "container_type": "string — e.g. 'encrypted_api_payload' | 'browsing_iou'",
     "browsing_iou": {
       "invoice_id": "string",
       "amount_atomic": "string — base-units string",
       "card_acceptor_id": "string",
       "acquirer_id": "string",
-      "sequence_counter": "integer",
-      "uri": "string | null — the resource that requested payment (NEW in v1.0.3)",
-      "payment_service": "string | null — (NEW in v1.0.3)",
-      "kid": "string | null — (NEW in v1.0.3)",
-      "alg": "string | null — (NEW in v1.0.3)",
-      "signature": "string | null — the IOU is separately signed (NEW in v1.0.3)"
+      "sequence_counter": "integer"
     } | null,
     "card_metadata": {
-      "payment_account_reference": "string | null — PAR per EMVCo",
-      "last_four": "string | null — (NEW in v1.0.3)",
-      "short_description": "string | null — (NEW in v1.0.3)"
+      "payment_account_reference": "string | null — PAR per EMVCo"
     } | null
   } | null
 }</pre>
-          <p><strong>Object signatures (NEW in v1.0.3).</strong> The consumer-recognition object, the payment container and the browsing IOU each carry their own <code>kid</code>, <code>alg</code> and <code>signature</code>, recorded so that each object can be re-verified independently at dispute time. Verification: &sect;3.9.11 rule 13. Every member added in v1.0.3 is nullable, so a chain captured under rc.2 remains conformant.</p>
-          <p><strong>ID-token claims (NEW in v1.0.3).</strong> <code>id_token_claims</code> optionally extracts claims from the ID token so that they can be read without re-opening the opaque <code>id_token_jwt</code>. The obfuscated identifiers and masks inside the token are not extracted and remain inside <code>id_token_jwt</code> (&sect;3.9.20). <code>sub</code> is restricted to the raw plane by default, and the chain plane carries only <code>sub_hash</code> (&sect;8.2.1).</p>
-          <p><strong>Open item.</strong> <code>browsing_iou.amount_atomic</code> keeps its name and base-units convention pending confirmation of the unit convention against a live HTTP 402 sandbox response.</p>
           <p>This sub-wrapper is modeled strictly on the two published artifacts of the underlying protocol: a <strong>consumer-recognition object</strong> (a scheme-issued JWT <code>idToken</code> with obfuscated identifiers plus contextual data) and a <strong>payment container</strong> (encrypted/opaque; it MAY carry payment credentials, so implementations retain its digest plus extracted non-sensitive metadata only, per &sect;3.9.20). The consumer-recognition object evidences consumer recognition/identity, not purchase delegation (&sect;3.9.12).</p>
-          <p><strong>Additional identifiers (NEW in v1.0.3).</strong> A verified agent can pass consented consumer identifiers to the merchant at checkout, such as a loyalty number, email address or phone number. <code>additional_identifiers</code> records each one as a digest on the chain plane (<code>value_hash</code>), with <code>value_ref</code> pointing to the raw value held by the custodian. Three constraints apply. (1) Entries are Asserted (&sect;2.8): they carry no attestation from the identifier's issuer, a value delivered as a query parameter is not covered by the recognition object's signature, and entries MUST NOT contribute to Attested-tier attribution; <code>delivery</code> records which case applies. (2) Raw values are restricted to the raw plane by default (&sect;8.2.1), and MUST NOT be disclosed to discovery agents or AI platforms. (3) The presence of these fields does not imply network attestation of their contents, and implementations MUST NOT present a pre-filled checkout field as network-verified identity. Visa's own field names for this set are not yet confirmed (&sect;3.9.13 is PROVISIONAL); the AEP shape does not depend on them.</p>
 
           <h5 id="s3-9-14">3.9.14 <code>agent_coordination</code> — A2A wrapper</h5>
 <pre>{
@@ -2645,7 +2487,6 @@
             </div>
           </div>
           <p>Mastercard VI issues a layered <strong>SD-JWT / KB-SD-JWT</strong> credential chain (VC integration is roadmap per its spec, not the current envelope class). Key model: L1 verifies against the credential provider's published keys; L2 verifies against the user key bound via L1's <code>cnf</code>; L3 verifies against the agent key bound via L2. ES256 (&sect;3.9.11 rule 8).</p>
-          <p><strong>Layer types (NEW in v1.0.3).</strong> Each <code>credential_chain</code> entry's <code>typ</code> follows from its layer: L1 is issuer-signed and not key-bound, so its <code>typ</code> is <code>sd+jwt</code>; L2 is <code>kb-sd-jwt</code> in Immediate mode and <code>kb-sd-jwt+kb</code> in Autonomous mode; L3a and L3b are <code>kb-sd-jwt</code>. An Immediate-mode chain is therefore L1 (<code>sd+jwt</code>) plus L2 (<code>kb-sd-jwt</code>).</p>
 <pre>{
   "vi_spec_version": "string — e.g., '0.1-draft'",
   "mode": "'immediate' | 'autonomous'",
@@ -2655,7 +2496,7 @@
       "sdjwt_hash": "string — base64url SHA-256 of this layer's SD-JWT / KB-SD-JWT",
       "jwk_thumbprint": "string — RFC 7638 thumbprint",
       "cnf_jwk_ref": "string — reference into the credential chain",
-      "typ": "'sd+jwt' | 'kb-sd-jwt' | 'kb-sd-jwt+kb'"  // sd+jwt NEW in v1.0.3 — see layer types below
+      "typ": "'kb-sd-jwt' | 'kb-sd-jwt+kb'"
     }
   ],
   "cart_payment_binding": {
@@ -2692,8 +2533,6 @@
           <h5 id="s3-9-16">3.9.16 <code>kya_identity</code> — Skyfire KYA wrapper <span class="badge badge-blue" style="font-size:11px;margin-left:6px;">NEW in v1.0.3</span></h5>
           <p>Identity-transport layer. Carries the Skyfire KYA agent-identity JWT and its embedded verification metadata. This is the <strong>identity facet</strong> of the single <code>SKYFIRE_KYA</code> protocol (&sect;3.9.5): populated when the presented token carries identity claims (<code>kya+jwt</code> or the identity portion of <code>kya-pay+jwt</code>). The <code>SKYFIRE_KYA</code> enum value denotes the KYA / KYA Pay protocol family; the token format is multi-issuer by design, and the issuer named below is a non-normative example.</p>
 <pre>{
-  "identity_profile": "string | null — profile discriminator; 'skyfire_kya' when null or
-                       absent (NEW in v1.0.3)",
   "kya_token": "string — compact ES256 JWT, typ=kya+jwt (opaque, retained verbatim;
                 identity tokens carry no payment credentials — §3.9.20 scan still applies)",
   "profile_version": "string — e.g. 'draft-skyfire-kyapayprofile-02' (NEW in rc.2)",
@@ -2732,7 +2571,6 @@
               <code>hid</code> MUST NOT carry raw email/phone in the AEP record; store presence flags + verification metadata, and the opaque <code>kya_token</code> (which a verifier with JWKS access can re-open under its own controls). Raw PII handling follows &sect;8.2.
             </div>
           </div>
-          <p><strong>Identity profiles (NEW in v1.0.3).</strong> The members of this schema, from <code>kya_token</code> through <code>aid</code>, are the fields of the <code>skyfire_kya</code> profile. A credential in another identity-transport format is recorded in the same slot by naming its profile in <code>identity_profile</code>; a profile states its claim members, its issuer-discovery rules and its &sect;3.9.11 checks, and <code>iss</code> identifies the issuer under every profile. A credential recorded under a defined profile satisfies the &sect;3.9.12 criteria that name <code>kya_identity</code> on the same terms as one recorded under <code>skyfire_kya</code>, so a credential's tier does not depend on whose format it is. A chain that omits <code>identity_profile</code> is read as <code>skyfire_kya</code>, so chains written before v1.0.3-final remain valid.</p>
           <p>Verification: &sect;3.9.11 rule 9.</p>
 
           <h5 id="s3-9-17">3.9.17 <code>kya_payment</code> — Skyfire KYA Pay wrapper <span class="badge badge-blue" style="font-size:11px;margin-left:6px;">NEW in v1.0.3</span></h5>
@@ -2800,16 +2638,12 @@
   "wba_signature_agent": "string | null — Signature-Agent header (key discovery)",
   "wba_keyid": "string — JWK SHA-256 thumbprint (RFC 9421 keyid)",
   "wba_alg": "'ed25519' (typical) | string",
-  "wba_tag": "string — RFC 9421 tag; MUST be present and MUST match the tag value registered
-              by the framework identified in wba_signature_agent (see Tag value)",
+  "wba_tag": "string — MUST include 'web-bot-auth'",
   "wba_created": "integer — Unix seconds",
   "wba_expires": "integer — Unix seconds",
-  "wba_nonce": "string | null — Signature-Input nonce (replay protection; NEW in v1.0.3)",
   "wba_covered_components": ["string"],  // e.g. '@authority', '@target-uri'
   "wba_directory_url": "string | null"   // /.well-known/http-message-signatures-directory
 }</pre>
-          <p><strong>Tag value (NEW in v1.0.3).</strong> The RFC 9421 <code>tag</code> parameter identifies the interaction type, and each acceptance framework registers its own value. <code>wba_tag</code> MUST be present and MUST match the tag value registered by the framework identified in <code>wba_signature_agent</code>. The literal <code>web-bot-auth</code> is the expected value only where <code>wba_signature_agent</code> is absent.</p>
-          <p><strong>Nonce (NEW in v1.0.3).</strong> <code>wba_nonce</code> records the <code>nonce</code> parameter of <code>wba_signature_input</code> when one is present, and is null otherwise, so that the nonce can be asserted and queried as a discrete field. This section defines no verifier state for replay checking; any nonce-uniqueness or validity-window rule that applies to a chain is defined in &sect;3.9.11.</p>
           <p><strong>Wire-signature retention (NEW in rc.2).</strong> Persisting a third party's wire signature verbatim — the <code>wba_signature</code> value here, or the <code>tap_signature</code> value in &sect;3.9.6 — requires an opt-in signal from the signer. Absent that signal, implementations MUST store a SHA-256 digest of the signature value rather than the signature value itself; signature verification is then performed at capture time and its result recorded per &sect;2.8.</p>
           <p>Verification: &sect;3.9.11 rule 11.</p>
 
@@ -2833,44 +2667,6 @@
             <li>The &sect;8.3 ingestion gate MUST decode envelope-shaped fields and scan the decoded claims before the artifact is created.</li>
           </ol>
           <p>Envelopes that carry no payment credentials by design (e.g., AP2 mandates) SHOULD still be scanned at ingestion rather than assumed clean.</p>
-
-          <h5 id="s3-9-21">3.9.21 <code>pre_execution_attestation</code> &mdash; Pre-execution attestation (optional) <span class="badge badge-blue" style="font-size:11px;margin-left:6px;">NEW in v1.0.3</span></h5>
-          <p>Records independent evidence of <strong>temporal precedence</strong>: that the authorization material for a transaction existed before the transaction executed. &sect;4.3's external anchoring applies to the sealed chain after the fact; this wrapper anchors the authorization material before execution. It records an attestation and does not gate settlement (&sect;9.2, &sect;9.3).</p>
-<pre>{
-  "token_id":            "string — UUID (required)",
-  "agent_did":           "string (required)",
-  "issuer":              "string — key-discovery URL or DID (required)",
-  "issuer_relationship": "'independent' | 'merchant_operated' | 'psp_operated' |
-                          'agent_platform_operated' | 'self_operated' (required)",
-  "policy_bounds": {
-    "max_amount":         "integer, minor units (required)",
-    "currency":           "string — ISO 4217 (required)",
-    "merchant_allowlist": ["string"] | null    // exact &sect;2.7 merchant_id values, not domains
-  },
-  "binding": {
-    "mode":      "'closed' | 'open' (required)",
-    "chain_id":  "string — &sect;2.7 chain_id (required)",
-    "cart_hash": "string | null — &sect;3.5 cart current_hash (required when mode = 'closed')",
-    "surface_binding": {                        // NEW in v1.0.3 — optional; see Surface binding
-      "origin":         "string — RFC 6454 origin of the executed surface",
-      "content_digest": "string — canonical fingerprint of the verified surface or flow state",
-      "method":         "string — how content_digest was computed"
-    } | null
-  },
-  "issued_at":  "string — ISO 8601 UTC (required)",
-  "expires_at": "string — ISO 8601 UTC (required)",
-  "signature":  "string — issuer signature over the canonicalized token (required)",
-  "anchor": {                                   // required: no anchor, no wrapper
-    "type":  "'rfc3161' | 'transparency_log' | 'counter_signature'",
-    "proof": "string — TSA token | inclusion proof | counter-signature",
-    "time":  "string — ISO 8601 UTC, the time attested by the anchor"
-  }
-}</pre>
-          <p><strong>Binding modes.</strong> <code>closed</code> binds the approval to the exact cart. <code>open</code> records standing bounds approved before the cart was composed. This mirrors the AP2 closed and open mandate distinction that &sect;3.9.12 already ranks.</p>
-                    <p><strong>Surface binding (NEW in v1.0.3).</strong> <code>cart_hash</code> pins an attestation to the cart's contents, not to the state of the surface the agent executed against. Live booking and commerce surfaces change, so a validly signed and anchored attestation could be presented for a surface materially different from the one verified at issuance. <code>surface_binding</code> records that surface: its <code>origin</code>, a <code>content_digest</code> of its verified state, and the <code>method</code> by which the digest was computed, so that a recipient can later re-derive it. It is OPTIONAL and is populated when <code>issuer_relationship</code> is <code>independent</code> or <code>psp_operated</code>, the relationships whose issuer claims to have observed the surface. It alters neither <code>mode</code>, the anchor requirement, nor the expiry check. This version defines no re-derivation rule and no registry of <code>method</code> values.</p>
-<p><strong>Anchor.</strong> A chain MUST NOT carry this wrapper without an <code>anchor</code>. <code>anchor.time</code> is the time the anchor attests; for an anchor that batches entries, it is the checkpoint time, and the inclusion proof MAY be delivered later, provided that time precedes <code>authorized_at</code>.</p>
-          <p><strong>Expiry and allowlist.</strong> This specification sets no maximum lifetime for <code>expires_at</code>; lifetime is deployment policy. <code>merchant_allowlist</code> entries are exact &sect;2.7 <code>merchant_id</code> values, and a seller-of-record distinction is not defined in v1.0.3.</p>
-          <p><strong>Status.</strong> OPTIONAL. A chain without it remains conformant. Verification: &sect;3.9.11 (Pre-execution attestation); classification: &sect;2.8.</p>
         </section>
 
         <section id="s3-refund">
@@ -2918,19 +2714,19 @@
   artifact_type,       // 'discovery' | 'referral' | 'intent' | 'delegation' |
                        // 'policy' | 'cart' | 'authorization' | 'fulfillment'
   interaction_channel, // 'voice' | 'text_chat' | 'voice_and_text' | null
-  metadata,            // {chain_id, merchant_id, session_id_hash, spec_version, ...} (§2.7; required at 1.0.3 or later)
+  metadata,            // {protocol, sdk_version, merchant_id, session_id_hash, ...} | null
   payload,             // type-specific payload object
   previous_hash,       // SHA-256 of preceding artifact | null (genesis only)
   timestamp            // ISO 8601 UTC — RFC 3339 'Z' format enforced
 } ) )</code></pre>
 
-          <p>The eight fields above are the <strong>exhaustive</strong> per-artifact hash input, matching Appendix B. The &sect;2.7 chain-level fields (<code>chain_id</code>, <code>merchant_id</code>, <code>session_id_hash</code>, <code>spec_version</code>) are carried inside <code>metadata</code> on every artifact in a chain whose <code>spec_version</code> is 1.0.3 or later, and are therefore part of the hash input (&sect;2.7). Earlier chains are verified as &sect;2.7 states.</p>
+          <p>The eight fields above are the <strong>exhaustive</strong> per-artifact hash input, matching Appendix B. The &sect;2.7 chain-level fields (<code>chain_id</code>, <code>merchant_id</code>, <code>session_id_hash</code>, <code>spec_version</code>) are NOT part of the hash input; they are integrity-protected by the chain seal and the bundle signature per &sect;2.7.</p>
 
           <h4>Normative Canonicalization Rule</h4>
           <p>Canonical JSON serialization MUST conform to <a href="https://datatracker.ietf.org/doc/html/rfc8785">RFC 8785 (JSON Canonicalization Scheme, JCS)</a>. All hash inputs in this specification — including artifact hash inputs (this section), A2A Agent Card signing inputs (&sect;3.9.14), AP2 SD-JWT-VC <code>sd_hash</code> chains (&sect;3.9.7), and MCP arguments / result canonicalization (&sect;3.9.9) — MUST use RFC 8785.</p>
           <p>The four normative properties this gives are:</p>
           <ol>
-            <li><strong>Lexicographic key sort</strong> by UTF-16 code unit at every nesting level, per <a href="https://datatracker.ietf.org/doc/html/rfc8785#section-3.2.3">RFC 8785 &sect;3.2.3</a>. A member name outside the Basic Multilingual Plane sorts by its leading surrogate, which can differ from code-point order (vector (h)).</li>
+            <li><strong>Lexicographic key sort</strong> by Unicode code point at every nesting level.</li>
             <li><strong>RFC 8259 integer and number representation</strong> — no leading zeros, no <code>+</code> sign, no exponent for integers, no negative zero.</li>
             <li><strong>NFC Unicode normalization</strong> MUST be performed on string keys and values before serialization.</li>
             <li><strong>No insignificant whitespace</strong> — JCS produces a minimal byte stream.</li>
@@ -2955,7 +2751,7 @@
             <div class="callout-icon">&#9888;</div>
             <div class="callout-body">
               <strong>Ed25519 signature input encoding</strong>
-              The Ed25519 signature input is the 32 raw bytes of the SHA-256 digest — NOT the <code>sha256:</code> prefix + 64-hex-char string form. The string form is for storage, display, and chain-linkage; the raw 32 bytes are the cryptographic input to Ed25519. Implementations MUST sign the raw 32 bytes, not the string form; chains created under either input form remain verifiable under their declared <code>spec_version</code>.
+              The Ed25519 signature input is the 32 raw bytes of the SHA-256 digest — NOT the <code>sha256:</code> prefix + 64-hex-char string form. The string form is for storage, display, and chain-linkage; the raw 32 bytes are the cryptographic input to Ed25519. Implementations that signed the string form in v1.0.1 (P1.D#4 ambiguity) MUST migrate to signing the raw 32 bytes at the v1.0.2 cutover; chains created under either input form remain verifiable under their declared <code>spec_version</code>.
             </div>
           </div>
         </section>
@@ -2969,8 +2765,8 @@
               <thead>
                 <tr>
                   <th>Property</th>
-                  <th>Genesis (<code>sequence_number</code> = 1)</th>
-                  <th>Non-genesis (<code>sequence_number</code> &gt; 1)</th>
+                  <th>Genesis (seq = 1)</th>
+                  <th>Non-genesis (seq &gt; 1)</th>
                 </tr>
               </thead>
               <tbody>
@@ -2982,7 +2778,7 @@
                 <tr>
                   <td><code>previous_hash</code></td>
                   <td><code>null</code></td>
-                  <td>Required — <code>current_hash</code> of artifact at <code>sequence_number</code> N-1</td>
+                  <td>Required — <code>current_hash</code> of artifact at seq N-1</td>
                 </tr>
                 <tr>
                   <td>Chain link verification</td>
@@ -3002,13 +2798,11 @@
 
           <p>where <code>sha256_raw_bytes</code> is the 32-byte SHA-256 digest (NOT the <code>sha256:</code> prefix + hex form — see the &sect;4.1 signature input encoding rule).</p>
 
-          <p>The corresponding Ed25519 public key is published by the implementing party (A-Comm Technologies, Inc. or any independent implementor) to allow third-party verification without access to the private key.</p>
+          <p>The corresponding Ed25519 public key is published by the implementing party (A-Comm Inc. or any independent implementor) to allow third-party verification without access to the private key.</p>
 
           <p><strong>Key publication and rotation.</strong> Implementations MUST publish their Ed25519 verification key at a stable URL (<code>/.well-known/aep-public-key</code> or equivalent), tagged with a <code>key_id</code>. Key rotation MUST include an overlap window of at least 90 days during which both old and new keys are published; chains carry <code>signing_key_id</code> at the chain level so verifiers can resolve the correct key.</p>
 
           <p><strong>Key-compromise revocation (NEW in rc.2).</strong> If a signing key is compromised, the implementation MUST publish a revocation statement at the same well-known key URL, identifying the revoked <code>key_id</code> and the revocation time. Verifiers MUST check for a revocation statement when resolving a key; a signature attributed to a time after the stated revocation time MUST fail verification.</p>
-
-          <p><strong><code>did:web</code> key discovery (NEW in v1.0.3, informative).</strong> The well-known URL above remains the required publication method. An implementation may additionally publish its Ed25519 verification key as a verification method in a <code>did:web</code> DID document [<a href="https://www.w3.org/TR/did-core/">W3C DID Core</a>] [<a href="https://w3c-ccg.github.io/did-method-web/">did:web method</a>], so that verifiers that already resolve decentralized identifiers for other wrappers can resolve AEP keys the same way. Where it does, it may carry <code>signing_key_id</code> as a DID URL (for example, <code>did:web:merchant.example#aep-key-2026-11</code>), so that the chain itself names the controller of its signing key and an archived chain still identifies where to resolve the key after a hosting or CDN change. <code>did:web</code> resolution depends on the controller's domain, so it does not by itself keep a chain verifiable after that domain is lost. Verifiers are not required to support <code>did:web</code> in v1.0.3. A normative key-discovery methods registry, a revocation-consumption profile and long-term archive verification are targeted at v1.0.4.</p>
 
           <h4>External Existence Anchoring <span class="badge badge-blue" style="font-size:11px;margin-left:6px;">NEW in rc.2</span></h4>
           <p>The chain and its signature are produced by the implementing party; they attest to integrity, not to <em>existence at a point in time</em> as against that party. Implementations are RECOMMENDED to externally anchor the sealed chain hash (or the exported bundle hash) using at least one of:</p>
@@ -3020,7 +2814,7 @@
           <p>A bundle whose seal is not externally anchored, and whose verification was performed only by the exporting party, carries the <strong>Asserted</strong> verification class as a whole (&sect;2.8, &sect;5); an anchored seal with verification by a party other than the exporter carries a higher class.</p>
 
           <h4>Key-Witness Snapshots <span class="badge badge-blue" style="font-size:11px;margin-left:6px;">NEW in rc.2</span></h4>
-          <p>Disputes arrive months after capture, by which time upstream keys may have rotated. At capture time, implementations SHOULD seal a snapshot of the third-party key material used for envelope verification — JWKS documents, signature-directory entries — into the chain, so that &sect;3.9 envelopes remain verifiable after upstream rotation. Verification against witnessed keys is permitted per the &sect;3.9.11 preamble; the use of witnessed rather than live keys MUST be recorded in the verification result's <code>witnessed</code> member (&sect;5).</p>
+          <p>Disputes arrive months after capture, by which time upstream keys may have rotated. At capture time, implementations SHOULD seal a snapshot of the third-party key material used for envelope verification — JWKS documents, signature-directory entries — into the chain, so that &sect;3.9 envelopes remain verifiable after upstream rotation. Verification against witnessed keys is permitted per the &sect;3.9.11 preamble; the use of witnessed rather than live keys MUST be recorded in the verification result.</p>
 
           <div class="callout callout-danger">
             <div class="callout-icon">&#128683;</div>
@@ -3063,7 +2857,7 @@
               <tr>
                 <td><strong>Hash chain integrity</strong></td>
                 <td><code>hash_chain_intact</code></td>
-                <td>For every artifact (<code>sequence_number</code> &gt; 1): <code>current_artifact.previous_hash == preceding.current_hash</code></td>
+                <td>For every artifact (seq &gt; 1): <code>current_artifact.previous_hash == preceding.current_hash</code></td>
                 <td>An artifact was inserted, deleted, or reordered</td>
               </tr>
               <tr>
@@ -3081,7 +2875,7 @@
               <tr>
                 <td><strong>Chain completeness</strong></td>
                 <td><code>chain_complete</code></td>
-                <td>Every layer in <code>requiredLayers(transaction_type, delegationPresent)</code> (Appendix B) is present at least once among artifacts whose hash and signature checks pass</td>
+                <td><code>total_artifacts == expectedArtifactCount(transaction_type)</code></td>
                 <td>Expected artifact layers are missing (chain may still be valid)</td>
               </tr>
             </tbody>
@@ -3093,66 +2887,25 @@
   "valid": boolean,               // true only if hash_chain_intact AND signatures_valid AND all hashes verify
   "hash_chain_intact": boolean,
   "signatures_valid": boolean,
-  "chain_complete": boolean,      // every expected layer present (Chain completeness, below)
+  "chain_complete": boolean,      // expected artifact count met
   "artifacts_verified": number,   // count of successfully verified artifacts
   "spec_version": "string",       // NEW in v1.0.2 — echoed from chain
-  "verified_at": "string | null", // NEW in v1.0.3 — ISO 8601 UTC; when the checks in this result ran
-  "verification_mode": "'full' | 'cached' | null",  // NEW in v1.0.3 — see Verification time and mode
   "evidence_tier": "'S' | 'A' | 'B' | 'C' | 'D'",  // NEW in v1.0.2 — per §3.9.12
   "protocol_envelopes_verified": [                 // NEW in v1.0.2
     {
       "envelope": "'TAP' | 'AP2' | 'MASTERCARD_VI' | 'ACP' | 'UCP' | 'MCP' |
-                   'x402' | 'A2A' | 'SKYFIRE_KYA' | 'WEB_BOT_AUTH' |
-                   'PRE_EXECUTION_ATTESTATION' | 'VISA_IC'",
-      "verified": boolean,                         // true if and only if status = 'verified'
-      "status": "'verified' | 'failed' | 'unverifiable' | null",  // NEW in v1.0.3 — see Envelope status
-      "unverifiable_reason": "'no_rule' | 'key_unavailable' | 'signature_not_retained' | 'not_supported' | null",
-                                                   // NEW in v1.0.3 — non-null if and only if status = 'unverifiable'
-      "witnessed": "boolean | null",               // NEW in v1.0.3 — true when witnessed keys (§4.3) were used
-      "key_discovery_path": "string",
-      "claims": [                                  // NEW in v1.0.3 — see Envelope claims; null when the
-        {                                          //   envelope makes a single actor claim
-          "claim": "string — e.g. 'payer_authorization', 'facilitator_identity'",
-          "status": "'verified' | 'failed' | 'unverifiable'",
-          "unverifiable_reason": "'no_rule' | 'key_unavailable' | 'signature_not_retained' | 'not_supported' | null",
-          "source": "string | null — where an unverified claim came from"
-        }
-      ] | null
+                   'x402' | 'A2A' | 'SKYFIRE_KYA' | 'WEB_BOT_AUTH'",
+      "verified": boolean,
+      "key_discovery_path": "string"
     }
   ],
-  "cart_payment_binding_verified": "boolean | null", // NEW in v1.0.2 — §3.9.11 rule 4; null when consumer_authorization is absent
-  "pre_execution_attestation_checks": {            // NEW in v1.0.3 — null when no attestation is present
-    "anchor_skew_seconds": "integer | null — authorized_at minus anchor.time",
-    "bounds_conformant":   "boolean | null — at authorization time only (§3.9.21)"
-  } | null,
+  "cart_payment_binding_verified": boolean,        // NEW in v1.0.2 — §3.9.11 rule 4
   "errors": ["string"]            // human-readable error messages if valid = false
 }</code></pre>
 
-        <p><strong>Verification time and mode (NEW in v1.0.3).</strong> <code>verified_at</code> records when the checks in this result ran. <code>verification_mode</code> records how the result was produced: <code>full</code> when the verifier performed every check at <code>verified_at</code>, and <code>cached</code> when the result was computed earlier (for example, at seal time) and is served again under &sect;6.2. A result with <code>verification_mode = cached</code> MUST carry a non-null <code>verified_at</code>. A verifier asked for a cached result that performs full verification instead MUST report <code>full</code>, with <code>verified_at</code> set to the time of that verification.</p>
+        <p><strong>Chain completeness counts.</strong> <code>chain_complete</code> is computed as <code>total_artifacts == expectedArtifactCount(transaction_type)</code> per the v1.0.2 8/7/6/5 counts (Appendix B). A chain MAY be <code>valid: true</code> and <code>chain_complete: false</code> simultaneously when fulfillment has not yet arrived. Post-seal <code>refund</code> artifacts (&sect;3.10) are verified like fulfillment artifacts and do not count toward <code>expectedArtifactCount</code>. Under the Minimal Merchant Profile (&sect;8.6), expected counts apply only to the Full profile.</p>
 
-        <p><strong>Envelope status (NEW in v1.0.3).</strong> Each entry in <code>protocol_envelopes_verified</code> reports one of three states:</p>
-        <ul>
-          <li><code>verified</code>: every rule this specification defines for the envelope was applied, and all passed.</li>
-          <li><code>failed</code>: a rule this specification defines for the envelope was applied, and the envelope did not satisfy it (for example, a signature that does not verify against the resolved key, a prohibited <code>alg</code>, or an expired credential).</li>
-          <li><code>unverifiable</code>: no check was performed. <code>unverifiable_reason</code> MUST state why: <code>no_rule</code> when this specification defines no verification rule for the envelope as captured (for example, an <code>http_payment</code> envelope outside the scope of &sect;3.9.11 rule 7); <code>key_unavailable</code> when a rule exists but no key could be resolved for it, either live or from witnessed key material (&sect;4.3); <code>signature_not_retained</code> when a rule exists but only a digest of the signature was retained (&sect;3.9.17, &sect;3.9.18), so the signature cannot be re-checked; <code>not_supported</code> when this specification defines a verification rule for the envelope, but this verifier does not implement it. Any capture-time result recorded under those sections carries the Asserted class (&sect;2.8).</li>
-        </ul>
-        <p>A verifier MUST NOT report an <code>unverifiable</code> envelope as <code>verified</code> or as <code>failed</code>. <code>verified</code> is <code>true</code> if and only if <code>status</code> is <code>verified</code>. A verifier MUST emit one entry for every non-null sub-wrapper present in the Delegation artifact, including envelopes it could not check; omitting an entry is not a conformant way to report <code>unverifiable</code>.</p>
-
-        <p><strong>Key resolution order (NEW in v1.0.3).</strong> For each envelope, a verifier resolves keys through the envelope's canonical key-discovery path (&sect;3.9.11 rule 1) and, when that yields no usable key, from witnessed key material (&sect;4.3). It reports <code>key_unavailable</code> only when neither source yields a key. When the failure may be transient (for example, the key-discovery endpoint is unreachable), the verifier SHOULD retry before reporting <code>key_unavailable</code>.</p>
-
-        <p><strong>Envelope claims (NEW in v1.0.3).</strong> Where one envelope carries more than one actor claim, the verifier MUST report each claim separately in <code>claims</code>, so that one successful check never satisfies more than one claim. The entry's <code>status</code> is that of the claim its signature rule checks. For x402 (&sect;3.9.10) the claims are <code>payer_authorization</code>, checked by &sect;3.9.11 rule 7, and <code>facilitator_identity</code>, which v1.0.x does not verify and which is therefore reported as <code>unverifiable</code> / <code>no_rule</code> with <code>source</code> set from <code>facilitator_identity_source</code>.</p>
-
-        <p><strong>Witnessed keys (NEW in v1.0.3).</strong> When an envelope's signatures were verified against witnessed key material (&sect;4.3) instead of keys resolved live, the verifier MUST set <code>witnessed</code> to <code>true</code> on that envelope's entry.</p>
-
-        <p><strong>Pre-execution attestation checks (NEW in v1.0.3).</strong> When <code>pre_execution_attestation</code> is present, the verifier records the skew between <code>anchor.time</code> and <code>authorized_at</code> in <code>anchor_skew_seconds</code>, and the result of the bounds check in <code>bounds_conformant</code> (&sect;3.9.11). A <code>false</code> <code>bounds_conformant</code> does not by itself change the envelope's <code>status</code>.</p>
-
-        <p><strong>Chain completeness.</strong> <code>chain_complete</code> is true when every layer expected for the transaction type is present at least once: every artifact type in <code>requiredLayers(transaction_type, delegationPresent)</code> (Appendix B) is the <code>artifact_type</code> of at least one artifact whose hash and signature checks pass, so a tampered record cannot fill a layer. <code>delegationPresent</code> is whether the chain contains a delegation artifact. Discovery is never an expected layer (&sect;3.1). Repeat fulfillment artifacts, post-seal <code>refund</code> artifacts (&sect;3.10) and annotation/rebuttal records (&sect;6.5) do not affect <code>chain_complete</code>; <code>total_artifacts</code> is still reported but is not used for the check. For <code>ai_referral_standard_checkout</code>, whose layers this version does not list, <code>chain_complete</code> is true when the number of artifacts whose hash and signature checks pass, excluding post-seal <code>refund</code> artifacts and annotation/rebuttal records, is at least <code>expectedArtifactCount(transaction_type, delegationPresent)</code>. A chain MAY be <code>valid: true</code> and <code>chain_complete: false</code> simultaneously when fulfillment has not yet arrived. Under the Minimal Merchant Profile (&sect;8.6), expected layers apply only to the Full profile.</p>
-
-        <p><strong>Empty GENERIC delegation.</strong> A delegation artifact whose <code>protocol</code> is <code>GENERIC</code> and whose sub-wrappers are all null does not conform to &sect;3.9.2. The verifier reports it as a warning. As with <code>request_binding_mismatch</code> (&sect;3.9.11 rule 12), the hashes and signatures still verify and the chain stays readable.</p>
-
-        <p id="s5-completeness"><strong>Completeness is not claimed (NEW in v1.0.3).</strong> The hash chain and the seal make a recorded chain tamper-evident: altering any artifact, or removing or reordering an artifact before the seal, fails verification. <code>chain_complete</code> checks only that the expected artifact layers are present. Neither establishes that every event in the transaction was recorded. AEP cannot detect an event that was never submitted, and dropping the most recent post-seal artifacts is not detectable from the chain alone. A valid, sealed and complete chain is therefore a tamper-evident record of what was submitted, not a complete account of the transaction, and MUST NOT be presented as one. External anchoring and verification by a party other than the exporter (&sect;4.3) narrow this gap; they do not close it.</p>
-
-        <p><strong>Verification class of the result (NEW in rc.2).</strong> A verification result produced by the exporting party over a chain whose seal is not externally anchored (&sect;4.3) carries the Asserted class (&sect;2.8) from the perspective of a bundle recipient. An externally anchored seal verified by a party other than the exporter yields a higher class. When witnessed rather than live keys were used for envelope verification (&sect;4.3), the result MUST record that fact in the envelope entry's <code>witnessed</code> member.</p>
+        <p><strong>Verification class of the result (NEW in rc.2).</strong> A verification result produced by the exporting party over a chain whose seal is not externally anchored (&sect;4.3) carries the Asserted class (&sect;2.8) from the perspective of a bundle recipient. An externally anchored seal verified by a party other than the exporter yields a higher class. When witnessed rather than live keys were used for envelope verification (&sect;4.3), the result MUST record that fact.</p>
 
         <div class="callout callout-note">
           <div class="callout-icon">&#9432;</div>
@@ -3189,12 +2942,9 @@
     "signaturesValid": boolean,
     "chainComplete": boolean,
     "artifactsVerified": number,
-    "verifiedAt": "string | null",                    // NEW in v1.0.3 — §5 verified_at
-    "verificationMode": "'full' | 'cached' | null",   // NEW in v1.0.3 — §5 verification_mode
     "errors": ["string"]
-    // ... matches the §5 verification result schema, incl.
-    //     spec_version, evidence_tier, protocol_envelopes_verified
-    //     (with per-entry status, unverifiable_reason and witnessed),
+    // ... matches the §5 v1.0.2 verification result schema, incl.
+    //     spec_version, evidence_tier, protocol_envelopes_verified,
     //     cart_payment_binding_verified
   },
   "artifacts": [EhcArtifactRecord],  // ordered by sequence_number ASC
@@ -3236,14 +2986,14 @@
 
         <h3>6.2 Chain Re-verification on Export</h3>
         <p>Before generating a dispute bundle for a representment-bound export, implementations MUST re-verify the full chain. Any verification failure MUST be surfaced in the bundle's <code>verification</code> object rather than silently omitted. A bundle whose <code>verification.valid = false</code> MUST NOT be exported for submission.</p>
-        <p><strong>Cached-verification mode (NEW in rc.2).</strong> Inquiry-speed channels (pre-dispute data-sharing programs with sub-second response SLAs) cannot absorb a full re-verification per request. Implementations MAY verify at seal time and serve the cached result for inquiry-speed channels. A cached result MUST carry <code>verification_mode = cached</code> and the <code>verified_at</code> of the original verification (&sect;5). Full re-verification remains REQUIRED for representment-bound exports: a bundle whose <code>verification.verificationMode</code> is <code>cached</code> MUST NOT be exported for submission. Before a representment-bound export, an envelope reported <code>key_unavailable</code> because of a possibly transient failure SHOULD be re-verified. Implementations MUST index bundles at seal time: settlement and fulfillment records are late-arriving enrichments to an already-indexed bundle, not preconditions for indexing.</p>
+        <p><strong>Cached-verification mode (NEW in rc.2).</strong> Inquiry-speed channels (pre-dispute data-sharing programs with sub-second response SLAs) cannot absorb a full re-verification per request. Implementations MAY verify at seal time and serve the cached result — carrying a <code>verified_at</code> timestamp — for inquiry-speed channels; full re-verification remains REQUIRED for representment-bound exports. Implementations MUST index bundles at seal time: settlement and fulfillment records are late-arriving enrichments to an already-indexed bundle, not preconditions for indexing.</p>
         <p>A bundle's verification result also carries a verification class per &sect;5 and &sect;4.3: a self-verified, unanchored bundle is Asserted as a whole; an externally anchored, independently verified bundle carries a higher class.</p>
 
         <h3>6.3 Test Vectors</h3>
-        <p>Conformant implementations MUST verify their canonicalization, signing, and verification stacks against the AEP test vectors published at <a href="https://github.com/A-Comm-Tech/a-comm-evidence-protocol/tree/main/vectors/v1.0.3">github.com/A-Comm-Tech/a-comm-evidence-protocol/tree/main/vectors/v1.0.3</a>. The vector set includes:</p>
+        <p>Conformant implementations MUST verify their canonicalization, signing, and verification stacks against the AEP test vectors published at <a href="https://github.com/A-Comm-Tech/aep-spec/tree/main/vectors/v1.0.3-rc.2">github.com/A-Comm-Tech/aep-spec/tree/main/vectors/v1.0.3-rc.2</a>. The vector set includes:</p>
         <ul>
           <li><strong>(a)</strong> a genesis artifact with canonical JSON byte stream + expected SHA-256</li>
-          <li><strong>(b)</strong> a 7-artifact chain showing each <code>previous_hash</code></li>
+          <li><strong>(b)</strong> an 8-artifact chain showing each <code>previous_hash</code></li>
           <li><strong>(c)</strong> a signed DisputeBundle with public key and verification trace</li>
           <li><strong>(d)</strong> a multi-protocol delegation showing S-tier evaluation (TAP + AP2 + x402)</li>
           <li><strong>(e)</strong> a TAP RFC 9421 signature verification example (input + headers + recovered signer)</li>
@@ -3256,7 +3006,6 @@
 
         <h3 id="s6-4">6.4 Network Evidence Renderers <span class="badge badge-blue" style="font-size:11px;margin-left:6px;">NEW in rc.2</span></h3>
         <p>Beyond the PSP field mappings of Appendix C, two network-facing renderer profiles are defined. Both draw dispute-usable identifier values from the raw plane per &sect;8.2.1.</p>
-        <p><strong>Scope (NEW in v1.0.3).</strong> The requirements of these profiles bind an Implementer that claims a network renderer profile (&sect;0.1). A chain produced without a raw plane remains a conformant chain; it cannot be rendered under these profiles, and an Implementer that does not claim them MUST NOT imply that it does.</p>
 
         <h4>Compelling-Evidence Renderer Profile (fraud reason codes)</h4>
         <p>Network compelling-evidence qualification is built on structured identity elements matched across the disputed transaction and prior undisputed transactions. The renderer MUST populate, from the raw plane:</p>
@@ -3393,29 +3142,29 @@
         → POST /v1/events/referral (referral tracking script)
         → EHC transaction created; discovery + referral artifacts appended
         → Response includes: { ehc_transaction_id: "txn_..." }
-        → Store the ehc_transaction_id in the browser session
-                 (session storage and/or a Secure, SameSite=None cookie)
+        → Store: sessionStorage.setItem("acomm_ehc_transaction_id", id)
+                 + cookie: acomm_ehc=txn_...; SameSite=None; Secure
 
 2.  Consumer adds product to cart
-        → the commerce platform's client-side cart event fires
+        → Shopify Web Pixel: analytics.subscribe("product_added_to_cart", ...)
         → POST /v1/ehc/artifacts  { artifact_type: "intent", ... }
-          Auth: session-token header (not cookie)
-        → Intent artifact appended (sequence_number 3)
+          Auth: X-Acomm-Session header (session token, not cookie)
+        → Intent artifact appended (seq 3)
 
 3.  Consumer proceeds to checkout
-        → the platform's checkout extension point
-        → reads cart lines + total → cart artifact payload
+        → Shopify Checkout Extension (purchase.checkout.block.render)
+        → useCartLines() + useTotalAmount() → cart artifact payload
         → POST /v1/ehc/artifacts  { artifact_type: "cart", confirmed: true, ... }
-        → Cart artifact appended (sequence_number 5 or 3)
-        → the ehc_transaction_id is carried on an order-level metadata field
+        → Cart artifact appended (seq 5 or 3)
+        → Sets Shopify order metafield: acomm_ehc_transaction_id = txn_...
 
 4.  Consumer pays
-        → the PSP creates the payment authorization with metadata:
-            { ehc_transaction_id: "txn_..." }
-        → the payment-success webhook fires
+        → Stripe PaymentIntent created with metadata:
+            { acls_ehc_transaction_id: "txn_...", acls_account_id: "acc_..." }
+        → payment_intent.succeeded webhook fires
         → Authorization artifact appended + chain sealed</code></pre>
 
-          <p>The <code>ehc_transaction_id</code> is the single token that ties all four steps together. Implementations must propagate it from the initial referral response through to the PSP's payment-authorization metadata. Loss of this token at any step results in an incomplete chain.</p>
+          <p>The <code>ehc_transaction_id</code> is the single token that ties all four steps together. Implementations must propagate it from the initial referral response through to the Stripe PaymentIntent metadata. Loss of this token at any step results in an incomplete chain.</p>
         </section>
       </section>
 
@@ -3472,7 +3221,7 @@ CREATE TRIGGER ehc_artifacts_immutability_delete
             <li>The entire artifact chain must be exportable without exposing any PII that could identify the consumer to a third-party reviewer.</li>
           </ul>
 
-          <p><strong>&sect;8.2 MUST-1: session_id_hash construction.</strong> <code>session_id_hash</code> MUST be HMAC-SHA256 with a per-merchant server-side salt, never the raw token. The salt rotation policy is defined in &sect;2.7. The Referral payload MUST NOT carry a raw <code>session_token</code> (&sect;3.2).</p>
+          <p><strong>&sect;8.2 MUST-1: session_id_hash construction.</strong> <code>session_id_hash</code> MUST be HMAC-SHA256 with a per-merchant server-side salt, never the raw token. The salt rotation policy is defined in &sect;2.7. The v1.0.1 reference implementation Referral payload still carries <code>session_token</code> (P1.W#5); the v1.0.2+ reference implementation MUST remove that field before ship.</p>
 
           <h4 id="s8-2-1">8.2.1 Two-Plane Evidence Model (Evidence Custodian) <span class="badge badge-blue" style="font-size:11px;margin-left:6px;">NEW in rc.2</span></h4>
           <p>AEP evidence is held in two planes:</p>
@@ -3488,8 +3237,6 @@ CREATE TRIGGER ehc_artifacts_immutability_delete
             <li><strong>Sealed disclosure log.</strong> Every re-disclosure of raw-plane values MUST be recorded as a sealed disclosure-log artifact, so that the disclosure trail is itself tamper-evident.</li>
             <li><strong>Erasure semantics.</strong> Erasure of a data subject's raw-plane values is performed by key-shred of the raw plane (GDPR Art. 17); the hash chain is retained under Art. 17(3)(e) (establishment, exercise, or defense of legal claims). The raw-plane retention clock MUST NOT exceed the chain retention clock (&sect;8.5).</li>
           </ol>
-          <p><strong>Scope of the role (NEW in v1.0.3).</strong> The obligations above bind an Implementer when it claims the Evidence Custodian role (&sect;0.1). Producing conformant chains does not require operating the raw plane or holding or delegating that role, and the absence of a raw plane does not affect chain validity (&sect;5). An Implementer that holds no raw plane MUST disclose that raw-plane capabilities are unavailable rather than imply them.</p>
-          <p><strong>Custodian independence (NEW in v1.0.3).</strong> The Evidence Custodian SHOULD be operationally independent of the party whose disputes it serves. Self-custody is permitted, and MUST be disclosed.</p>
           <p><em>Rationale:</em> card-network compelling-evidence programs require clear-text identifier values for element matching — hashed values do not qualify (&sect;6.4). The two-plane model preserves AEP's PII-minimal chain while making the chain's evidence usable in those programs.</p>
         </section>
 
@@ -3543,7 +3290,7 @@ function containsRawPaymentCredentials(payload: Record&lt;string, unknown&gt;): 
 
           <p>The idempotency key must be stored with a UNIQUE constraint on the artifacts table. A duplicate key violation on insert should return the existing artifact rather than raising an error.</p>
 
-          <p><strong>Out-of-order ingestion (rc.2).</strong> Artifacts are ordered by <code>sequence_number</code>, not by arrival: ingestion MAY be out of order pre-seal, and implementations MUST reorder artifacts into <code>sequence_number</code> order before sealing. Post-seal appends (&sect;2.5) arrive in any order.</p>
+          <p><strong>Out-of-order ingestion (rc.2).</strong> Artifacts are ordered by <code>seq</code>, not by arrival: ingestion MAY be out of order pre-seal, and implementations MUST reorder artifacts into <code>seq</code> order before sealing. Post-seal appends (&sect;2.5) arrive in any order.</p>
         </section>
 
         <section id="s8-retention">
@@ -3580,12 +3327,10 @@ function containsRawPaymentCredentials(payload: Record&lt;string, unknown&gt;): 
           <h3>8.6 Minimal Merchant Profile <span class="badge badge-blue" style="font-size:11px;margin-left:6px;">NEW in rc.2</span></h3>
           <p>A merchant MAY conform to AEP under a reduced profile consisting of the artifacts the merchant can emit from its own systems:</p>
           <ul>
-            <li><code>intent</code>, <code>policy</code>, <code>cart</code>, and <code>authorization</code> artifacts (plus post-seal <code>fulfillment</code> and <code>refund</code>), merchant-signed per &sect;4.3;</li>
+            <li><code>intent</code>, <code>cart</code>, and <code>authorization</code> artifacts (plus post-seal <code>fulfillment</code> and <code>refund</code>), merchant-signed per &sect;4.3;</li>
             <li><code>protocol</code> per &sect;3.9 as observed, or <code>GENERIC</code> when no protocol envelope is observed.</li>
           </ul>
           <p>Discovery, referral, and delegation artifacts are emitted by agent platforms and PSPs when available. Their absence MUST NOT penalize chain completeness for this profile: the expected artifact counts of &sect;2.2 apply only to the Full profile. A Minimal-profile chain is <code>chain_complete: true</code> when its own expected artifacts are present and verify.</p>
-          <p><strong>Policy artifact (NEW in v1.0.3).</strong> The <code>policy</code> artifact is part of this profile: it is emitted by the merchant's own systems, and &sect;3.4 requires it before authorization. The exemption above for artifacts emitted by agent platforms and PSPs does not extend to it. A merchant without a policy engine meets this requirement with an auto-generated policy artifact, which &sect;3.4 requires to be distinguishable from an evaluated one.</p>
-          <p><strong>Raw plane (NEW in v1.0.3).</strong> This profile does not require the merchant to operate the raw plane, or to hold or delegate the Evidence Custodian role (&sect;8.2.1). A Minimal-profile merchant that does neither still produces conformant chains, and discloses the raw-plane capabilities it does not claim (&sect;0.1).</p>
         </section>
 
         <section id="s8-platform-profile">
@@ -3595,7 +3340,7 @@ function containsRawPaymentCredentials(payload: Record&lt;string, unknown&gt;): 
             <li><strong>countersigning the Intent artifact</strong> (&sect;3.3) — product, price, quantity, and agent identity, signed with the platform's existing keys; and/or</li>
             <li><strong>supplying <code>request_binding</code> material</strong> (&sect;3.9.19) for requests its agents originate.</li>
           </ul>
-          <p>A platform under this profile has NO obligation to emit <code>query_category</code>, <code>citation_position</code>, or any ranking-derived field. Chains carrying a platform-countersigned Intent artifact are eligible for elevated tiers per &sect;3.9.12. The &sect;6.5 named-actor rights and safe-harbor term apply to all platform-emitted artifacts.</p>
+          <p>A platform under this profile has NO obligation to emit <code>query_hash</code>, <code>citation_position</code>, or any ranking-derived field. Chains carrying a platform-countersigned Intent artifact are eligible for elevated tiers per &sect;3.9.12. The &sect;6.5 named-actor rights and safe-harbor term apply to all platform-emitted artifacts.</p>
         </section>
       </section>
 
@@ -3606,13 +3351,13 @@ function containsRawPaymentCredentials(payload: Record&lt;string, unknown&gt;): 
       <!-- ══════════════════════════════════════════════ -->
       <section id="s9" class="section-anchor">
         <h2>9. A-Comm's Position in the Transaction Flow</h2>
-        <p>A-Comm Technologies, Inc. is the maintainer of the AEP reference implementation and the primary evidence custodian for merchants using the A-Comm platform. A-Comm is <strong>adjacent to the payment path, not in it.</strong> A-Comm is the black box recorder for agentic commerce — parallel to the transaction, never gating it. A-Comm does not move money, authorize charges, or hold funds. PSPs and card networks remain in the payment path. A-Comm is the evidence capture layer attached to every step.</p>
+        <p>A-Comm Inc. is the maintainer of the AEP reference implementation and the primary evidence custodian for merchants using the A-Comm platform. A-Comm is <strong>adjacent to the payment path, not in it.</strong> A-Comm is the black box recorder for agentic commerce — parallel to the transaction, never gating it. A-Comm does not move money, authorize charges, or hold funds. PSPs and card networks remain in the payment path. A-Comm is the evidence capture layer attached to every step.</p>
 
         <div class="callout callout-note">
           <div class="callout-icon">&#9432;</div>
           <div class="callout-body">
             <strong>Scope of this section</strong>
-            This section describes the operational and regulatory positioning of A-Comm Technologies, Inc. as the reference AEP implementer. It is non-normative with respect to the protocol itself — any party may implement AEP in any transaction position. The positioning rules below apply to A-Comm's own deployment.
+            This section describes the operational and regulatory positioning of A-Comm Inc. as the reference AEP implementer. It is non-normative with respect to the protocol itself — any party may implement AEP in any transaction position. The positioning rules below apply to A-Comm's own deployment.
           </div>
         </div>
 
@@ -3655,7 +3400,7 @@ function containsRawPaymentCredentials(payload: Record&lt;string, unknown&gt;): 
 
         <section id="s9-3">
           <h3>9.3 What AEP / A-Comm Is NOT</h3>
-          <p>The AEP reference implementation, and A-Comm Technologies, Inc. as its primary operator, is explicitly not in any of the following categories:</p>
+          <p>The AEP reference implementation, and A-Comm Inc. as its primary operator, is explicitly not in any of the following categories:</p>
 
           <div class="callout callout-danger">
             <div class="callout-icon">&#10006;</div>
@@ -3872,7 +3617,7 @@ function containsRawPaymentCredentials(payload: Record&lt;string, unknown&gt;): 
       <!-- ══════════════════════════════════════════════ -->
       <section id="appendix-b" class="section-anchor">
         <h2>Appendix B — JSON Schema Reference</h2>
-        <p>The following is the TypeScript interface for the artifact hash input, which defines all fields that contribute to <code>current_hash</code>. This interface is the normative reference for hash computation. The &sect;2.7 chain-level fields (<code>chain_id</code>, <code>merchant_id</code>, <code>session_id_hash</code>, <code>spec_version</code>) are carried inside <code>metadata</code> on every artifact in a chain whose <code>spec_version</code> is 1.0.3 or later (&sect;2.7, &sect;4.1); <code>ChainLevelMetadata</code> below is the required shape for those chains.</p>
+        <p>The following is the TypeScript interface for the artifact hash input, which defines all fields that contribute to <code>current_hash</code>. This interface is the normative reference for hash computation. The &sect;2.7 chain-level fields (<code>chain_id</code>, <code>merchant_id</code>, <code>session_id_hash</code>, <code>spec_version</code>) are intentionally absent: they are NOT part of the per-artifact hash input (&sect;2.7, &sect;4.1).</p>
 
         <pre><code>interface ArtifactHashInput {
   artifact_type: ArtifactType;
@@ -3887,11 +3632,7 @@ function containsRawPaymentCredentials(payload: Record&lt;string, unknown&gt;): 
    */
   interaction_channel: 'voice' | 'text_chat' | 'voice_and_text' | null;
   payload: Record&lt;string, unknown&gt;;
-  /**
-   * spec_version 1.0.3 or later: MUST be a ChainLevelMetadata (§2.7).
-   * Earlier versions, including aep-1.0.3-rc.2: any object, or null.
-   */
-  metadata: ChainLevelMetadata | Record&lt;string, unknown&gt; | null;
+  metadata: Record&lt;string, unknown&gt; | null;
   /**
    * null ONLY for genesis artifact (sequence_number = 1).
    * Required and non-null for all subsequent artifacts.
@@ -3899,15 +3640,6 @@ function containsRawPaymentCredentials(payload: Record&lt;string, unknown&gt;): 
   previous_hash: string | null;
   /** ISO 8601 UTC string — RFC 3339 'Z' suffix required */
   timestamp: string;
-}
-
-/** §2.7 chain-level fields, required in metadata at spec_version 1.0.3 or later. */
-interface ChainLevelMetadata {
-  chain_id: string;          // UUID
-  merchant_id: string;
-  session_id_hash: string;   // 'sha256:' + hex, §2.7
-  spec_version: string;      // e.g. 'aep-1.0.3'
-  [key: string]: unknown;    // other metadata members are allowed
 }
 
 type ArtifactType =
@@ -3926,76 +3658,27 @@ type TransactionType =
   | 'direct_web';
 
 /**
- * Layers that must each be present at least once for chain_complete (§5).
- * delegationPresent: whether the chain contains a delegation artifact (§3.9.2).
- * Discovery is optional on every type and is never an expected layer (§3.1).
- * Only artifacts whose hash and signature checks pass fill a layer.
- * Returns null for ai_referral_standard_checkout, whose layers this version
- * does not list; §5 states the count-based check used for that type.
+ * Expected artifact count for chain_complete verification (v1.0.2: 8/7/6/5).
+ * Counts assume an agentic protocol is in play and `delegation` is present.
+ * For protocol = GENERIC chains where `delegation` is omitted, expected counts
+ * drop by 1 (7/6/5/5).
  */
-function requiredLayers(type: TransactionType, delegationPresent: boolean): ArtifactType[] | null {
-  const delegation: ArtifactType[] = delegationPresent ? ['delegation'] : [];
+function expectedArtifactCount(type: TransactionType, protocol: string): number {
+  const hasDelegation = protocol !== 'GENERIC';
   switch (type) {
     case 'ai_referral_agent_session':
-      return ['referral', 'intent', ...delegation, 'policy', 'cart', 'authorization', 'fulfillment'];
+      return hasDelegation ? 8 : 7;
     case 'ai_referral_standard_checkout':
-      return null;
+      return hasDelegation ? 7 : 6;
     case 'agent_session_only':
-      return ['intent', ...delegation, 'policy', 'cart', 'authorization', 'fulfillment'];
+      return hasDelegation ? 6 : 5;
     case 'direct_web':
-      return ['intent', 'policy', 'cart', 'authorization', 'fulfillment'];
-  }
-}
-
-/**
- * Artifact count when each layer of the type, including optional discovery,
- * appears once (the §2.2 Expected Artifacts column). A minimum, not an exact
- * count. delegationPresent: whether the chain contains a delegation artifact.
- */
-function expectedArtifactCount(type: TransactionType, delegationPresent: boolean): number {
-  switch (type) {
-    case 'ai_referral_agent_session':
-      return delegationPresent ? 8 : 7;
-    case 'ai_referral_standard_checkout':
-      return delegationPresent ? 7 : 6;
-    case 'agent_session_only':
-      return delegationPresent ? 6 : 5;
-    case 'direct_web':
-      return 5;
+      return 5; // delegation never present
   }
 }
 
 /** Settlement rail on the Authorization payload (NEW in v1.0.3, §3.6) */
 type SettlementRail = 'card' | 'stablecoin' | 'account' | 'real_time_rails';
-
-/**
- * Policy payload (§3.4). Optional members added in v1.0.3: deciding_rule,
- * enforcement_result, escalation_target, auto_generated. risk_score is
- * optional and nullable from v1.0.3.
- */
-interface PolicyPayload {
-  decision_id: string;
-  policy_engine_vendor: string;
-  policy_version: string;
-  outcome: 'approved' | 'blocked' | 'escalated';
-  escalated: boolean;                                   // equals outcome === 'escalated' (spec_version 1.0.3+)
-  risk_score?: number | null;                           // integer 0–100; absent or null when no score was computed
-  rules_triggered: string[];                            // no ordering semantics
-  deciding_rule?: string;                               // NEW in v1.0.3
-  enforcement_result?: PolicyEnforcementResult;         // NEW in v1.0.3; descriptive only
-  escalation_target?: PolicyEscalationTarget;           // NEW in v1.0.3; absent unless outcome === 'escalated'
-  auto_generated?: boolean;                             // NEW in v1.0.3; true only without an engine evaluation
-  reason?: string;                                      // required if outcome is 'blocked' or 'escalated'
-  evaluated_at: string;
-  captured_at: string;
-  idempotency_key: string;
-}
-
-type PolicyEnforcementResult =
-  | 'enforced' | 'observed' | 'overridden'
-  | 'failed_open' | 'failed_closed' | 'not_applicable';
-
-type PolicyEscalationTarget = 'merchant' | 'consumer';
 
 // ───── Delegation sub-wrapper interfaces (§3.9) ─────
 
@@ -4016,7 +3699,6 @@ interface DelegationProtocolMetadata {
   tool_invocation: McpToolInvocation | null;
   vic_payment_payload: VicPaymentPayload | null;
   request_binding: RequestBinding | null;                 // NEW in v1.0.3
-  pre_execution_attestation: PreExecutionAttestation | null;  // NEW in v1.0.3
   raw_protocol_payload: string;
 }
 
@@ -4043,8 +3725,7 @@ interface MastercardVerifiableIntent { /* per §3.9.15 */ }
 interface KyaIdentity               { /* per §3.9.16 */ }
 interface KyaPayment                { /* per §3.9.17 */ }
 interface WebBotAuth                { /* per §3.9.18 */ }
-interface RequestBinding            { /* per §3.9.19 */ }
-interface PreExecutionAttestation   { /* per §3.9.21 */ }</code></pre>
+interface RequestBinding            { /* per §3.9.19 */ }</code></pre>
       </section>
 
       <hr class="divider" />
@@ -4053,8 +3734,8 @@ interface PreExecutionAttestation   { /* per §3.9.21 */ }</code></pre>
       <!-- APPENDIX C: STRIPE EVIDENCE MAPPING -->
       <!-- ══════════════════════════════════════════════ -->
       <section id="appendix-c" class="section-anchor">
-        <h2>Appendix C — PSP Dispute-Evidence Mapping</h2>
-        <p>An AEP <code>DisputeBundle</code> maps directly onto a PSP's dispute-evidence API. The mapping below is worked against one widely used PSP's Dispute Evidence API as a concrete example (Stripe; <a href="https://stripe.com/docs/api/disputes/update#update_dispute-evidence">stripe.com/docs/api/disputes/update</a>); the same artifact-to-field structure applies to other PSP and card-network evidence formats.</p>
+        <h2>Appendix C — Stripe Evidence API Mapping</h2>
+        <p>An AEP <code>DisputeBundle</code> maps directly to Stripe's Dispute Evidence API fields (<a href="https://stripe.com/docs/api/disputes/update#update_dispute-evidence">stripe.com/docs/api/disputes/update</a>). The following mapping is implemented in the reference implementation's <code>stripe-formatter.ts</code>.</p>
 
         <div class="callout callout-warn">
           <div class="callout-icon">&#9888;</div>
@@ -4069,7 +3750,7 @@ interface PreExecutionAttestation   { /* per §3.9.21 */ }</code></pre>
           <table>
             <thead>
               <tr>
-                <th>PSP evidence field</th>
+                <th>Stripe field</th>
                 <th>AEP source</th>
                 <th>Rendered content</th>
               </tr>
@@ -4099,7 +3780,7 @@ interface PreExecutionAttestation   { /* per §3.9.21 */ }</code></pre>
           <table>
             <thead>
               <tr>
-                <th>PSP evidence field</th>
+                <th>Stripe field</th>
                 <th>AEP source</th>
                 <th>Content</th>
               </tr>
@@ -4222,40 +3903,6 @@ Completed: 2026-06-21T14:08:19Z
             </thead>
             <tbody>
               <tr>
-                <td><strong>v1.0.3-final (in progress)</strong></td>
-                <td>&mdash;</td>
-                <td>
-                  <p><strong>Empty GENERIC delegation and expected counts (#96):</strong> vector (b) no longer carries a delegation artifact with <code>protocol</code> <code>GENERIC</code> and every sub-wrapper null, which &sect;3.9.2 requires to be omitted; (b) is now a 7-artifact chain (&sect;6.3). &sect;3.9.2 states that delegation is present exactly when that rule requires it, and &sect;3.9.12 D-tier reads as no delegation artifact. Appendix B <code>expectedArtifactCount</code> takes <code>delegationPresent</code> (whether the chain contains a delegation artifact) in place of <code>protocol</code>. &sect;5 reports an empty GENERIC delegation as a warning.</p>
-                  <p><strong>Cross-artifact field names and presence (#97):</strong> &sect;2.7 uses the Appendix B names <code>sequence_number</code>, <code>artifact_type</code> and <code>actor_type</code> and states where each field lives; the chain-level fields are carried in hashed <code>metadata</code> on every artifact, per the I3 disposition (&sect;2.7, &sect;4.1, Appendix B <code>ChainLevelMetadata</code>), required for chains at <code>spec_version</code> 1.0.3 or later in the same way as <code>tap_key_id</code> (#46), so chains at earlier versions, including <code>aep-1.0.3-rc.2</code>, stay valid; for 1.0.3 or later the bundle-level alternative and the "bundle signature" reference are removed. The <code>signing_actor</code> row is replaced by a pointer to the per-type sections. &sect;3.9.4 adds payload-level <code>captured_at</code> and <code>idempotency_key</code> on delegation, required for chains at <code>spec_version</code> 1.0.3 or later. <code>seq</code> becomes <code>sequence_number</code> in &sect;4.2, &sect;5, &sect;7.3 and &sect;8.4.</p>
-                  <p><strong>Layer rule for chain completeness (#98, #103):</strong> &sect;5 <code>chain_complete</code> is true when every expected layer is present at least once among artifacts whose hash and signature checks pass, via Appendix B <code>requiredLayers</code>; repeat fulfillment, refund and annotation/rebuttal records do not affect it, and &sect;2.2 counts are minimums. This is a behavioral change: a chain can get a different <code>chain_complete</code> result than under the count rule. &sect;3.1: discovery is never an expected layer. <code>ai_referral_standard_checkout</code> keeps a count-based minimum until its layers are listed (#79).</p>
-                  <p><strong>Verifier-result clarifications (#99):</strong> &sect;5 adds <code>unverifiable_reason</code> <code>not_supported</code> and envelope value <code>VISA_IC</code>; <code>cart_payment_binding_verified</code> is <code>boolean | null</code>, null when <code>consumer_authorization</code> is absent. &sect;0.1 defines <code>base64url</code> as unpadded (RFC 7515), and &sect;3.9.11 rule 4 comparisons are exact string comparisons with no decoding.</p>
-                  <p><strong>Fulfillment address match limit (#100):</strong> &sect;3.7 no longer says <code>delivery_address_match</code> cannot be forged; it states that the value is recomputable from two hashes in the chain, that the &sect;5 checks in this version do not recompute it, and what recomputation can and cannot detect.</p>
-                  <p><strong>Key ordering (#17, I17):</strong> &sect;4.1 sorts member names by UTF-16 code unit per RFC 8785, matching vector (h), which adds a non-BMP member-name case.</p>
-                  <p><strong>Test vectors for v1.0.3:</strong> &sect;6.3 points to <code>vectors/v1.0.3</code>. Vector (a) and the test keys are unchanged from rc.2; (a) declares <code>aep-1.0.3-rc.2</code>, so the 1.0.3 metadata requirement does not apply to it. Vector (b) is regenerated once for 1.0.3: 7 artifacts (#96), the &sect;2.7 chain-level fields in hashed <code>metadata</code> and payload-level <code>captured_at</code> and <code>idempotency_key</code> on authorization (#97), and on the policy artifact <code>auto_generated: true</code> with no <code>risk_score</code> (&sect;3.4), with <code>spec_version</code> <code>aep-1.0.3</code>. Vector (h) keeps the five rc.2 cases unchanged and adds the non-BMP case (I17). Classes (c) to (g) and (i) to (m) follow in v1.0.4.</p>
-                  <p><strong>Mastercard VI layer types (#24):</strong> &sect;3.9.15 <code>credential_chain[].typ</code> adds <code>sd+jwt</code> for the issuer-signed L1 root, so Immediate-mode chains (L1 + L2) are representable; the expected <code>typ</code> per layer is stated. &sect;3.9.15 remains PROVISIONAL.</p>
-                  <p><strong>TAP key id (#46):</strong> &sect;3.9.6 adds <code>tap_key_id</code>, required for chains at <code>spec_version</code> 1.0.3 or later, with parse-from-<code>tap_signature_input</code> accepted as a fallback for one MINOR cycle (deprecation target v1.1.0). &sect;3.9.11 rule 3 requires <code>tap_key_id</code> to equal the <code>keyid</code> in <code>tap_signature_input</code> when both are present.</p>
-                  <p><strong>Verification result (#15; third state per #60 and #58):</strong> &sect;5 verification result adds <code>verified_at</code>, <code>verification_mode</code> (<code>full | cached</code>), and per-envelope <code>status</code> (<code>verified | failed | unverifiable</code>), <code>unverifiable_reason</code> (<code>no_rule | key_unavailable | signature_not_retained</code>) and <code>witnessed</code>, all nullable and additive. Verifiers emit an entry for every present sub-wrapper, resolve keys live and then from witnessed material, and never report an <code>unverifiable</code> envelope as verified or failed; &sect;3.9.12 tier criteria count only <code>verified</code> envelopes. &sect;6.1 <code>verification</code> echoes <code>verifiedAt</code> and <code>verificationMode</code>. &sect;6.2 cached mode and the &sect;4.3 / &sect;3.9.11 / &sect;5 witnessed-key requirements now name these fields.</p>
-                  <p><strong>x402 payer and facilitator (#68, #60, #58):</strong> &sect;2.6 and &sect;3.9.11 rules 1 and 7 identify the EIP-712-recovered signer as the <code>payer</code> (payer authorization), not the facilitator. &sect;3.9.10 adds <code>facilitator_identity_source</code>, <code>transaction_submitter</code> and <code>capture_authorizer</code> with stated signal classes, forbids inferring one rail role from another, recommends CAIP-2 for <code>network</code>, and adds a legacy EVM network alias table. Rule 7 is declared the complete x402 rule for v1.0.x; other schemes and networks report <code>unverifiable</code> / <code>no_rule</code>. &sect;5 envelope entries add <code>claims</code> so payer authorization and facilitator identity are reported separately. &sect;2.1 post-seal sentence aligned with &sect;2.5.</p>
-                  <p><strong>Web Bot Auth tag and nonce (#23, #25):</strong> &sect;3.9.18 <code>wba_tag</code> must be present and match the tag value registered by the framework identified in <code>wba_signature_agent</code>, with <code>web-bot-auth</code> expected only where no <code>wba_signature_agent</code> is given; &sect;3.9.11 rule 11 asserts presence and consistency instead of a hardcoded literal. &sect;3.9.18 adds nullable <code>wba_nonce</code>.</p>
-                  <p><strong>Timestamp skew for pre-issued credentials (#70 item a):</strong> &sect;3.9.11 rule 2 states that a credential issued in advance of the transaction it authorizes, such as the AP2 Open Checkout Mandate, is bound by its own <code>exp</code>; the 24-hour bound applies to every other sub-wrapper timestamp, in particular per-request envelopes (TAP, Web Bot Auth, <code>request_binding</code>).</p>
-                  <p><strong>Merchant authenticity class (#21):</strong> &sect;2.8 classes merchant authenticity as Asserted in any wrapper composition carrying no merchant-controlled key (today only UCP resolves to one) and Attested only where such a wrapper is present; the class survives export. A chain-level merchant-domain assertion is deferred to v1.0.4 with the key-discovery registry (#36).</p>
-                  <p><strong>Visa consented supplementary identifiers (#56):</strong> &sect;3.9.13 adds optional <code>consumer_recognition.additional_identifiers[]</code> (<code>identifier_type</code>, <code>issuer</code>, <code>value_hash</code>, <code>value_ref</code>, <code>delivery</code>). Entries are Asserted, never contribute to Attested-tier attribution, keep raw values on the raw plane, and imply no network attestation. &sect;3.9.13 remains PROVISIONAL.</p>
-                  <p><strong>Identity-transport profiles (#69):</strong> &sect;3.9.16 <code>kya_identity</code> gains a nullable <code>identity_profile</code> discriminator (<code>skyfire_kya</code> when absent), so the slot holds multiple issuer profiles on the construction &sect;3.9.N uses; the existing field set is the <code>skyfire_kya</code> profile and chains written before v1.0.3-final stay valid. &sect;3.9.11 rule 9 is profile-dispatched, and an undefined profile reports <code>unverifiable</code> / <code>no_rule</code>.</p>
-                  <p><strong>Visa wrapper field corrections (#47):</strong> &sect;3.9.13 adds nullable <code>kid</code> / <code>alg</code> / <code>signature</code> to <code>consumer_recognition</code>, <code>payment_container</code> and <code>browsing_iou</code>; <code>payment_container.nonce</code>; <code>credential_hash</code> in <code>container_type</code>; <code>browsing_iou.uri</code> and <code>payment_service</code>; <code>card_metadata.last_four</code> and <code>short_description</code>; and an optional <code>id_token_claims</code> with <code>sub</code> restricted to the raw plane and a chain-plane digest. &sect;3.9.11 adds rule 13 (nonce equality, signature base, key selection by <code>kid</code>). &sect;3.9.13 remains PROVISIONAL.</p>
-                  <p><strong>Settlement-neutral S-tier route (#59):</strong> the &sect;3.9.12 S-tier route through x402 requires a payment authorization verified under &sect;3.9.11 in place of a finalized on-chain <code>transaction_hash</code>, so settlement timing no longer determines the tier. Settlement posture as a separate export-time result, and tier recomputation across the full chain, remain targeted at v1.1.0.</p>
-                  <p><strong>Surface binding (#42):</strong> &sect;3.9.21 <code>binding</code> gains an optional nullable <code>surface_binding</code> (<code>origin</code>, <code>content_digest</code>, <code>method</code>), populated when the issuer is independent or PSP-operated. The &sect;3.9.11 re-derivation rule and the <code>method</code> registry are deferred to v1.0.4.</p>
-                  <p><strong>Policy artifact in the Minimal Merchant Profile (#49):</strong> &sect;8.6 adds <code>policy</code> to the profile's artifact set, resolving the contradiction with the &sect;3.4 MUST. &sect;3.4 adds optional <code>auto_generated</code>, which for chains at <code>spec_version</code> 1.0.3 or later MUST be <code>true</code> on a policy artifact generated without an engine evaluation, so that auto-generated, absent and evaluated policy artifacts are distinguishable without relying on <code>policy_engine_vendor</code> or <code>policy_version</code>. Compatibility note: an rc.2 Minimal-profile chain without a policy artifact now reports <code>chain_complete: false</code> under &sect;8.6; <code>valid</code> is unaffected. Such a chain already departed from the &sect;3.4 MUST.</p>
-                  <p><strong>Optional <code>risk_score</code> (#50):</strong> &sect;3.4 <code>risk_score</code> becomes optional and nullable; for chains at <code>spec_version</code> 1.0.3 or later, a producer MUST NOT emit <code>0</code> in place of a score it did not compute. The pilot auto-generation path no longer emits <code>risk_score: 0</code>. A companion basis field is deferred to v1.0.4.</p>
-                  <p><strong>Enforcement result (#51):</strong> &sect;3.4 adds optional, descriptive-only <code>enforcement_result</code> (<code>enforced | observed | overridden | failed_open | failed_closed | not_applicable</code>) with a stated precedence, permitted pairings with <code>outcome</code>, and the statement that the value is the producer's own report, so an undetected degradation still reads <code>enforced</code>. It carries no gating semantics.</p>
-                  <p><strong>Escalation target (#53):</strong> &sect;3.4 adds optional <code>escalation_target</code> (<code>merchant | consumer</code>), absent unless <code>outcome</code> is <code>escalated</code>, Asserted, and recording routing only: <code>consumer</code> is not evidence that the buyer confirmed. For chains at <code>spec_version</code> 1.0.3 or later, <code>escalated</code> MUST equal <code>outcome == "escalated"</code>.</p>
-                  <p><strong>Rule ordering (#54):</strong> &sect;3.4 states that <code>rules_triggered</code> carries no ordering semantics and that consumers MUST NOT infer the deciding rule from array position; adds optional <code>deciding_rule</code>. Appendix B adds the <code>PolicyPayload</code> interface.</p>
-                  <p><strong>Chain-only conformance (#7):</strong> &sect;0.1 separates four conformance claims (core-chain producer, exporter, Evidence Custodian, network renderer). Core-chain conformance does not require operating the raw plane; &sect;8.2.1 obligations bind an Implementer claiming the custodian role and &sect;6.4 requirements an Implementer claiming a renderer profile; unclaimed capabilities MUST be disclosed. &sect;8.2.1 adds that the Evidence Custodian SHOULD be operationally independent of the party whose disputes it serves, with self-custody permitted and disclosed. &sect;8.6 states that the Minimal Merchant Profile does not require a raw plane.</p>
-                  <p><strong><code>did:web</code> key discovery (#36):</strong> &sect;4.3 adds informative guidance on publishing the verification key in a <code>did:web</code> DID document alongside the required well-known URL, and on carrying <code>signing_key_id</code> as a DID URL. The key-discovery methods registry, revocation-consumption profile and long-term archive verification are deferred to v1.0.4.</p>
-                  <p><strong>Completeness non-claim (#67, I67-b):</strong> &sect;5 states that a valid, sealed and complete chain is a tamper-evident record of what was submitted, not a complete account of the transaction, and MUST NOT be presented as one: AEP cannot detect an event that was never submitted, and dropping the most recent post-seal artifacts is not detectable from the chain alone.</p>
-                  <p><strong>Pre-execution attestation (#27, D4-a):</strong> new optional &sect;3.9.21 <code>pre_execution_attestation</code> sub-wrapper with required <code>issuer</code>, <code>issuer_relationship</code>, external <code>anchor</code>, transaction <code>binding</code> and <code>expires_at</code>; a &sect;3.9.11 rule set (signature, anchor precedence, chain and cart binding, expiry, bounds conformance); &sect;2.8 classification; &sect;5 <code>pre_execution_attestation_checks</code>. Normative settlement gating is declined; AEP witnesses enforcement and never gates it. No tier uplift is defined.</p>
-                </td>
-              </tr>
-              <tr>
                 <td><strong>v1.0.3-rc.2 (Draft)</strong></td>
                 <td>2026-07-02</td>
                 <td>
@@ -4278,7 +3925,7 @@ Completed: 2026-06-21T14:08:19Z
                   <p><strong>Added:</strong> &sect;3.9.16 <code>kya_identity</code> (Skyfire KYA, identity-transport; ES256 JWT, Skyfire JWKS). &sect;3.9.17 <code>kya_payment</code> (Skyfire KYA Pay, settlement; <code>pay</code>/<code>kya-pay</code> token, <code>sti</code> card-or-USDC, AEP-sealed charge/settlement records). &sect;3.9.18 <code>web_bot_auth</code> (Cloudflare / IETF Web Bot Auth, RFC 9421). &sect;3.9.19 <code>request_binding</code> — NEW optional AEP-original primitive binding a bearer credential to its specific HTTP request (closes the bearer-token replay gap). &sect;3.6 <code>settlement_rail</code> — non-card settlement first-class (<code>card | stablecoin | account | real_time_rails</code>) with stablecoin variant. &sect;2.4 new actor <code>identity_verifier</code>. Protocol enum: <code>SKYFIRE_KYA</code> (one value for the Skyfire protocol family, covering both the <code>kya_identity</code> and <code>kya_payment</code> facets) and <code>WEB_BOT_AUTH</code>, appended at the end of the enum — new protocols are always appended, never alphabetized into the existing list. &sect;3.9.11 rules 9&ndash;12. New informative section "AEP and the ecosystem" (&sect;10).</p>
                   <p><strong>Changed:</strong> &sect;3.9.5/&sect;2.6 identity-transport dominance <code>TAP &asymp; SKYFIRE_KYA &gt; WEB_BOT_AUTH &gt; A2A</code>; <code>SKYFIRE_KYA</code> (via its <code>kya_payment</code> facet) joins settlement as peer to x402. &sect;3.9.12 tiers place KYA / Web Bot Auth (B/C-tier) with "agent-attributable but NOT user-authorized" caveat; KYA Pay treated as constrained spend authorization.</p>
                   <p><strong>Flagged provisional:</strong> &sect;3.9.13 (Visa IC) and &sect;3.9.15 (Mastercard VI) pending primary-spec confirmation.</p>
-                  <p><strong>Implementation conformance items:</strong> Referral payloads MUST NOT carry <code>session_token</code>; monetary fields MUST be integer minor units; Authorization payloads MUST populate the full &sect;3.6 field set.</p>
+                  <p><strong>Release-gate items (engineering, not wire-format):</strong> close reference-impl divergences — Referral <code>session_token</code> removal (P1.W#5), integer minor-unit amounts (P1.W#2), full 14-field Authorization payload (P1.W#2).</p>
                   <p><strong>Notes:</strong> v1.1.0 reserved for post-comment stabilization (sub-wrapper schema freeze, incl. confirming the provisional Visa/Mastercard schemas).</p>
                 </td>
               </tr>
@@ -4292,9 +3939,9 @@ Completed: 2026-06-21T14:08:19Z
                   <p><strong>Soft breaks (alias one MINOR cycle; deprecation target v1.1.0):</strong> <code>tap_domain</code> &rarr; <code>tap_authority</code>; <code>tap_operation</code> values <code>"payment"</code>/<code>"checkout"</code> &rarr; <code>tap_intent</code>; <code>mcp_server_name</code> &rarr; <code>mcp_server.name</code>; <code>mcp_result_hash</code> &rarr; <code>mcp_result.hash</code>; x402 v1 headers <code>X-PAYMENT</code>/<code>X-PAYMENT-RESPONSE</code> &rarr; <code>x402_payment_signature</code>/<code>x402_payment_response</code>.</p>
                   <p><strong>Behavioral breaks (gated by <code>spec_version</code>):</strong> &sect;3.9.11 rule 3 (TAP authority match + <code>tap_expires &minus; tap_created &le; 480 s</code>); rule 6 (ACP <code>delegated_payment_token</code> cap vs Cart total/currency/timestamp); rule 7 (x402 EIP-712 signer recovery when <code>scheme == "exact"</code> on <code>eip155:</code>); rule 8 (Mastercard VI SD-JWT-VC L1/L2/L3 chain validation + ES256-only <code>alg</code>).</p>
                   <p><strong>Non-breaking additions:</strong> &sect;1.1/&sect;1.2 envelope-consolidation, hash-binding-primitive, and cross-protocol-witness framing. &sect;2.1/&sect;2.2 layer count 7 &rarr; 8; expected artifact count 7/5 &rarr; 8/7/6/5. &sect;2.4 <code>credentials_provider</code> actor. &sect;2.6 protocol table rewrite with steward, license posture, layer, and canonical key-discovery columns; <code>MASTERCARD_VI</code> added; TAP qualified as proprietary; layer-aware composition replaces flat dominance. &sect;2.7 explicit <code>session_id_hash</code> HMAC derivation; 365-day salt rotation with <code>salt_kid</code>; <code>delegation</code> in <code>type</code> enum. &sect;3.5 total-integrity rule promoted to numbered MUST. &sect;3.6 cart&harr;auth amount-match promoted to numbered MUST; stablecoin settlement deferred to v1.0.3. &sect;3.8 <code>delegation</code> row inserted. &sect;3.9.2 strengthened: delegation MUST be present when any covered protocol is in play. &sect;3.9.5 layer-aware dominance. &sect;3.9.9 MCP additive optionals (<code>mcp_protocol_version</code> pinned <code>"2025-11-25"</code>, RFC 8707 canonical URI, OAuth, W3C trace, transport, extensions, expanded <code>mcp_result</code>). &sect;3.9.12 restructured S/A/B/C/D paths; "TAP alone is agent-attributable but NOT user-authorized"; "MCP <code>mcp_result.hash</code> IS the canonical MCP receipt." &sect;4.3 key publication MUST (<code>/.well-known/aep-public-key</code>), 90-day rotation overlap, <code>signing_key_id</code>. &sect;5 verification result adds <code>evidence_tier</code>, <code>protocol_envelopes_verified</code>, <code>cart_payment_binding_verified</code>, <code>spec_version</code>. &sect;6.1 DisputeBundle adds <code>evidenceTier</code>, <code>protocolEnvelopesVerified</code>. &sect;8.2 <code>session_id_hash</code> MUST rule promoted. &sect;9.1 diagram updated for 8 layers. Appendix A glossary additions. Appendix B JSON Schema rewrite (<code>delegation</code>, <code>credentials_provider</code>, 8/7/6/5 <code>expectedArtifactCount</code>, sub-wrapper interfaces). Appendix C 8-artifact sample with evidence tier and protocol envelopes.</p>
-                  <p><strong>Conformance:</strong> implementations MUST remove <code>session_token</code> from Referral payloads, represent monetary fields as integer minor units, populate the full &sect;3.6 Authorization field set, and canonicalize per &sect;4.1. Conformance is verified against the published test vectors (&sect;6.3).</p>
+                  <p><strong>Reference-implementation migration:</strong> normative notes mandate reference-impl alignment before merchant-facing v1.0.2 ship. Most critical: remove <code>session_token</code> from <code>ReferralPayloadSchema</code> (<code>payload-schemas.ts:87-100</code>, P1.W#5); Intent <code>unit_price</code> string &rarr; integer minor units (P1.W#2); Cart payload v1.0.2 field set with integer types; Authorization payload extended from 6 to 14 fields; new RFC 8785 (JCS) canonicalization library (<code>acls-core/vault/canonical/jcs.ts</code>). Already correct: <code>artifact-hash.ts:85-95</code> (8 types incl. <code>delegation</code>), <code>artifact-hash.ts:155-163</code> (8/7/6/5), <code>chain-rules.ts:18-22</code> (delegation required for agent sessions).</p>
                   <p><strong>Versioning posture:</strong> first AEP release under strict SemVer (per new &sect;0.2). The pre-SemVer suffix series (v1.0.1+, v1.0.1++, v1.0.1+++) is preserved in the historical changelog below for traceability but is deprecated; from v1.0.2 forward, pre-release identifiers use SemVer <code>-rc.N</code> / <code>-alpha.N</code> syntax.</p>
-                  <p><strong>Backward compatibility:</strong> v1.0.1 chains remain verifiable under v1.0.1 rules per &sect;2.7 <code>spec_version</code> enforcement. v1.0.2 verifiers MUST advertise their supported <code>spec_version</code> set (per &sect;0.2) and MUST reject chains outside that set rather than silently downgrade. The &sect;0.2 window requires v1.0.1 chains to remain verifiable for at least 24 months after the next MAJOR release; a v1.0.1-tagged verifier stays published at <code>github.com/A-Comm-Tech/a-comm-evidence-protocol/releases</code>.</p>
+                  <p><strong>Backward compatibility:</strong> v1.0.1 chains remain verifiable under v1.0.1 rules per &sect;2.7 <code>spec_version</code> enforcement. v1.0.2 verifiers MUST advertise their supported <code>spec_version</code> set (per &sect;0.2) and MUST reject chains outside that set rather than silently downgrade. The &sect;0.2 window requires v1.0.1 chains to remain verifiable for at least 24 months after the next MAJOR release; a v1.0.1-tagged verifier stays published at <code>github.com/A-Comm-Tech/aep-spec/releases</code>.</p>
                   <p><strong>Issues closed (Phase 1 self-grade):</strong> W#1 (8-vs-7 artifact contradiction), W#2 (Cart / Authorization payload-schema fields missing in code), W#3 (no RFC 2119 conformance clause), W#4 (zero test vectors), W#5 (Referral schema carries <code>session_token</code>), W#6 (canonicalization rules under-specified), W#7 (A2A in enum without sub-wrapper schema), W#8 (ACP and UCP collapsed), W#9 (no IPR / patent / contributor policy), W#10 (non-SemVer versioning).</p>
                   <p><strong>Deferred to v1.0.3:</strong> Visa Machine Payments Protocol (MPP) sub-wrapper; Mastercard AP4M Permissioning / Transacting / Settling pillars beyond Credentialing (VI); stablecoin variants of &sect;3.6 Authorization for AP4M Polygon / Solana / Base settlement; MCP per-task receipts under the Tasks extension (<code>2026-07-28</code> RC; pinned to MCP <code>2025-11-25</code> stable for v1.0.2); Mastercard AP4M on-chain anchor format.</p>
                   <p class="note-sm"><em>Footnote — pre-SemVer history (informational):</em> the v1.0.1 "+ / ++ / +++" suffix entries below were not SemVer-conformant. They are preserved verbatim for historical reference; their content has been folded into the v1.0.1 baseline that v1.0.2 supersedes.</p>
@@ -4325,7 +3972,7 @@ Completed: 2026-06-21T14:08:19Z
                 <td><strong>v1.0.1</strong></td>
                 <td>2026-03-31</td>
                 <td>
-                  Artifact-schema alignment. Policy artifact: renamed <code>step_up_required</code> → <code>escalated</code> and <code>blocking_rule</code>/<code>step_up_type</code> → <code>reason</code>; added an auto-generation note for pilot deployments without a policy engine. Referral artifact: corrected actor type from <code>merchant</code> to <code>user</code> (pseudonymized consumer). Discovery artifact: strict validation strips unknown fields; added <code>meta</code> to the platform enum. Intent artifact: added optional <code>unit_price</code> and <code>currency</code> fields. Fulfillment artifact: updated status enum (added <code>pending</code>, <code>in_transit</code>, <code>returned</code>; consolidated <code>processing</code>/<code>shipped</code>); added <code>platform_order_id</code>. Appendix C: reordered the customer-communication mapping to forward-chronological (discovery → intent → cart).
+                  Reference implementation alignment. Payload schemas: per-artifact Zod validation schemas defined for all 7 artifact types (<code>payload-schemas.ts</code>). Policy artifact: <code>step_up_required</code> → <code>escalated</code>; <code>blocking_rule</code>/<code>step_up_type</code> → <code>reason</code>; added auto-generation note for pilot deployments without a policy engine. Referral artifact: corrected payload schema to match reference implementation (<code>referral_event_id</code>, <code>session_token</code>, <code>product_id</code>, <code>agent</code>, <code>consent_given</code>); corrected actor type from <code>merchant</code> to <code>user</code> (pseudonymized consumer IP). Discovery artifact: removed <code>session_token</code> and <code>model_used</code> fields (strict validation strips unknown fields); added <code>meta</code> to platform enum. Intent artifact: added optional <code>unit_price</code> and <code>currency</code> fields. Fulfillment artifact: updated status enum (<code>pending</code>, <code>in_transit</code>, <code>returned</code> added; <code>processing</code>/<code>shipped</code> consolidated); added <code>platform_order_id</code>. Stripe Appendix C: reordered <code>customer_communication</code> to forward-chronological (discovery → intent → cart). Session linkage: <code>POST /v1/events/referral</code> now returns <code>ehc_transaction_id</code> in response body, enabling session token propagation to Shopify Web Pixel and Checkout Extension. Database: <code>agentic_referral_events.ehc_transaction_id</code> (reverse FK) and <code>transaction_chains.shopify_order_id</code> added (migration 050).
                 </td>
               </tr>
               <tr>
@@ -4339,7 +3986,7 @@ Completed: 2026-06-21T14:08:19Z
           </table>
         </div>
 
-        <p class="note-sm" style="margin-top:24px;">A-Comm Evidence Protocol (AEP) v1.0.3-rc.2 (Draft) — 2026-07-02 — Copyright 2026 A-Comm Technologies, Inc. — Apache License 2.0 — Published by A-Comm Technologies, Inc., contact@a-comm.ai</p>
+        <p class="note-sm" style="margin-top:24px;">A-Comm Evidence Protocol (AEP) v1.0.3-rc.2 (Draft) — 2026-07-02 — Copyright 2026 A-Comm Inc. — Apache License 2.0 — Published by A-Comm Inc., contact@a-comm.ai</p>
       </section>
 
     </div><!-- /content -->

@@ -1,7 +1,7 @@
 # A-Comm Evidence Protocol (AEP)
 
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
-[![Spec: v1.0.3-rc.2 draft](https://img.shields.io/badge/spec-v1.0.3--rc.2_draft-orange.svg)](spec/aep-v1.0.3-rc.2.html)
+[![Spec: v1.0.3](https://img.shields.io/badge/spec-v1.0.3-green.svg)](spec/aep-v1.0.3.html)
 [![Comment round](https://img.shields.io/badge/comment_round-Jul_13_to_Aug_14_2026-brightgreen.svg)](COMMENT-ROUND.md)
 
 **The open evidence standard for agentic commerce.**
@@ -47,8 +47,9 @@ What no wrapped protocol provides — and AEP does — is the **durable outcome 
 
 ## Reading the specification
 
-- **[Draft under review — v1.0.3-rc.2](spec/aep-v1.0.3-rc.2.html)** — a single self-contained HTML page in this repo; open it in a browser.
-- Prefer it rendered? The living draft is at [acommevidenceprotocol.org/spec](https://acommevidenceprotocol.org/spec); the immutable rc.2 snapshot, with stable section references, is at [aep.a-comm.ai/v1.0.3-rc.2](https://aep.a-comm.ai/v1.0.3-rc.2).
+- **[Current version: v1.0.3](spec/aep-v1.0.3.html)**: a single self-contained HTML page in this repo; open it in a browser. Appendix D lists what changed since rc.2.
+- Prefer it rendered? v1.0.3 is at [acommevidenceprotocol.org/spec/v1.0.3](https://acommevidenceprotocol.org/spec/v1.0.3) and the living draft at [acommevidenceprotocol.org/spec](https://acommevidenceprotocol.org/spec).
+- The rc.2 snapshot is kept unchanged at [spec/aep-v1.0.3-rc.2.html](spec/aep-v1.0.3-rc.2.html) and the `v1.0.3-rc.2` tag, and rendered at [aep.a-comm.ai/v1.0.3-rc.2](https://aep.a-comm.ai/v1.0.3-rc.2) for stable section references.
 - Prior published versions (v1.0.x) will be added as tagged releases.
 
 Suggested reading order for engineers: §2 data model → §4 hash chain & sealing → §3.9 delegation wrappers → §5–6 verification & export → §8.6/§8.7 minimal profiles. Implementer quickstarts live in [`docs/implementers/`](docs/implementers/).
@@ -62,7 +63,7 @@ Suggested reading order for engineers: §2 data model → §4 hash chain & seali
 
 ## Versioning & stability
 
-Strict SemVer for the wire format (spec §0.2). Chains are never re-versioned after creation; verifiers advertise the `spec_version` set they support; every published version remains verifiable for at least 24 months after the next MAJOR release. Current draft: **v1.0.3-rc.2** (additive/MINOR over v1.0.2), open for ecosystem comment.
+Strict SemVer for the wire format (spec §0.2). Chains are never re-versioned after creation; verifiers advertise the `spec_version` set they support; every published version remains verifiable for at least 24 months after the next MAJOR release. Current version: **v1.0.3** (additive/MINOR over v1.0.2). Comments filed after November 2, 2026 are considered for v1.0.4.
 
 ## Participate
 

@@ -41,10 +41,10 @@ One topic per issue. Cite section numbers. Claims about external protocols or ne
 
 ## Release gates for v1.0.3-final
 
-- [ ] Conformance test vectors published at `vectors/v1.0.3` (spec §6.3)
+- [ ] Conformance test vectors published (spec §6.3): `vectors/v1.0.3` publishes classes (a), (b) and (h), with (b) regenerated once in PR #130, and the remaining classes follow in v1.0.4
 - [ ] Reference-implementation alignment items closed (spec §3.2/§3.5/§3.6 migration notes)
 - [ ] All comment dispositions recorded — see [Received, not yet dispositioned](#received-not-yet-dispositioned)
-- [ ] Every `accept` / `accept-with-modification` disposition carried into spec text (Edit column reads `landed`)
+- [ ] Every `accept` / `accept-with-modification` disposition whose Target is `v1.0.3-final` carried into spec text (Edit column reads `landed`)
 
 ---
 
@@ -72,60 +72,78 @@ One topic per issue. Cite section numbers. Claims about external protocols or ne
 |---|---|---|---|---|---|---|---|---|
 | [D4-a](#d4-a) | Discussion #4 | @Avouro | §3.9 (proposed §8.2.1) | accept-with-modification | v1.0.3-final | landed | not recorded | |
 | [D4-b](#d4-b) | Discussion #4 | @Avouro | §3.6 / §9.3 | decline (rationale) | — | n/a | not recorded | |
-| [I26](#i26) | Issue #26 | @johnhenrypower | §3.9.2 / §2.6 / §3.6 | accept-with-modification | v1.0.3-final | not started | not recorded | ✱ |
+| [I26](#i26) | Issue #26 | @johnhenrypower | §3.9.2 / §2.6 / §3.6 | accept-with-modification | v1.0.4 | not started | not recorded | ✱ |
 | [I30](#i30) | Issue #30 | @ankitshah009 | Cross-cutting | accept | v1.0.3-final | n/a | not recorded | |
 | [I31](#i31) | Issue #31 | @ankitshah009 | §4 | defer (v1.0.4 / v1.1.0) | v1.0.4 / v1.1.0 | n/a | not recorded | |
-| [I32](#i32) | Issue #32 | @ankitshah009 | §2.7 / §8.2.1 / §8 | accept-with-modification | v1.0.3-final | not started | not recorded | |
-| [I33](#i33) | Issue #33 | @ankitshah009 | §3.1 / §2.8 | accept-with-modification | v1.0.3-final | not started | not recorded | |
-| [I34](#i34) | Issue #34 | @ankitshah009 | §3.6 / §6 / §8.3 | accept-with-modification | v1.0.3-final | not started | not recorded | |
-| [I35](#i35) | Issue #35 | @ankitshah009 | §3.7 | accept-with-modification | v1.0.3-final | not started | not recorded | |
-| [I36](#i36) | Issue #36 | @ankitshah009 | §4.3 / §3.9.11 | accept-with-modification | v1.0.3-final | not started | not recorded | |
+| [I32](#i32) | Issue #32 | @ankitshah009 | §2.7 / §8.2.1 / §8 | accept-with-modification | v1.0.4 | not started | not recorded | |
+| [I33](#i33) | Issue #33 | @ankitshah009 | §3.1 / §2.8 | accept-with-modification | v1.0.4 | not started | not recorded | |
+| [I34](#i34) | Issue #34 | @ankitshah009 | §3.6 / §6 / §8.3 | accept-with-modification | v1.0.4 | not started | not recorded | |
+| [I35](#i35) | Issue #35 | @ankitshah009 | §3.7 | accept-with-modification | v1.0.4 | not started | not recorded | |
+| [I36](#i36) | Issue #36 | @ankitshah009 | §4.3 / §3.9.11 | accept-with-modification | v1.0.3-final | drafted | not recorded | |
 | [I37](#i37) | Issue #37 | @ankitshah009 | §2.8 / §3.9.12 | defer (v1.1.0) | v1.1.0 | n/a | not recorded | |
 | [I38](#i38) | Issue #38 | @ankitshah009 | §3.3 / §3.5 | defer (v1.0.4) | v1.0.4 | n/a | not recorded | |
-| [I39](#i39) | Issue #39 | @ankitshah009 | §3.4 / §3.9 / §3.9.11 | accept-with-modification | v1.0.3-final | not started | not recorded | |
-| [I40](#i40) | Issue #40 | @ankitshah009 | §5 / §6 | accept-with-modification | v1.0.3-final | not started | not recorded | |
+| [I39](#i39) | Issue #39 | @ankitshah009 | §3.4 / §3.9 / §3.9.11 | accept-with-modification | v1.0.4 | not started | not recorded | |
+| [I40](#i40) | Issue #40 | @ankitshah009 | §5 / §6 | accept-with-modification | v1.0.4 | not started | not recorded | |
 | [I46](#i46) | Issue #46 | @jyothi-acomm-ai | §3.9.6 / §3.9.11 | accept | v1.0.3-final | landed | not recorded | ✱ |
 | [I47](#i47) | Issue #47 | @jyothi-acomm-ai | §3.9.13 / §3.9.11 / §3.9.20 | accept-with-modification | v1.0.3-final | landed | not recorded | ✱ |
 | [I56](#i56) | Issue #56 | @jyothi-acomm-ai | §3.9.13 / §2.8 / §8.3 | accept-with-modification | v1.0.3-final | landed | not recorded | ✱ |
 | [D14-a](#d14-a) | Discussion #14 | @shunhe-wang | §6 / §3.6 / §3.9.10 | defer (v1.0.4) | v1.0.4 | n/a | accepted | |
 | [D14-b](#d14-b) | Discussion #14 | @shunhe-wang | §3.9 / §9.3 / §9.4 | decline (rationale) | — | n/a | accepted | |
-| [I3](#i3) | Issue #3 | @rrrodzilla | §2.7 / §4.1 / §4.3 | accept-with-modification | v1.0.3-final | not started | not recorded | |
-| [I5](#i5) | Issue #5 | @squishy-ctrl | §3.2 / §2.7 / §2.8 | accept-with-modification | v1.0.3-final / v1.0.4 | not started | not recorded | |
-| [D6](#d6) | Discussion #6 | @squishy-ctrl | §8.8 (new) / §3.9.19 / §2.1 | accept-with-modification | v1.0.3-final | not started | accepted | |
-| [D11](#d11) | Discussion #11 | @juanferrub | §2.5 / §4.3 / §8.4 | accept-with-modification | v1.0.3-final / v1.0.4 | not started | accepted | |
+| [I3](#i3) | Issue #3 | @rrrodzilla | §2.7 / §4.1 / §4.3 | accept-with-modification | v1.0.3-final | drafted | not recorded | |
+| [I5](#i5) | Issue #5 | @squishy-ctrl | §3.2 / §2.7 / §2.8 | accept-with-modification | v1.0.4 | not started | not recorded | |
+| [D6](#d6) | Discussion #6 | @squishy-ctrl | §8.8 (new) / §3.9.19 / §2.1 | accept-with-modification | v1.0.4 | not started | accepted | |
+| [D11](#d11) | Discussion #11 | @juanferrub | §2.5 / §4.3 / §8.4 | accept-with-modification | v1.0.4 | not started | accepted | |
 | [D12-a](#d12-a) | Discussion #12 | @timaxorum | §0.2 / §4.1 / Appendix B | defer (v1.1.0) | v1.1.0 | n/a | accepted | |
-| [D12-b](#d12-b) | Discussion #12 | @timaxorum | §2.4 / §3.9 | accept-with-modification | v1.0.3-final / v1.0.4 | not started | accepted | |
-| [D12-c](#d12-c) | Discussion #12 | @timaxorum | §3.9 | accept-with-modification | v1.0.3-final / v1.0.4 | not started | accepted | |
+| [D12-b](#d12-b) | Discussion #12 | @timaxorum | §2.4 / §3.9 | accept-with-modification | v1.0.4 | not started | accepted | |
+| [D12-c](#d12-c) | Discussion #12 | @timaxorum | §3.9 | accept-with-modification | v1.0.4 | not started | accepted | |
 | [D12-d](#d12-d) | Discussion #12 | @timaxorum | §3.4 / §2.5 | defer (v1.1.0) | v1.1.0 | n/a | accepted | |
 | [D12-e](#d12-e) | Discussion #12 | @timaxorum | §8.5 | accept-with-modification | v1.1.0 | n/a | accepted | |
 | [D19](#d19) | Discussion #19 | @Avouro | §3.9.4 / §3.9.5 | decline (rationale) / defer (v1.1.0) | v1.1.0 | n/a | accepted | |
-| [D22](#d22) | Discussion #22 | @HemmaBo-se | §5 / §4.3 / §8.2.1 | accept-with-modification | v1.0.3-final / v1.0.4 | not started | not recorded | |
+| [D22](#d22) | Discussion #22 | @HemmaBo-se | §5 / §4.3 / §8.2.1 | accept-with-modification | v1.0.4 | not started | not recorded | |
 | [D45](#d45) | Discussion #45 | @scottsgeorge | §3.6 / §3.10 / §6 | defer (v1.0.4) | v1.0.4 | n/a | not recorded | |
-| [D48](#d48) | Discussion #48 | @Trusteedxyz | §4.3 / §9.4 / §2.8 | accept-with-modification | v1.0.3-final | not started | not recorded | |
+| [D48](#d48) | Discussion #48 | @Trusteedxyz | §4.3 / §9.4 / §2.8 | accept-with-modification | v1.0.4 | not started | not recorded | |
 | [D55](#d55) | Discussion #55 | @faulknerwayne73-droid | §4.3 / §3.9.12 / §6.3 | defer (v1.0.4) | v1.0.4 | n/a | not recorded | |
-| [I7](#i7) | Issue #7 | @squishy-ctrl | §0.1 / §6.4 / §8.2.1 / §8.6 | accept-with-modification | v1.0.3-final | not started | not recorded | |
+| [I7](#i7) | Issue #7 | @squishy-ctrl | §0.1 / §6.4 / §8.2.1 / §8.6 | accept-with-modification | v1.0.3-final | drafted | not recorded | |
 | [I8](#i8) | Issue #8 | @squishy-ctrl | COMMENT-ROUND.md | accept | — | landed | not recorded | |
 | [I15](#i15) | Issue #15 | @jyothi-acomm-ai | §5 / §6.1 / §6.2 | accept | v1.0.3-final | landed | not recorded | ✱ |
-| [I16](#i16) | Issue #16 | @jyothi-acomm-ai | §6.1 | accept-with-modification | v1.0.3-final | not started | not recorded | ✱ |
-| [I17](#i17) | Issue #17 | @jyothi-acomm-ai | §4.1 / §6.3 | accept | v1.0.3-final | not started | not recorded | ✱ |
-| [I18](#i18) | Issue #18 | @jyothi-acomm-ai | §6.5 | accept-with-modification | v1.0.3-final | not started | not recorded | ✱ |
-| [I20](#i20) | Issue #20 | @HemmaBo-se | §3.7 / §3.5 / §3.10 | accept-with-modification | v1.0.3-final | not started | not recorded | |
+| [I16](#i16) | Issue #16 | @jyothi-acomm-ai | §6.1 | accept-with-modification | v1.0.4 | not started | not recorded | ✱ |
+| [I17](#i17) | Issue #17 | @jyothi-acomm-ai | §4.1 / §6.3 | accept | v1.0.3-final | drafted | not recorded | ✱ |
+| [I18](#i18) | Issue #18 | @jyothi-acomm-ai | §6.5 | accept-with-modification | v1.0.4 | not started | not recorded | ✱ |
+| [I20](#i20) | Issue #20 | @HemmaBo-se | §3.7 / §3.5 / §3.10 | accept-with-modification | v1.0.4 | not started | not recorded | |
 | [I21](#i21) | Issue #21 | @HemmaBo-se | §3.9.11 / §2.8 | accept-with-modification | v1.0.3-final | landed | accepted | |
 | [I23](#i23) | Issue #23 | @johnhenrypower | §3.9.18 / §3.9.11 | accept | v1.0.3-final | landed | not recorded | ✱ |
 | [I24](#i24) | Issue #24 | @johnhenrypower | §3.9.15 | accept | v1.0.3-final | landed | not recorded | ✱ |
 | [I25](#i25) | Issue #25 | @johnhenrypower | §3.9.18 / §3.9.11 | accept | v1.0.3-final | landed | not recorded | ✱ |
 | [I42](#i42) | Issue #42 | @rabet | §3.9.N / §2.8 / §3.9.11 | accept-with-modification | v1.0.3-final / v1.0.4 | landed | not recorded | |
-| [I43](#i43) | Issue #43 | @rabet | §2.8 / §3.7 / §6.1 | accept-with-modification | v1.0.3-final / v1.0.4 | not started | not recorded | |
-| [I44](#i44) | Issue #44 | @Marlonm0987 | §9.4 | decline in part / defer (v1.0.4) | v1.0.3-final | not started | not recorded | |
-| [I49](#i49) | Issue #49 | @Trusteedxyz | §8.6 / §3.4 | accept | v1.0.3-final | not started | not recorded | |
-| [I50](#i50) | Issue #50 | @Trusteedxyz | §3.4 / §2.8 | accept-with-modification | v1.0.3-final | not started | not recorded | |
-| [I51](#i51) | Issue #51 | @Trusteedxyz | §3.4 | accept-with-modification | v1.0.3-final | not started | not recorded | |
-| [I52](#i52) | Issue #52 | @Trusteedxyz | §3.4 | defer (v1.0.4) | v1.0.4 | n/a | not recorded | |
-| [I53](#i53) | Issue #53 | @Trusteedxyz | §3.4 / §3.6 | accept | v1.0.3-final | not started | not recorded | |
-| [I54](#i54) | Issue #54 | @Trusteedxyz | §3.4 | accept | v1.0.3-final | not started | not recorded | |
-| [I58](#i58) | Issue #58 | @shunhe-wang | §2.5 / §3.6 / §3.9.10 / §3.9.11 | defer (v1.0.4) | v1.0.4 / v1.0.3-final | not started | not recorded | |
+| [I43](#i43) | Issue #43 | @rabet | §2.8 / §3.7 / §6.1 | accept-with-modification | v1.0.4 | not started | not recorded | |
+| [I44](#i44) | Issue #44 | @Marlonm0987 | §9.4 | decline in part / defer (v1.0.4) | v1.0.4 | not started | not recorded | |
+| [I49](#i49) | Issue #49 | @Trusteedxyz | §8.6 / §3.4 | accept | v1.0.3-final | drafted | accepted | |
+| [I50](#i50) | Issue #50 | @Trusteedxyz | §3.4 / §2.8 | accept-with-modification | v1.0.3-final | drafted | accepted | |
+| [I51](#i51) | Issue #51 | @Trusteedxyz | §3.4 | accept-with-modification | v1.0.3-final | drafted | accepted | |
+| [I52](#i52) | Issue #52 | @Trusteedxyz | §3.4 | defer (v1.0.4) | v1.0.4 | n/a | accepted | |
+| [I53](#i53) | Issue #53 | @Trusteedxyz | §3.4 / §3.6 | accept | v1.0.3-final | drafted | accepted | |
+| [I54](#i54) | Issue #54 | @Trusteedxyz | §3.4 | accept | v1.0.3-final | drafted | accepted | |
+| [I58](#i58) | Issue #58 | @shunhe-wang | §2.5 / §3.6 / §3.9.10 / §3.9.11 | defer (v1.0.4) | v1.0.4 | not started | not recorded | |
 | [I59](#i59) | Issue #59 | @shunhe-wang | §3.9.12 / §5 / §6.1 | accept-with-modification | v1.0.3-final / v1.1.0 | landed | not recorded | |
 | [I60](#i60) | Issue #60 | @saishav7 | §3.9.11 / §3.9.10 | accept-with-modification | v1.0.3-final | landed | not recorded | |
+| [I64](#i64) | Issue #64 | @Avidmock | §3.7 | defer (v1.0.4), duplicate of #65 | v1.0.4 | n/a | not recorded | |
+| [I65](#i65) | Issue #65 | @Avidmock | §3.7 / §2.5 / §3.10 | defer (v1.0.4) | v1.0.4 | n/a | not recorded | |
+| [D66](#d66) | Discussion #66 | @Avidmock | §3.7 / §2.5 / §2.8 | defer (v1.0.4) | v1.0.4 | n/a | not recorded | |
+| [I67-a](#i67-a) | Issue #67 | @AgroMoo | §2.4 / §2.7 | decline (rationale) | — | n/a | accepted | |
+| [I67-b](#i67-b) | Issue #67 | @AgroMoo | §5 | accept-with-modification | v1.0.3-final | drafted | accepted | |
+| [I67-c](#i67-c) | Issue #67 | @AgroMoo | §2.7 / §2.8 | accept-with-modification | v1.0.4 | not started | accepted | |
+| [I67-d](#i67-d) | Issue #67 | @AgroMoo | Cross-cutting | defer (v1.1.0) | v1.1.0 | n/a | accepted | |
+| [I68](#i68) | Issue #68 | @shunhe-wang | §2.6 / §3.9.10 / §3.9.11 / §5 | accept-with-modification | v1.0.3-final | landed | not recorded | |
+| [I69](#i69) | Issue #69 | @AstraSyncAI | §3.9.16 / §3.9.11 / §3.9.21 | accept-with-modification | v1.0.3-final | landed | not recorded | |
+| [I70-a](#i70-a) | Issue #70 | @AstraSyncAI | §3.9.11 | accept | v1.0.3-final | landed | not recorded | |
+| [I70-b](#i70-b) | Issue #70 | @AstraSyncAI | §2.5 / §6.5 | defer (v1.0.4) | v1.0.4 | n/a | not recorded | |
+| [I70-c](#i70-c) | Issue #70 | @AstraSyncAI | §2.2 / Appendix B | defer (v1.0.4) | v1.0.4 | n/a | not recorded | |
+| [I70-d](#i70-d) | Issue #70 | @AstraSyncAI | §4.1 | defer (v1.0.4) | v1.0.4 | n/a | not recorded | |
+| [I71](#i71) | Issue #71 | @Trusteedxyz | §3.4 / §2.8 / §4.3 | accept-with-modification | v1.0.4 | not started | accepted | |
+| [I72](#i72) | Issue #72 | @deepakwink | §3.9 / §2.8 | defer (v1.0.4) | v1.0.4 | n/a | not recorded | |
+| [D73](#d73) | Discussion #73 | @The-JKR | §2.4 / §2.6 / §3.9 / §4.3 / §6.5 / §9.3 | defer (v1.1.0) | v1.1.0 | n/a | not recorded | |
+| [I77](#i77) | Issue #77 | @jyothi-acomm-ai | §2.2 / §3.9.2 / Appendix B / §3.1 | defer (v1.0.4) | v1.0.4 | n/a | not recorded | ✱ |
+| [I79](#i79) | Issue #79 | @jyothi-acomm-ai | §2.2 / Appendix B | defer (v1.0.4) | v1.0.4 | n/a | not recorded | ✱ |
 
 ## Detail
 
@@ -146,13 +164,15 @@ Normative settlement-gating MUST on payment rails declined: contradicts §9.2/§
 <a id="i26"></a>
 ### I26 · Issue #26 — identity verification in GENERIC chains ✱
 
-**§3.9.2 / §2.6 / §3.6** · @johnhenrypower · **accept-with-modification** · target v1.0.3-final
+**§3.9.2 / §2.6 / §3.6** · @johnhenrypower · **accept-with-modification** · target v1.0.4
 
 `verified_identity` sub-wrapper under §3.9 accepted for v1.0.3-final (additive MINOR per §0.2): presence makes Delegation present in a GENERIC chain; absence preserves current §3.9.2 behavior. `OIDC_IDV` appended to the §3.9 protocol enum; `third_party_biometric` added to the §3.6 `authentication_method` enum, joined via `session_id_hash` per §2.7.
 
 Editors additionally fix the §2.6/§3.9.2 self-contradiction surfaced by this review: §2.6 fallback text ("MUST omit the delegation artifact entirely" under GENERIC) is aligned to the §3.9.2 rule ("omitted when `protocol = GENERIC` AND no sub-wrapper is populated"), which already anticipates sub-wrapper-bearing GENERIC chains. Resolves the §2.4 `identity_verifier` actor having no artifact to write to in GENERIC chains.
 
 Self-filed by an editor-affiliated implementer; disposition recorded by a second editor.
+
+Retargeted to v1.0.4 on 30 November 2026: v1.0.3 is frozen to the retail baseline and non-breaking polish.
 
 <a id="i30"></a>
 ### I30 · Issue #30 — cryptographic architecture review, strengths baseline
@@ -171,38 +191,46 @@ Optional multi-parent `parent_hashes[]` (DAG-capable) linkage profile deferred. 
 <a id="i32"></a>
 ### I32 · Issue #32 — low-entropy HMAC privacy, RTBF, selective disclosure
 
-**§2.7 / §8.2.1 / §8** · @ankitshah009 · **accept-with-modification** · target v1.0.3-final
+**§2.7 / §8.2.1 / §8** · @ankitshah009 · **accept-with-modification** · target v1.0.4
 
 Language fix lands in v1.0.3-final: HMAC digests of low-entropy inputs (IPv4, coarse geo, short address canonicalizations) are normatively described as pseudonymous/correlatable, never anonymous; §8 GDPR/CCPA text aligned so implementers do not ship false "anonymized" claims; raw-IP export to intermediaries requires a documented dispute trigger.
 
 Dual-commitment erasure appendix (chain binds to a commitment of a deletable blob; erasure = key/blob destruction with sealed `erasure` artifact) deferred to v1.0.4. ZK/predicate selective-disclosure profile deferred to v1.1.0.
 
+Retargeted to v1.0.4 on 30 November 2026: v1.0.3 is frozen to the retail baseline and non-breaking polish.
+
 <a id="i33"></a>
 ### I33 · Issue #33 — platform co-signature for Attested-tier Discovery attribution
 
-**§3.1 / §2.8** · @ankitshah009 · **accept-with-modification** · target v1.0.3-final
+**§3.1 / §2.8** · @ankitshah009 · **accept-with-modification** · target v1.0.4
 
 Classification rule made explicit in v1.0.3-final: Discovery fields without a platform co-signature (publisher key, domain key, or `did:web`/well-known platform key over `JCS(discovery_payload)`) are Asserted (C) only and MUST NOT be treated as platform attestation or contribute to Attested-tier attribution. Anti-pattern guidance (extension injection, post-landing discovery rewrite) added to implementer docs.
 
 Cryptographic Discovery→Referral binding (salted hash of the platform signature in the Referral payload) deferred to v1.0.4.
 
+Retargeted to v1.0.4 on 30 November 2026: v1.0.3 is frozen to the retail baseline and non-breaking polish.
+
 <a id="i34"></a>
 ### I34 · Issue #34 — restrict network_transaction_id and charge_id export
 
-**§3.6 / §6 / §8.3** · @ankitshah009 · **accept-with-modification** · target v1.0.3-final
+**§3.6 / §6 / §8.3** · @ankitshah009 · **accept-with-modification** · target v1.0.4
 
 Network/PSP transaction identifiers (`network_transaction_id`, `charge_id`, and kin) classified restricted raw-plane by default in v1.0.3-final; the shareable chain plane carries digests (`network_transaction_id_hash` etc.) for integrity. §8.3 gains an explicit MUST: no resolvable network/PSP identifiers to discovery agents or AI platforms; raw values reach networks only via authorized representment channels.
 
 Export disclosure manifest folded into the existing §6.1 exporter-identity open work; optional blinded-token (merchant+PSP HMAC) profile deferred to v1.0.4.
 
+Retargeted to v1.0.4 on 30 November 2026: v1.0.3 is frozen to the retail baseline and non-breaking polish.
+
 <a id="i35"></a>
 ### I35 · Issue #35 — carrier oracle gap, proof-of-delivery profile
 
-**§3.7** · @ankitshah009 · **accept-with-modification** · target v1.0.3-final
+**§3.7** · @ankitshah009 · **accept-with-modification** · target v1.0.4
 
 Signal-class rule lands in v1.0.3-final: merchant-relayed carrier JSON is Asserted (merchant-attested at best), never carrier-Attested; only a carrier/recipient signature earns Attested-by-carrier/recipient. Spec text documents that absence of proof-of-delivery does not imply non-delivery (§3.9.12 spirit).
 
 The Proof-of-Delivery sub-profile (carrier-signed tracking events, recipient-held key confirmation, 3PL attester with key discovery) deferred to v1.0.4; predicate/ZK region-delivery proofs tracked with the deferred profile under #32.
+
+Retargeted to v1.0.4 on 30 November 2026: v1.0.3 is frozen to the retail baseline and non-breaking polish.
 
 <a id="i36"></a>
 ### I36 · Issue #36 — key discovery beyond well-known URLs (did:web)
@@ -212,6 +240,8 @@ The Proof-of-Delivery sub-profile (carrier-signed tracking events, recipient-hel
 `did:web` guidance (alongside the existing well-known URL method) lands in v1.0.3-final docs, including `issuer`/`controller` URI on signed artifacts so archives remain resolvable after domain moves.
 
 The full normative key-discovery methods registry (well-known MUST; `did:web` SHOULD; optional DNSSEC TXT), status-list/OCSP-class revocation-consumption profile, and long-term archive verification story deferred to v1.0.4, tied into the §4.3/§5 external-anchoring direction. Matches the disposition split proposed in the issue.
+
+Edit drafted in PR #131.
 
 <a id="i37"></a>
 ### I37 · Issue #37 — chain-level weighted confidence model
@@ -230,22 +260,26 @@ Optional line-item Merkle commitment profile (`line_items_root` over canonicaliz
 <a id="i39"></a>
 ### I39 · Issue #39 — delegation single-use session binding and replay controls
 
-**§3.4 / §3.9 / §3.9.11** · @ankitshah009 · **accept-with-modification** · target v1.0.3-final
+**§3.4 / §3.9 / §3.9.11** · @ankitshah009 · **accept-with-modification** · target v1.0.4
 
 Verifier-side replay checks land in §3.9.11 for v1.0.3-final, extending the `request_binding` (§3.9.19) precedent: `jti`/nonce not previously accepted, TTL unexpired, and spend within remaining limit (atomic decrement semantics at merchant/PSP) become normative verification rules; single-use session-bound nonces entangled into delegation signature input RECOMMENDED. Hardware-bound user confirmation (WebAuthn/FIDO2, recorded as Attested) stays RECOMMENDED where the underlying mandate protocol supports it. Rich policy-expression reference (Cedar-class) deferred as a non-normative profile.
 
 Terminal-seal single-use is handled under #40.
 
+Retargeted to v1.0.4 on 30 November 2026: v1.0.3 is frozen to the retail baseline and non-breaking polish.
+
 <a id="i40"></a>
 ### I40 · Issue #40 — single-use processing of sealed chain terminals
 
-**§5 / §6** · @ankitshah009 · **accept-with-modification** · target v1.0.3-final
+**§5 / §6** · @ankitshah009 · **accept-with-modification** · target v1.0.4
 
 Accepted as a verifier/consumer processing rule, reframed to preserve the §9.2/§9.3 never-gating posture (cf. #4-b): a system consuming AEP evidence MUST NOT accept a given `chain_id` + `sealed_bundle_hash` (or authorization `current_hash`) more than once for the same business effect (capture, payout, representment package id) — a rule on evidence consumption, never a settlement precondition imposed by this spec.
 
 Maximum verifier clock skew defined for nonce/timestamp checks; state-store guidance documented for Minimal Merchant vs PSP profiles; negative conformance vectors (replayed seal rejected) added to the v1.0.3-final release gates.
 
 **Amendment required before this text lands (raised under #22).** As dispositioned, the rule forbids by its letter a refreshed superseding attestation over the same seal — a legitimate pattern for the compact verification summary deferred to v1.0.4. A supersession carve-out MUST be drafted here, keyed to a monotonic attestation sequence, so that v1.0.3-final text does not foreclose v1.0.4 work. The single-use guarantee is preserved per business effect; supersession replaces rather than repeats one.
+
+Retargeted to v1.0.4 on 30 November 2026: v1.0.3 is frozen to the retail baseline and non-breaking polish.
 
 <a id="i46"></a>
 ### I46 · Issue #46 — keyid as a first-class TAP signature field ✱
@@ -323,10 +357,12 @@ The phrase "bundle signature (§4.3)" is struck wherever it appears, since no su
 
 This disposition does **not** resolve the second, cumulative need raised in the thread: a canonical export hash and exporter signature over the complete §6.1 export (verification result, `customerHistory`, `exportedAt`, manifest, `supersedes`). The metadata fix authenticates chain-level fields per artifact; it does not authenticate the export snapshot. That work is scoped under #16 and is a precondition for #16 items 1 and 3. Conformance vector (c), recorded as blocked on the §2.7↔§4.3 definition, is unblocked by this disposition and added to the vector release gate.
 
+Edit drafted in PR #130. The requirement applies to chains at `spec_version` 1.0.3 and later, in the same way as `tap_key_id` under #46, so rc.2 chains stay valid and vector (a), which declares rc.2, is unchanged. Vector (c) follows in v1.0.4 with the other remaining classes.
+
 <a id="i5"></a>
 ### I5 · Issue #5 — required Referral IP/UA HMACs conflict with privacy-minimal observers
 
-**§3.2 / §2.7 / §2.8** · @squishy-ctrl · **accept-with-modification** · target v1.0.3-final (scoping) / v1.0.4 (profile)
+**§3.2 / §2.7 / §2.8** · @squishy-ctrl · **accept-with-modification** · target v1.0.4
 
 Corroborated. §3.2 makes `consumer_ip_hash` and `user_agent_hash` required and derives the consumer actor ID as `HMAC-SHA256(consumer_ip, per-merchant-salt)`, while §2.7 caps salt rotation at once per 365 days and requires old salts be retained for verification. Emitting a conformant Referral therefore compels persistence of a long-lived, merchant-scoped pseudonym, which a truncate-and-forget observability layer cannot do.
 
@@ -335,6 +371,8 @@ Corroborated. §3.2 makes `consumer_ip_hash` and `user_agent_hash` required and 
 **Deferred to v1.0.4:** the additive privacy-minimal Referral profile answering all six points the issue raises — truncated-prefix input, ephemeral salt, granularity representation, actor-ID derivation, the effect of salt destruction on §2.8 class, and chain completeness. It lands with the Minimal Observer Profile accepted under #6, from the same author, which needs the same answers.
 
 Editors note a hook the issue does not cite: §2.8 already classifies HMAC-derived fields including `consumer_ip_hash` as Deterministic only for verifiers holding the §2.7 salt and Asserted for everyone else, which is where the salt-destruction case attaches.
+
+Retargeted to v1.0.4 on 30 November 2026: v1.0.3 is frozen to the retail baseline and non-breaking polish.
 
 <a id="i7"></a>
 ### I7 · Issue #7 — chain-only conformance without an Evidence Custodian
@@ -348,6 +386,8 @@ Reading 2 is the intended one and is made explicit: the proposed four-claim conf
 Editors additionally add a SHOULD that the Evidence Custodian be operationally independent of the party whose disputes it serves, with self-custody permitted but disclosed. That text is new and is not covered by any other disposition.
 
 Compatible with #30, which locks §8.2.1 and §8.6/§8.7 as non-negotiable: this scopes those sections rather than weakening them.
+
+Edit drafted in PR #131.
 
 <a id="i8"></a>
 ### I8 · Issue #8 — stale "round not yet open" placeholder
@@ -376,7 +416,7 @@ Self-filed by an editor-affiliated implementer; disposition recorded by a second
 <a id="i16"></a>
 ### I16 · Issue #16 — export record: exporter identity, disclosure manifest, supersession ✱
 
-**§6.1** · @jyothi-acomm-ai · **accept-with-modification** · target v1.0.3-final
+**§6.1** · @jyothi-acomm-ai · **accept-with-modification** · target v1.0.4
 
 Split three ways.
 
@@ -387,6 +427,8 @@ Split three ways.
 The export disclosure manifest referred here from #34 lands in that v1.0.4 work. #14-a is sequenced behind items 1 and 3.
 
 Self-filed by an editor-affiliated implementer; disposition recorded by a second editor.
+
+Retargeted to v1.0.4 on 30 November 2026: v1.0.3 is frozen to the retail baseline and non-breaking polish.
 
 <a id="i17"></a>
 ### I17 · Issue #17 — §4.1 code-point key ordering contradicts RFC 8785 and vector (h) ✱
@@ -401,12 +443,14 @@ The deadline argument is accepted: correcting prose to match an already-normativ
 
 Consistent with #30, which records RFC 8785 canonicalization as a non-negotiable strength — the fix moves the prose toward the RFC, not the reverse.
 
+Edit drafted in PR #130.
+
 Self-filed by an editor-affiliated implementer; disposition recorded by a second editor.
 
 <a id="i18"></a>
 ### I18 · Issue #18 — §6.5 safe harbour: non-attribution rule or evidence exclusion? ✱
 
-**§6.5** · @jyothi-acomm-ai · **accept-with-modification** · target v1.0.3-final
+**§6.5** · @jyothi-acomm-ai · **accept-with-modification** · target v1.0.4
 
 > **Editors' note — this disposition requires maintainer confirmation before v1.0.3-final.** It changes a conformance term on governance rather than technical grounds, and no agent platform — the affected actor class from whom comment was explicitly solicited — responded during the window.
 
@@ -418,10 +462,12 @@ The issue raises two separable questions and proposes no resolution. They are di
 
 Self-filed by an editor-affiliated implementer; disposition recorded by a second editor.
 
+Retargeted to v1.0.4 on 30 November 2026: v1.0.3 is frozen to the retail baseline and non-breaking polish.
+
 <a id="i20"></a>
 ### I20 · Issue #20 — §3.7 cannot be satisfied by reserved time-and-place commerce
 
-**§3.7 / §3.5 / §3.10** · @HemmaBo-se · **accept-with-modification** · target v1.0.3-final
+**§3.7 / §3.5 / §3.10** · @HemmaBo-se · **accept-with-modification** · target v1.0.4
 
 Corroborated, and the problem is wider than the issue states. §3.7 hard-requires `carrier`, `tracking_number`, `delivery_address_hash` and `delivery_address_match` alongside a shipping-shaped `status` enum. Lodging, vehicle rental and appointment commerce have none of these, so a merchant must either omit fulfillment entirely or write placeholder values into fields §2.8 classifies as Deterministic — which is the worse outcome, because §6 then exports fabricated values under a class that asserts they are independently recomputable.
 
@@ -430,6 +476,8 @@ Corroborated, and the problem is wider than the issue states. §3.7 hard-require
 **Deferred to v1.0.4:** the full variant keyed off a cart field, with `location_hash` compared against a cart-committed location and a consumption-window status. Editors note the shipping assumption begins one artifact earlier than the issue identifies — §3.5 Cart also requires `shipping_address_hash` — so the v1.0.4 variant must cover Cart and Fulfillment together. §3.10's `reason` enum likewise has no cancellation or no-show member and is scoped into the same work. This lands with the Proof-of-Delivery sub-profile deferred under #35.
 
 Minor citation slips noted for the record: the issue cites §3.5 as Policy (it is Cart; Policy is §3.4).
+
+Retargeted to v1.0.4 on 30 November 2026: v1.0.3 is frozen to the retail baseline and non-breaking polish.
 
 <a id="i21"></a>
 ### I21 · Issue #21 — merchant-domain authentication is wrapper-dependent, not chain-level
@@ -507,7 +555,7 @@ The gap is genuine and specific to the accepted design rather than a competing p
 <a id="i43"></a>
 ### I43 · Issue #43 — chain artifacts carry no observation-source classification
 
-**§2.8 / §3.7 / §6.1** · @rabet · **accept-with-modification** · target v1.0.3-final (narrow) / v1.0.4 (general)
+**§2.8 / §3.7 / §6.1** · @rabet · **accept-with-modification** · target v1.0.4
 
 Largely pre-empted by #35, which already lands the fulfillment rule for v1.0.3-final: merchant-relayed carrier JSON is Asserted, and only a carrier or recipient signature earns Attested-by-carrier/recipient.
 
@@ -519,10 +567,12 @@ Largely pre-empted by #35, which already lands the fulfillment rule for v1.0.3-f
 
 Editors note a precedent the issue does not cite and which strengthens it: §4.3 already classifies by observer independence at bundle granularity — an unanchored bundle verified only by the exporting party is Asserted as a whole. This pushes an existing principle down to artifact granularity rather than introducing a new one.
 
+Retargeted to v1.0.4 on 30 November 2026: v1.0.3 is frozen to the retail baseline and non-breaking polish.
+
 <a id="i44"></a>
 ### I44 · Issue #44 — §9.4 EU/US posture leaves LATAM unrepresented
 
-**§9.4** · @Marlonm0987 · **decline in part / defer in part** · target v1.0.3-final (note only)
+**§9.4** · @Marlonm0987 · **decline in part / defer in part** · target v1.0.4
 
 **The premise is corrected and that part is declined.** The specification does not anchor principal identity on eIDAS, EUDI or W3C Verifiable Credentials — none of those terms appears in §9.4 or anywhere else in the document. §9.4's EU subsection is GDPR-only (EDPB Guidelines 01/2025, CJEU C-413/23 P, Art. 6(1)(f), the EU-US DPF, SCCs, Art. 49(1)(e)), and the sole VC reference in the specification is a glossary note recording that AP2 uses SD-JWT-VC and that VC integration is roadmap rather than the current envelope class. No §9.4 correction is owed on that ground.
 
@@ -531,6 +581,8 @@ Editors note a precedent the issue does not cite and which strengthens it: §4.3
 **The underlying need is real and is accepted.** Nothing in the specification lets a chain distinguish "identity attested under a framework this verifier does not recognise" from "identity unverified"; both collapse to Asserted under §2.8. That is routed to the `verified_identity` sub-wrapper accepted under #26 as a jurisdiction or framework qualifier — that wrapper is being drafted for v1.0.3-final and is the correct hook. A full framework registry defers to v1.0.4 alongside #36.
 
 **For v1.0.3-final,** §9.4 gains a one-line note that its regulatory posture describes a US/EU deployment of the reference implementation and is not a portable exemption. Per §9.3 and the reasoning in #14-b, AEP takes no position on the legal sufficiency of any national registry; implementers MAY carry such a record as a signed claim carrying no representation as to enforceability.
+
+Retargeted to v1.0.4 on 30 November 2026: v1.0.3 is frozen to the retail baseline and non-breaking polish.
 
 <a id="i49"></a>
 ### I49 · Issue #49 — Minimal Merchant Profile omits the policy artifact §3.4 makes mandatory
@@ -543,6 +595,8 @@ A genuine normative contradiction between two sections of the same release candi
 
 Editors additionally adopt the submitter's underlying point that auto-generated, absent and evaluated policy artifacts are three different facts. The §3.4 pilot auto-generation path is required to be distinguishable rather than relying on the de-facto and unenforced `policy_engine_vendor` / `policy_version` convention. That single edit is the primary disposition for this cluster and materially reduces #50, #51 and #52 — see the cluster note below.
 
+Edit drafted in PR #131.
+
 <a id="i50"></a>
 ### I50 · Issue #50 — required `risk_score` forces deterministic engines to attest a fabricated value
 
@@ -554,6 +608,8 @@ Making the field nullable is an internal-consistency fix rather than a new desig
 
 The companion `risk_score_basis` enum proposed as the alternative form defers to v1.0.4 with the §3.4 growth policy below. Precedent for the accepted direction is #33, #35 and #56, all of which make the basis for a classification inspectable rather than inferred. Distinct from #37, which declined a scoring *model* rather than field provenance.
 
+Edit drafted in PR #131.
+
 <a id="i51"></a>
 ### I51 · Issue #51 — policy artifact cannot distinguish an evaluated approval from a degraded one
 
@@ -564,6 +620,8 @@ Optional `enforcement_result` accepted, descriptive only and carrying no gating 
 The submitter's framing is written against #4-b and holds: the field records what happened and imposes nothing on any settlement path, consistent with §9.2/§9.3.
 
 The permitted value set is pinned during drafting rather than adopted verbatim here; in particular the meaning of `enforced` when `outcome` is `approved` needs to be stated precisely. What decides this for v1.0.3-final rather than v1.0.4 is the pilot path: the evidence corpus fills with indistinguishable approvals from day one, and the ambiguity is not retroactively repairable.
+
+Edit drafted in PR #131.
 
 <a id="i52"></a>
 ### I52 · Issue #52 — `rules_triggered` cannot express which controls ran and did not fire
@@ -589,6 +647,8 @@ The smallest edit in this cluster and the one most directly aimed at the dispute
 
 **One correction for the submitter:** the claim that the fact is unrecoverable from any other artifact is too strong. §3.6's `authentication_method` enum (`3ds2_challenge`, `passkey_delegated_auth`, `ap2_user_mandate` and others) would frequently surface a buyer-confirmation step-up. What is genuinely unrecoverable is the *linkage* between the policy escalation and the authentication that answered it, and the field is justified on that basis rather than on absence.
 
+Edit drafted in PR #131.
+
 <a id="i54"></a>
 ### I54 · Issue #54 — `rules_triggered` has no ordering contract
 
@@ -601,6 +661,8 @@ This is an interoperability defect rather than a missing capability. Nothing req
 Testable in the §6.3 vector set, which is already a release gate; the issue correctly observes that the defect is untestable under the current text because there is no declared ordering to test against.
 
 Dispositioned together with #52.
+
+Edit drafted in PR #131.
 
 **Cluster note (#49–#54).** These six are one author, one artifact, one filing date, and are not six independent items. #49 and #50 correct existing normative text and stand alone. #51, #52, #53 and #54 propose four new optional fields on a payload that currently has nine — a roughly 44% expansion of §3.4 in a MINOR release — and are dispositioned as one batch under a stated policy: three land in v1.0.3-final (`enforcement_result`, `escalation_target`, `deciding_rule`), one defers. The §3.4 pilot auto-generation path is the common root of #49, #50, #51 and #52, and making that artifact distinguishable is the single edit that most reduces the cluster.
 
@@ -618,6 +680,8 @@ All four gaps corroborated. `auth-capture` occurs exactly once in the specificat
 **Editors additionally record an internal inconsistency the issue does not raise:** §2.5 states in one place that "post-seal, only fulfillment artifacts may be appended" and in another lists three permitted post-seal types (`fulfillment`, `refund`, and annotation/rebuttal records per §6.5). That contradiction is folded into whatever §2.5 edit results and is corrected in v1.0.3-final regardless of the deferral above.
 
 The cited x402 Foundation scheme documents are external and not vendored; the AEP-side gaps stand independently of them.
+
+Retargeted to v1.0.4 on 30 November 2026: v1.0.3 is frozen to the retail baseline and non-breaking polish. Gap 3 already landed in v1.0.3 through PR #84, so only the remainder moves to v1.0.4.
 
 <a id="i59"></a>
 ### I59 · Issue #59 — auth-capture settlement timing permanently depresses the evidence tier
@@ -649,7 +713,7 @@ CAIP-2 is confirmed to appear only in schema comments and the glossary, never as
 <a id="d6"></a>
 ### D6 · Discussion #6 — Minimal Observer Profile for merchant-observed Referral
 
-**§8.8 (new) / §3.9.19 / §2.1** · @squishy-ctrl · **accept-with-modification** · target v1.0.3-final
+**§8.8 (new) / §3.9.19 / §2.1** · @squishy-ctrl · **accept-with-modification** · target v1.0.4
 
 Recorded as the editors stated in-thread on 24 July. A new **§8.8 Minimal Observer Profile** is added for a merchant-authorized observability layer that witnesses inbound Referral and request-binding but operates no cart, authorization or platform systems: Referral as the primary artifact, optional `request_binding`, no Discovery, and one new `binding_source` value `merchant_authorized_observer` with a companion authorizing-merchant field. The observer signs with its own key as `signing_actor`. Standalone observer chains are valid but MUST be profile-labeled on export.
 
@@ -665,10 +729,12 @@ The authorizing-merchant field is Asserted absent merchant countersignature and 
 
 **Editorial fix carried in the same release:** §2.1 layer 7 still reads "post-seal, only fulfillment artifacts may be appended", contradicting §2.5's three permitted post-seal types. This is the same contradiction independently surfaced under #58 and is corrected once.
 
+Retargeted to v1.0.4 on 30 November 2026: v1.0.3 is frozen to the retail baseline and non-breaking polish.
+
 <a id="d11"></a>
 ### D11 · Discussion #11 — cross-node evidence handoff for multi-actor chains
 
-**§2.5 / §4.3 / §8.4** · @juanferrub · **accept-with-modification** · target v1.0.3-final (informative) / v1.0.4 (normative)
+**§2.5 / §4.3 / §8.4** · @juanferrub · **accept-with-modification** · target v1.0.4
 
 Recorded as the editors stated in-thread on 29 July, and the proposer confirmed the direction.
 
@@ -677,6 +743,8 @@ Recorded as the editors stated in-thread on 29 July, and the proposer confirmed 
 **Deferred to v1.0.4/v1.1.0:** a normative handoff or transport-binding envelope, explicitly because it interacts with open questions 4 and 5 and therefore with #28.
 
 §8.4 already permits out-of-order pre-seal ingestion and requires reordering into `seq` order before sealing, so the mechanical basis for multi-actor contribution exists; what was missing is the statement of who writes. Complements #14-a, which addresses handoff after export rather than custody within the chain.
+
+Retargeted to v1.0.4 on 30 November 2026: v1.0.3 is frozen to the retail baseline and non-breaking polish.
 
 <a id="d12-a"></a>
 ### D12-a · Discussion #12 — split rc.2 into a transaction-neutral core plus profiles
@@ -690,16 +758,20 @@ Deferred because extraction sits at or near MAJOR under §0.2 rather than being 
 <a id="d12-b"></a>
 ### D12-b · Discussion #12 — organization slot for B2B principals
 
-**§2.4 / §3.9** · @timaxorum · **accept-with-modification** · target v1.0.3-final / v1.0.4
+**§2.4 / §3.9** · @timaxorum · **accept-with-modification** · target v1.0.4
 
 `org_ref { scheme, id, attestation? }` accepted, Asserted by default. §2.4's actor list carries no organization actor, so a chain cannot record that an agent acted for a named company — confirmed, and `secure_corporate` is an authentication-method value rather than an organization model. Placement is sequenced behind #3, and slips to v1.0.4 if that work does not land in time.
+
+Retargeted to v1.0.4 on 30 November 2026: v1.0.3 is frozen to the retail baseline and non-breaking polish.
 
 <a id="d12-c"></a>
 ### D12-c · Discussion #12 — generalize `mit_mandate_ref` to a governing-document pointer
 
-**§3.9** · @timaxorum · **accept-with-modification** · target v1.0.3-final / v1.0.4
+**§3.9** · @timaxorum · **accept-with-modification** · target v1.0.4
 
 `governing_agreement_ref { doc_sha256, uri?, kind?, effective_at? }` accepted. `mit_mandate_ref` occurs exactly once in the specification and is its sole contract-like reference, which is too narrow for B2B chains governed by a master agreement. Placement is sequenced behind #3 on the same terms as #12-b; the editors record this as the item in this discussion at greatest risk of slipping to v1.0.4.
+
+Retargeted to v1.0.4 on 30 November 2026: v1.0.3 is frozen to the retail baseline and non-breaking polish.
 
 <a id="d12-d"></a>
 ### D12-d · Discussion #12 — closure state for a policy-blocked chain
@@ -731,7 +803,7 @@ Recorded as the editors stated in-thread on 29 July; the proposer accepted the c
 <a id="d22"></a>
 ### D22 · Discussion #22 — compact merchant-signed verification attestation
 
-**§5 / §4.3 / §8.2.1** · @HemmaBo-se · **accept-with-modification** · target v1.0.3-final (status vocabulary) / v1.0.4 (attestation)
+**§5 / §4.3 / §8.2.1** · @HemmaBo-se · **accept-with-modification** · target v1.0.4
 
 The most advanced design work in the round on open question 4, approached from the producer side: a small signed envelope under a merchant-controlled key discoverable from the merchant's own domain, restating chain identifier, merchant identifier, a commitment to the authorized amount, and an authorization reference — one key resolution, one signature check, no artifact walk.
 
@@ -742,6 +814,8 @@ The most advanced design work in the round on open question 4, approached from t
 **Conflict recorded against an accepted disposition.** #40's rule — that a consumer MUST NOT accept a given `chain_id` + `sealed_bundle_hash` more than once for the same business effect — forbids by its letter a refreshed superseding summary over the same seal. A supersession carve-out MUST be drafted into #40's text before it lands, keyed to `attestation_seq` or the equivalent. This is the one place where v1.0.3-final text as currently dispositioned would block v1.0.4 work.
 
 Merchant-domain key discovery for this envelope depends on #21, whose chain-level assertion is deferred to v1.0.4 for the same reason.
+
+Retargeted to v1.0.4 on 30 November 2026: v1.0.3 is frozen to the retail baseline and non-breaking polish.
 
 <a id="d45"></a>
 ### D45 · Discussion #45 — non-card and stablecoin settlement evidence
@@ -759,7 +833,7 @@ The shape carried into v1.0.4: a post-seal `settlement` artifact with `settlemen
 <a id="d48"></a>
 ### D48 · Discussion #48 — qualified electronic timestamps are not distinguishable in the chain
 
-**§4.3 / §9.4 / §2.8** · @Trusteedxyz · **accept-with-modification** · target v1.0.3-final
+**§4.3 / §9.4 / §2.8** · @Trusteedxyz · **accept-with-modification** · target v1.0.4
 
 Corroborated: §4.3 presents its three anchoring options as equivalent, and nothing in a chain records which was used. Under eIDAS a qualified RFC 3161 timestamp from a provider on a Member State trusted list carries an Art. 41(2) presumption that a byte-identical token from any other authority does not, so two implementations that are indistinguishable to a verifier have materially different evidentiary standing.
 
@@ -770,6 +844,8 @@ Corroborated: §4.3 presents its three anchoring options as equivalent, and noth
 **The concrete anchor-field shape defers to v1.0.4** with the §4.3 anchor object, noting Implementing Decision (EU) 2025/2164 makes trusted-list format v6 mandatory from 29 April 2026 with no coexistence period — so any field references the list entry rather than embedding a format. The trusted-list-entry-plus-consultation-time pattern is the same shape as §4.3's key-witness snapshots and is scoped with #36's long-term archive verification work.
 
 **Dispositioned together with #44** as one §9.4 posture decision: both say the specification's jurisdictional framing is narrower than its claims, from the EU and LATAM sides respectively.
+
+Retargeted to v1.0.4 on 30 November 2026: v1.0.3 is frozen to the retail baseline and non-breaking polish.
 
 <a id="d55"></a>
 ### D55 · Discussion #55 — implementer requirements for a network-consumable attestation
@@ -788,42 +864,212 @@ The offer of an MIT-licensed EVM reference verifier and conformance vectors is *
 
 The `outcome_binding: false` marker the proposal requests is consistent with §3.9.12 and with #4-b, and is carried forward.
 
+<a id="i64"></a>
+### I64 · Issue #64: §3.7 Fulfillment is unpopulatable for in-person services
+
+**§3.7** · @Avidmock · **defer (v1.0.4)** · duplicate of #65
+
+Closed by the submitter on 13 August as a duplicate of #65, which carries the complete severity and proposed-resolution fields. The disposition is recorded once, on I65.
+
+<a id="i65"></a>
+### I65 · Issue #65: §3.7 in-person services cannot populate the Fulfillment artifact
+
+**§3.7 / §2.5 / §3.10** · @Avidmock · **defer (v1.0.4)** · target v1.0.4
+
+Confirmed against the text. §3.7 requires `carrier`, `tracking_number` and `delivery_address_hash`, and none of them has a truthful value for an appointment or a home visit. The actor text covers the no-carrier case for signing only, which leaves a producer two options: omit fulfillment, or write placeholder values into fields the §3.7 schema marks Deterministic. This is the same defect as #20 (I20), reached from in-person services rather than lodging and rental, and the two receive one fix.
+
+Deferred to v1.0.4. The fix suggested on the thread on 13 November is a new post-seal `service_fulfillment` artifact type for fulfillment that happens at a time and place rather than as a shipment, on the §3.10 Refund precedent, replacing the nullable-field change recorded under I20. A new artifact type with its own schema and status vocabulary is not polish, and v1.0.3 is frozen to the retail baseline and non-breaking polish. A draft of that artifact was merged to `main` in PR #122 and reverted in PR #124. It is carried with the v1.0.4 service-fulfillment work, together with I20 and D66.
+
+The absence of a fulfillment record implies nothing about whether the service took place (§3.9.12).
+
+<a id="d66"></a>
+### D66 · Discussion #66: service-fulfillment variant, status-chain commitment and customer counterconfirmation
+
+**§3.7 / §2.5 / §2.8** · @Avidmock · **defer (v1.0.4)** · target v1.0.4
+
+The evidence layer for the artifact under I65: a commitment over the service's status chain, and a counterconfirmation by the customer. The proposal asked whether the editors want it in v1.0.4 alongside related deferred work, and it is deferred there, carried with the v1.0.4 service-fulfillment work and sequenced with the delivery-evidence sub-profile deferred under I35, which needs the same recipient-held key confirmation primitive.
+
+Shape recorded from the editor reply of 14 August: a separate post-seal artifact type on the §3.10 precedent, not fields added to §3.7. Until a counterconfirmation exists, a merchant-signed `completed` status is the merchant's own statement and is Asserted (§2.8), consistent with I33, I35 and I56.
+
+<a id="i67-a"></a>
+### I67-a · Issue #67: `participant_context`
+
+**§2.4 / §2.7** · @AgroMoo · **decline (rationale)**
+
+The relationship the field would describe is already recorded on each artifact. Every artifact carries `actor` and `signing_actor` (§2.7), §2.4 defines the actor classes, tool calls are recorded through the MCP wrapper (§3.9.9), and §6.5 gives any actor named in an exported chain notification and rebuttal rights. What is missing is who observed an event, as distinct from who signed it, and that is the `observed_by` field accepted under I43. A separate participant structure would restate those facts in a second place that can drift from the first.
+
+Accepted by the submitter on the thread on 23 November.
+
+<a id="i67-b"></a>
+### I67-b · Issue #67: integrity is not completeness
+
+**§5** · @AgroMoo · **accept-with-modification** · target v1.0.3-final
+
+The modification is to state the limit rather than add a completeness verification phase. A sealed chain detects an altered artifact, an artifact removed or reordered before the seal, and missing expected layers (`chain_complete`, §5). It cannot detect an event that was never submitted, and dropping the most recent post-seal artifacts is not detectable from the chain alone. §5 gains a sentence stating this next to `chain_complete`.
+
+The completeness non-claim sentence is drafted in PR #131 (v1.0.3 retail polish). An earlier version merged in PR #123 was reverted in PR #124.
+
+Accepted by the submitter on the thread on 23 November.
+
+<a id="i67-c"></a>
+### I67-c · Issue #67: provenance marker for synthetic and test evidence
+
+**§2.7 / §2.8** · @AgroMoo · **accept-with-modification** · target v1.0.4
+
+Accepted as an optional `evidence_environment` marker (`'production' | 'test' | 'simulation' | 'reconstruction'`) inside the hashed payload, so it cannot be changed after capture. The submitter's two limits go into the text itself, as in the wording suggested on the thread on 23 November: the marker is the producer's own statement and is Asserted (§2.8); it does not establish that the evidence is authentic or independently observed; and an absent marker means the environment is not stated and MUST NOT be read as production origin.
+
+Targeted at v1.0.4: it is a new field, and the published vectors would be its first users.
+
+Accepted by the submitter on the thread on 23 November.
+
+<a id="i67-d"></a>
+### I67-d · Issue #67: cross-domain evidence interoperability
+
+**Cross-cutting** · @AgroMoo · **defer (v1.1.0)**
+
+Deferred to v1.1.0 with the transaction-neutral core and domain-profile architecture deferred under D12-a. AEP remains an evidence protocol: it assigns no outcome, weight or liability, and does not rank or adjudicate.
+
+Accepted by the submitter on the thread on 23 November.
+
+<a id="i68"></a>
+### I68 · Issue #68: x402 payer authorization and facilitator identity are conflated
+
+**§2.6 / §3.9.10 / §3.9.11 / §5** · @shunhe-wang · **accept-with-modification** · target v1.0.3-final · *security*
+
+Recorded as stated on the thread on 13 November. The spec change landed in PR #84 (merged 13 October), together with I60 and the v1.0.3-final part of I58.
+
+The signer recovered from the payment payload is named the `payer` and establishes payer authorization, not facilitator identity; §3.9.11 rule 7 is retitled accordingly and asserts only that. `facilitator_signer` is a declared value, Asserted, with `facilitator_identity_source` recording where the claim came from, and verifiers MUST NOT treat the rule 7 signer as the facilitator. `transaction_submitter` and `capture_authorizer` are separate fields (§3.9.10, "Rail roles"). Each §5 envelope entry can carry a `claims` list, so x402 reports `payer_authorization` and `facilitator_identity` separately and one successful check never satisfies two claims. Other schemes and non-EVM networks are reported `unverifiable` / `no_rule`, never `verified`.
+
+The modification is the field names, which follow the §5 verification-result schema rather than the names proposed.
+
+Four of the six proposed vectors are accepted. They need EIP-712 signatures from a published secp256k1 test key and ship with the x402 vector class (g), which follows in v1.0.4 (see the release gates). The other two cannot be expressed in v1.0.x, because no version yet defines how facilitator identity is verified.
+
+<a id="i69"></a>
+### I69 · Issue #69: §3.9.16 identity-transport slot is vendor-shaped
+
+**§3.9.16 / §3.9.11 / §3.9.21** · @AstraSyncAI · **accept-with-modification** · target v1.0.3-final
+
+The spec change landed in PR #91 (merged 15 October). `kya_identity` has a nullable `identity_profile` discriminator, read as `skyfire_kya` when absent. The existing members are the fields of that profile, and a credential in another format goes in the same slot under its own profile name, which states its own claim members, issuer-discovery rules and §3.9.11 checks. §3.9.11 rule 9 dispatches on `identity_profile`, and a profile the specification does not define is reported `unverifiable` with `no_rule` (§5), never `verified`. Existing chains stay valid because of the default.
+
+The modification: the slot name `kya_identity` and the enum value `SKYFIRE_KYA` are unchanged, because renaming a slot breaks chains already written. The profile carries the issuer neutrality, on the same footing as `issuer` plus `issuer_relationship` in §3.9.21.
+
+`skyfire_kya` is the only profile the specification defines, so a credential under any other profile satisfies no §3.9.12 criterion that requires a verified envelope until that profile is defined. A registry that lets profiles version on their own is open question 3 (v1.1.0).
+
+<a id="i70-a"></a>
+### I70-a · Issue #70: §3.9.11 rule 2 and pre-issued mandates
+
+**§3.9.11** · @AstraSyncAI · **accept** · target v1.0.3-final
+
+The submitter's reading was the intended one. Landed in PR #92 (merged 15 October): §3.9.11 rule 2 states that a credential issued in advance of the transaction it authorizes, such as the AP2 Open Checkout Mandate, is bound by its own `exp`, and the 24-hour bound applies to every other sub-wrapper timestamp, in particular per-request envelopes (TAP, Web Bot Auth, `request_binding`). The §3.9.21 pre-execution attestation is bounded by its own `expires_at`.
+
+<a id="i70-b"></a>
+### I70-b · Issue #70: no artifact records the dispute or its outcome
+
+**§2.5 / §6.5** · @AstraSyncAI · **defer (v1.0.4)** · target v1.0.4
+
+The structural point is agreed. Deferred because a new post-seal artifact type changes the artifact-type enum, Appendix B and the vector set, which is not polish. The thread reply of 14 November and the submission itself suggested v1.1.0, alongside the §6.5 annotation artifact whose late-append mechanics it would share; the freeze carries it in the v1.0.4 backlog, where its release is settled together with that work.
+
+Shape suggested on the thread, for comment: a post-seal `dispute_record` artifact, one per event (`opened`, `evidence_submitted`, `resolved`, `withdrawn`), not counted in §2.2, carrying the reason code as issued, the hash of the DisputeBundle submitted, and the reported outcome. The boundary comes before the schema: no verification result, evidence tier or other computed field may read a dispute record; the outcome is reported, not endorsed; and no cardholder statements or evidence content go on the chain. AEP assigns no outcome, weight or liability.
+
+<a id="i70-c"></a>
+### I70-c · Issue #70: §2.2 and Appendix B disagree on `expectedArtifactCount`
+
+**§2.2 / Appendix B** · @AstraSyncAI · **defer (v1.0.4)** · target v1.0.4
+
+Confirmed. §2.2 states that the reference `expectedArtifactCount` returns 8/7/6/5, while Appendix B returns those values only when the protocol is not GENERIC and 7/6/5/5 otherwise. The fix is one edit together with I26, I77 and I79, which change the same counts: fixing any one of them alone would reintroduce a mismatch the others resolve. All four move to v1.0.4, because a count change affects the published vectors and is not polish.
+
+PR #130 (v1.0.3) adds the two-argument `expectedArtifactCount` for the GENERIC delegation case (#96) and the layer-based `chain_complete` rule (#98, #103). The remaining count rework stays in v1.0.4.
+
+<a id="i70-d"></a>
+### I70-d · Issue #70: §4.1 hash-input comment omits `refund`
+
+**§4.1** · @AstraSyncAI · **defer (v1.0.4)** · target v1.0.4
+
+Confirmed. The `artifact_type` comment in the §4.1 formula lists eight types and omits `refund`, which Appendix B, §2.7 and §3.8 carry; the same comment also omits the `identity_verifier` actor type. Corrected comment text was suggested on the thread on 14 November. Deferred to v1.0.4 with the count and enum work under I70-c, since the §4.1 enumerations describe the hash input the vectors exercise.
+
+<a id="i71"></a>
+### I71 · Issue #71: §3.4 `policy_version` is a self-asserted label
+
+**§3.4 / §2.8 / §4.3** · @Trusteedxyz · **accept-with-modification** · target v1.0.4
+
+Accepted as an optional `policy_snapshot` object in §3.4 carrying a hash over the RFC 8785 serialization of the rule set in force, so that `policy_version` is bound to rule-set bytes without disclosing the rules. The modifications were proposed on the thread on 16 November and accepted by the submitter on 24 November:
+
+1. `policy_snapshot.version` MUST equal `policy_version`, so the two cannot disagree inside one artifact.
+2. The signature covers the whole object except `signature`, and the object names its `key_id` (§4.3).
+3. The object is omitted when no rule set was evaluated, the §3.4 pilot auto-generation path included, and it stays out of §5 `valid`, because a verifier without the rule set cannot recompute it.
+
+The scope clause stays in the text: the commitment is Attested, and the hash establishes which rules were in force, never that the engine applied them to produce `outcome`, `rules_triggered` or `risk_score`.
+
+Targeted at v1.0.4 because `policy_snapshot` is a new object, not polish. The separate question raised in the thread, whether `policy_version` itself should be reclassified from Deterministic, is not decided by this disposition.
+
+<a id="i72"></a>
+### I72 · Issue #72: enrollment provenance behind a verified identity
+
+**§3.9 / §2.8** · @deepakwink · **defer (v1.0.4)** · target v1.0.4
+
+Confirmed: a credential enrolled under supervision with documentary identity checks and one the shopper self-enrolled minutes earlier both record as `verified: true`, and nothing in rc.2 records how a credential was enrolled. The fix is an optional `enrollment` object inside the `verified_identity` sub-wrapper accepted under I26. Deferred to v1.0.4 with I26, whose wrapper text is not yet written.
+
+Two points from the editor reply of 16 November are carried into the drafting. The class follows who signed the fields: Attested inside the verifier's signed assertion, Asserted when copied in unsigned (§2.8), and in both cases the signature shows only what the verifier stated about the enrollment. A null or missing field means "not stated" and MUST NOT be read as a weak enrollment.
+
+<a id="d73"></a>
+### D73 · Discussion #73: organisation-issued commercial authority and external determinations as witnessed references
+
+**§2.4 / §2.6 / §3.9 / §4.3 / §6.5 / §9.3** · @The-JKR · **defer (v1.1.0)** · target v1.1.0
+
+Toward the B2B profile. The proposer asked for nothing in v1.0.3-final and expected the v1.0.4 / v1.1.0 backlog. Deferred to v1.1.0 with the profile architecture under D12-a and the `org_ref` and `governing_agreement_ref` work under D12-b and D12-c.
+
+The external determination reference in the §6.5 annotation payload is recorded alongside #106, which raises who may append a determination and how a relayed determination is labelled; both are carried with the v1.1.0 annotation artifact. AEP records that a determination exists and what it was made over, and assigns it no outcome, weight or consequence (§9.3, D4-b, I40).
+
+<a id="i77"></a>
+### I77 · Issue #77: `direct_web` forbids the Delegation artifact §3.9.2 requires ✱
+
+**§2.2 / §3.9.2 / Appendix B / §3.1** · @jyothi-acomm-ai · **defer (v1.0.4)** · target v1.0.4
+
+Filed 22 September, after the window, as a defect report. Ruled to v1.0.4: the fix reworks the §2.2 / Appendix B expected counts and the vectors that exercise them, and count rework is not polish. It lands in one edit with I26, I70-c and I79. The secondary §3.1 `platform` enum item travels with it.
+
+PR #130 (v1.0.3) adds the two-argument `expectedArtifactCount` for the GENERIC delegation case (#96) and the layer-based `chain_complete` rule (#98, #103). The remaining count rework stays in v1.0.4.
+
+Self-filed by an editor-affiliated implementer. Scope ruling recorded by a second editor.
+
+<a id="i79"></a>
+### I79 · Issue #79: `ai_referral_standard_checkout` count of 7 is never itemized ✱
+
+**§2.2 / Appendix B** · @jyothi-acomm-ai · **defer (v1.0.4)** · target v1.0.4
+
+Filed 22 September, after the window, as a defect report. Ruled to v1.0.4: stating the artifacts behind the count is part of the same count rework as I70-c and I77, and count rework is not polish. It lands in one edit with I26, I70-c and I77.
+
+PR #130 (v1.0.3) adds the two-argument `expectedArtifactCount` for the GENERIC delegation case (#96) and the layer-based `chain_complete` rule (#98, #103). The remaining count rework stays in v1.0.4.
+
+Self-filed by an editor-affiliated implementer. Scope ruling recorded by a second editor.
+
 ## Coverage
 
 Every submission received in the window is listed here until it carries a ref in the Index above. This section is the check behind the "all comment dispositions recorded" release gate.
 
-**Status: 60 submissions received · 50 dispositioned · 10 outstanding.**
+**Status: 60 submissions received · 60 dispositioned · 0 outstanding.**
 
-Dispositions are recorded across 56 refs, because Discussion #4 and Discussion #14 each received two and Discussion #12 received five.
+Dispositions are recorded across 72 refs, because Discussion #4 and Discussion #14 each received two, Discussion #12 received five, and Issue #67 and Issue #70 received four each. The Index also carries I77 and I79, the scope rulings on two post-window submissions, for 74 rows in all.
 
-Ten submissions arrived between 13 and 14 August, in the final 48 hours of the window, and are not yet dispositioned. They are in scope: the window ran to end of day 14 August. The release gate stays open until they carry refs.
+The ten submissions that arrived at the close of the window (#64 to #73) were dispositioned on 30 November 2026 and now carry refs in the Index.
 
 ### Received, not yet dispositioned
 
-**Issues**
+None. Every submission received in the window carries a ref in the Index.
 
-- [ ] **#64** @Avidmock — §3.7 `carrier` and `tracking_number` required, so Fulfillment is unpopulatable for in-person services *(closed as a duplicate of #65; disposition owed on #65)*
-- [ ] **#65** @Avidmock — §3.7 in-person services cannot populate the Fulfillment artifact
-- [ ] **#67** @AgroMoo — evidence completeness, provenance and interoperability considerations
-- [ ] **#68** @shunhe-wang — §§2.6, 3.9.10–3.9.11 x402 payer authorization and facilitator identity are conflated
-- [ ] **#69** @AstraSyncAI — §3.9.16 identity-transport slot is vendor-shaped where the newer §3.9.N attestation primitive is issuer-neutral
-- [ ] **#70** @AstraSyncAI — §3.9.11 rule 2 vs pre-issued mandates; no dispute artifact; §2.2 / Appendix B count mismatch; §4.1 enum
-- [ ] **#71** @Trusteedxyz — §3.4 `policy_version` is a self-asserted label; pair it with a hash-bound rule-set commitment
-- [ ] **#72** @deepakwink — §3.9 enrollment provenance behind a verified identity: a supervised enrollment and a self-enrollment minutes earlier are indistinguishable
-
-**Discussions**
-
-- [ ] **#66** @Avidmock — §3.7 service-fulfillment variant: status-chain commitment and customer counterconfirmation for in-person services
-- [ ] **#73** @The-JKR — organisation-issued commercial authority and external determinations as witnessed references, toward the v1.1.0 B2B profile
-
-Recording a disposition is not the same as making the change. Accepted items still showing `Edit: not started` are tracked by the fourth release gate, not by this section.
+Recording a disposition is not the same as making the change. Accepted items with Target `v1.0.3-final` whose Edit column does not yet read `landed` are tracked by the fourth release gate, not by this section.
 
 ### Received after the window, scope ruling pending
 
 Submissions arriving after 14 August are triaged to the v1.0.4 backlog unless the editors take them in scope as a defect in text this round is still editing. Items listed here await that ruling; each moves to the Index once dispositioned, or to the backlog if ruled out of scope.
 
-- [ ] **#77** @jyothi-acomm-ai ✱ — §2.2 / §3.9.2 / Appendix B: `direct_web` forbids the Delegation artifact §3.9.2 requires when a covered protocol is in play, so a storefront checkout by an agent cannot carry the agent's identity; secondary §3.1 `platform` enum item. Filed 22 September as a defect report. Self-filed; scope ruling and disposition to be recorded by a second editor.
-- [ ] **#79** @jyothi-acomm-ai ✱ — §2.2 / Appendix B: `ai_referral_standard_checkout` is described as "Delegation present" with an expected count of 7, and the artifacts behind that count are never stated. Filed 22 September as a defect report. Self-filed; scope ruling and disposition to be recorded by a second editor.
+None pending. #77 and #79 were ruled to v1.0.4 and are recorded as I77 and I79.
+
+### Post-window submissions
+
+Ruled on 30 November 2026 for the v1.0.3 freeze.
+
+- **Taken in scope as errata in v1.0.3:** #96, #97, #98, #99, #100 and #103, filed 16 October, before the second round opened on 2 November. They report defects in text this round is still editing, and each receives a ref in the Index when its disposition is recorded.
+- **Carried to the v1.0.4 backlog:** #101, #102, #104, #105, #106, #107 and #108, and every submission to the second round.
 
 ### Out of scope for this round
 

@@ -8,7 +8,8 @@ All test vectors in this directory are licensed under the **Apache License 2.0**
 
 | Version | Directory | Status |
 |---|---|---|
-| v1.0.3-rc.2 | `v1.0.3-rc.2/` | **PARTIAL — (a), (b), (h) + test keys published 2026-07-06**; (c)–(g), (i)–(m) pending (see the directory README). Full publication remains the release gate for v1.0.3-final (spec §6.3) |
+| v1.0.3 | `v1.0.3/` | **(a), (b), (h) + test keys published for v1.0.3.** (a) and the test keys are unchanged from rc.2. (b) is regenerated once for 1.0.3 (#96, #97, §3.4 `auto_generated`). (h) keeps the five rc.2 cases unchanged and adds one non-BMP key-order case (I17). Remaining classes (c) to (g) and (i) to (m) follow in v1.0.4 (see the directory README). Generator: `tools/gen_vectors.py` |
+| v1.0.3-rc.2 | `v1.0.3-rc.2/` | **PARTIAL — (a), (b), (h) + test keys published 2026-07-06**; (c)–(g), (i)–(m) pending (see the directory README). Kept unchanged for reference; superseded by `v1.0.3/` |
 
 ## What will be published (per spec §6.3)
 

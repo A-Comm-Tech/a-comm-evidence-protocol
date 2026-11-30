@@ -822,7 +822,7 @@
       <section id="abstract" class="section-anchor">
         <h2>Abstract</h2>
         <p>The A-Comm Evidence Protocol (AEP) defines a standard for generating, storing, and verifying cryptographic evidence of agentic commerce transactions. As AI agents increasingly drive product discovery and purchase decisions, merchants and payment processors require a dispute-grade audit trail that can demonstrate the provenance of any transaction — from the AI platform that surfaced the product through to payment authorization and fulfillment.</p>
-        <p>AEP specifies a sequential hash chain of typed artifacts, each immutably linked to its predecessor via SHA-256. The chain spans <strong>eight defined layers</strong>: <strong>discovery, referral, intent, delegation, policy, cart, authorization,</strong> and <strong>fulfillment</strong>. Any insertion, deletion, or modification of an artifact is cryptographically detectable at every subsequent node in the chain. The protocol is designed to be implementable by any PSP, commerce platform, or merchant independently of A-Comm Technologies, Inc.'s infrastructure, under Apache License 2.0 with explicit Apache &sect;3 patent grant on all claims A-Comm Technologies, Inc. holds in the Necessary Claims for this specification.</p>
+        <p>AEP specifies a sequential hash chain of typed artifacts, each immutably linked to its predecessor via SHA-256. The chain spans <strong>eight defined layers</strong>: <strong>discovery, referral, intent, delegation, policy, cart, authorization,</strong> and <strong>fulfillment</strong>. Any insertion, deletion, or modification of an artifact is cryptographically detectable at every subsequent node in the chain. This does not make a chain a complete account of the transaction: an event that was never submitted, or the most recent post-seal artifacts being dropped, is not detectable from the chain alone (see <a href="#s5-completeness">&sect;5, Completeness is not claimed</a>). The protocol is designed to be implementable by any PSP, commerce platform, or merchant independently of A-Comm Technologies, Inc.'s infrastructure, under Apache License 2.0 with explicit Apache &sect;3 patent grant on all claims A-Comm Technologies, Inc. holds in the Necessary Claims for this specification.</p>
         <p>v1.0.3 extends the &sect;3.9 delegation wrappers to cover <strong>Skyfire KYA</strong> (agent identity, trust/identity-transport layer) and <strong>Skyfire KYA Pay</strong> (identity-linked payment, settlement layer), and the <strong>Web Bot Auth</strong> wire-identity envelope (Cloudflare / IETF <code>draft-meunier-web-bot-auth-architecture</code>). It adds an optional <code>request_binding</code> primitive — a witness-side observation record binding a bearer credential to the specific HTTP request it accompanied — and promotes <strong>non-card settlement</strong> (stablecoin / account / real-time rails) to first-class in &sect;3.6. The cross-protocol witness now spans every shipping agentic-commerce trust and payment artifact known as of 2026-06-29.</p>
       </section>
 
@@ -871,6 +871,9 @@
           <li><strong>Conformant chain</strong> — a transaction chain whose every artifact satisfies the requirements of &sect;2, &sect;3, &sect;4, and &sect;3.9 for the declared <code>spec_version</code>.</li>
           <li><strong>Conformant exporter</strong> — an Implementer that produces DisputeBundles satisfying &sect;6 for the declared <code>spec_version</code>.</li>
         </ul>
+
+        <h4>Conformance Claims <span class="badge badge-blue" style="font-size:11px;margin-left:6px;">NEW in v1.0.3</span></h4>
+        <p>An Implementer states its conformance as one or more of four separate claims: <strong>core-chain producer</strong> (it produces conformant chains), <strong>exporter</strong> (it is a conformant exporter), <strong>Evidence Custodian</strong> (it holds the raw plane under &sect;8.2.1), and <strong>network renderer</strong> (it implements a &sect;6.4 renderer profile). Core-chain conformance does not require an Implementer to operate the raw plane or serve as an Evidence Custodian. An Implementer MUST satisfy &sect;8.2.1 when it claims the Evidence Custodian role, and MUST have the required raw-plane values when it claims a &sect;6.4 renderer profile. A conformant exporter that does not claim those profiles MAY omit optional raw-plane-backed members. Absence of the raw plane does not affect cryptographic chain validity or reduced-profile completeness (&sect;8.6), but the capabilities an Implementer does not claim MUST be disclosed rather than implied.</p>
 
         <h4>Normative Reference Style</h4>
         <p>When this specification cites a numeric clause (e.g., "&sect;3.9.11 rule 4"), the cited clause is normative unless the surrounding prose marks it as informative ("e.g.," "Note:," "Rationale:"). When this specification references an external normative document (RFC, EIP, CAIP, ISO, EMVCo), the referenced document is incorporated by reference at the version published as of this specification's publication date.</p>
@@ -1147,7 +1150,7 @@
                 <tr>
                   <td><strong>AEP (sequential)</strong></td>
                   <td><code>current_hash = SHA256(canonical({...all_fields, previous_hash}))</code></td>
-                  <td>Any insertion, deletion, or mutation is detectable at <em>every subsequent artifact</em></td>
+                  <td>Any insertion, deletion, or mutation is detectable at <em>every subsequent artifact</em>; events never submitted and dropped trailing post-seal artifacts are not (see <a href="#s5-completeness">&sect;5, Completeness is not claimed</a>)</td>
                 </tr>
                 <tr>
                   <td>Reference-pointer model</td>
@@ -1738,10 +1741,19 @@
   "policy_engine_vendor": "string — e.g. 'a-comm', 'sift', 'kount', 'internal' (required)",
   "policy_version":       "string — e.g. '2026.04.17' (required)",
   "outcome":              "'approved' | 'blocked' | 'escalated' (required)",
-  "escalated":            "boolean (required)",
-  "risk_score":           "number 0–100, integer (required) — signal class: Attested
-                           (model output attested by its producer; see §2.8)",
-  "rules_triggered":      "array of strings — rule identifiers that fired (required, may be empty)",
+  "escalated":            "boolean (required); equals outcome == 'escalated' (see Escalation target)",
+  "risk_score":           "number 0–100, integer, or null (optional; NEW in v1.0.3: previously required).
+                           Signal class: Attested (model output attested by its producer; see §2.8).
+                           Absent or null when the producer computed no score (see Risk score)",
+  "rules_triggered":      "array of strings — rule identifiers that fired (required, may be empty);
+                           carries no ordering semantics (see Rule ordering)",
+  "deciding_rule":        "string (optional; NEW in v1.0.3): identifier of the rule that produced outcome",
+  "enforcement_result":   "'enforced' | 'observed' | 'overridden' | 'failed_open' | 'failed_closed' |
+                           'not_applicable' (optional; NEW in v1.0.3): descriptive only (see Enforcement result)",
+  "escalation_target":    "'merchant' | 'consumer' (optional; NEW in v1.0.3): absent unless outcome is
+                           'escalated' (see Escalation target)",
+  "auto_generated":       "boolean (optional; NEW in v1.0.3): true only on an artifact generated without
+                           a policy engine evaluation (see Auto-generated policy artifacts)",
   "reason":               "string — required if outcome is 'blocked' or 'escalated'",
   "evaluated_at":         "string — ISO 8601 UTC when the policy engine returned (required)",
 
@@ -1750,7 +1762,25 @@
   "idempotency_key":      "string — stable per-decision key (required)"
 }</code></pre>
 
-          <p>Actor type and signing actor: <code>merchant</code>. In pilot deployments without a full policy engine, this artifact is auto-generated by the reference implementation with <code>outcome: "approved"</code>, <code>policy_engine_vendor: "a-comm"</code>, <code>policy_version: "default-v1"</code>, <code>risk_score: 0</code>, and <code>rules_triggered: []</code>.</p>
+          <p>Actor type and signing actor: <code>merchant</code>. In pilot deployments without a full policy engine, this artifact is auto-generated by the reference implementation with <code>outcome: "approved"</code>, <code>policy_engine_vendor: "a-comm"</code>, <code>policy_version: "default-v1"</code>, <code>auto_generated: true</code>, no <code>risk_score</code>, and <code>rules_triggered: []</code>.</p>
+
+          <p><strong>Auto-generated policy artifacts (NEW in v1.0.3).</strong> An auto-generated policy artifact, an absent one, and an evaluated one are three different facts, and a recipient MUST be able to tell them apart from the artifact itself rather than from the values of <code>policy_engine_vendor</code> or <code>policy_version</code>. For chains at <code>spec_version</code> 1.0.3 or later, a policy artifact generated without a policy engine evaluation MUST carry <code>auto_generated: true</code>, MUST omit <code>risk_score</code> or set it to <code>null</code>, and MUST NOT carry <code>enforcement_result</code>, <code>deciding_rule</code> or <code>escalation_target</code>. <code>auto_generated</code> MUST NOT be <code>true</code> on an artifact that records an engine evaluation. An auto-generated artifact records that no policy engine evaluated the transaction: its <code>outcome: "approved"</code> is not evidence that any control ran.</p>
+
+          <p><strong>Risk score (NEW in v1.0.3).</strong> <code>risk_score</code> is OPTIONAL and nullable. A producer that computed no score, such as a deterministic rule engine, omits it or sets it to <code>null</code>. For chains at <code>spec_version</code> 1.0.3 or later, a producer MUST NOT emit <code>0</code>, or any other value, in place of a score it did not compute. When present and non-null, the value is a model output attested by its producer (&sect;2.8).</p>
+
+          <p><strong>Rule ordering (NEW in v1.0.3).</strong> <code>rules_triggered</code> carries no ordering semantics. Producers MAY emit its elements in any order, and consumers MUST NOT infer the deciding rule, or any precedence among rules, from array position. Canonicalization (&sect;4.1) fixes the hashed bytes, including element order as emitted; it does not give that order a meaning. A producer that can name the rule that produced <code>outcome</code> MAY record its identifier in the OPTIONAL <code>deciding_rule</code>.</p>
+
+          <p><strong>Enforcement result (NEW in v1.0.3).</strong> <code>enforcement_result</code> is OPTIONAL and descriptive only. It records how the verdict in <code>outcome</code> was applied. It carries no gating semantics and imposes nothing on any authorization or settlement path (&sect;9.2, &sect;9.3). An absent <code>enforcement_result</code> means the artifact does not attest how the verdict was applied, which is different from asserting that it was applied. The value records what decided the outcome; where more than one value applies, the producer MUST use the first that applies in this order: <code>overridden</code>, <code>failed_open</code> / <code>failed_closed</code>, <code>enforced</code>, <code>observed</code>, <code>not_applicable</code>.</p>
+          <ul>
+            <li><code>overridden</code>: an allowlist or emergency switch decided the outcome in place of the rule evaluation. An allowlist that wins over a failed dependency is <code>overridden</code>.</li>
+            <li><code>failed_open</code> / <code>failed_closed</code>: the evaluator, or a dependency it relies on, failed and the configured failure policy decided the outcome. <code>failed_open</code> is permitted only with <code>outcome: "approved"</code>, and <code>failed_closed</code> only with <code>outcome: "blocked"</code>.</li>
+            <li><code>enforced</code>: every applicable rule configured to block was evaluated, and the outcome is the result of that evaluation. With <code>outcome: "approved"</code>, it means that every applicable rule configured to block was evaluated and none blocked. Rules running in observation mode alongside them do not change the value.</li>
+            <li><code>observed</code>: no applicable rule could block; rules were evaluated in observation mode only. Permitted with any <code>outcome</code>. An <code>observed</code> artifact with <code>outcome: "blocked"</code> can legitimately be followed by an Authorization artifact, and that sequence is not by itself a departure from this section.</li>
+            <li><code>not_applicable</code>: a policy engine ran and no rule applied to the operation. Permitted only with <code>outcome: "approved"</code>. It is not used for an auto-generated artifact, on which no engine ran.</li>
+          </ul>
+          <p>The value is the producer's own report of what its engine knew. A degradation the engine itself did not detect still produces <code>enforced</code>: the field surfaces failures the engine can see, not ones it cannot, and is the producer's statement about its own enforcement.</p>
+
+          <p><strong>Escalation target (NEW in v1.0.3).</strong> <code>escalation_target</code> is OPTIONAL and records where the merchant sent an escalation: <code>merchant</code> for approval by a person on the merchant side, or <code>consumer</code> for confirmation requested from the buyer out of band. It MUST be absent unless <code>outcome</code> is <code>escalated</code>. The field is the merchant's statement and is Asserted (&sect;2.8). <code>consumer</code> records routing only and is not evidence that the buyer confirmed; that evidence is the answer to the escalation, not this field. For chains at <code>spec_version</code> 1.0.3 or later, the <code>escalated</code> boolean MUST equal <code>outcome == "escalated"</code>.</p>
         </section>
 
         <section id="s3-cart">
@@ -2974,6 +3004,8 @@
 
           <p><strong>Key-compromise revocation (NEW in rc.2).</strong> If a signing key is compromised, the implementation MUST publish a revocation statement at the same well-known key URL, identifying the revoked <code>key_id</code> and the revocation time. Verifiers MUST check for a revocation statement when resolving a key; a signature attributed to a time after the stated revocation time MUST fail verification.</p>
 
+          <p><strong><code>did:web</code> key discovery (NEW in v1.0.3, informative).</strong> The well-known URL above remains the required publication method. An implementation may additionally publish its Ed25519 verification key as a verification method in a <code>did:web</code> DID document [<a href="https://www.w3.org/TR/did-core/">W3C DID Core</a>] [<a href="https://w3c-ccg.github.io/did-method-web/">did:web method</a>], so that verifiers that already resolve decentralized identifiers for other wrappers can resolve AEP keys the same way. Where it does, it may carry <code>signing_key_id</code> as a DID URL (for example, <code>did:web:merchant.example#aep-key-2026-11</code>), so that the chain itself names the controller of its signing key and an archived chain still identifies where to resolve the key after a hosting or CDN change. <code>did:web</code> resolution depends on the controller's domain, so it does not by itself keep a chain verifiable after that domain is lost. Verifiers are not required to support <code>did:web</code> in v1.0.3. A normative key-discovery methods registry, a revocation-consumption profile and long-term archive verification are targeted at v1.0.4.</p>
+
           <h4>External Existence Anchoring <span class="badge badge-blue" style="font-size:11px;margin-left:6px;">NEW in rc.2</span></h4>
           <p>The chain and its signature are produced by the implementing party; they attest to integrity, not to <em>existence at a point in time</em> as against that party. Implementations are RECOMMENDED to externally anchor the sealed chain hash (or the exported bundle hash) using at least one of:</p>
           <ul>
@@ -3112,6 +3144,8 @@
 
         <p><strong>Chain completeness counts.</strong> <code>chain_complete</code> is computed as <code>total_artifacts == expectedArtifactCount(transaction_type)</code> per the v1.0.2 8/7/6/5 counts (Appendix B). A chain MAY be <code>valid: true</code> and <code>chain_complete: false</code> simultaneously when fulfillment has not yet arrived. Post-seal <code>refund</code> artifacts (&sect;3.10) are verified like fulfillment artifacts and do not count toward <code>expectedArtifactCount</code>. Under the Minimal Merchant Profile (&sect;8.6), expected counts apply only to the Full profile.</p>
 
+        <p id="s5-completeness"><strong>Completeness is not claimed (NEW in v1.0.3).</strong> The hash chain and the seal make a recorded chain tamper-evident: altering any artifact, or removing or reordering an artifact before the seal, fails verification. <code>chain_complete</code> checks only that the expected artifact layers are present. Neither establishes that every event in the transaction was recorded. AEP cannot detect an event that was never submitted, and dropping the most recent post-seal artifacts is not detectable from the chain alone. A valid, sealed and complete chain is therefore a tamper-evident record of what was submitted, not a complete account of the transaction, and MUST NOT be presented as one. External anchoring and verification by a party other than the exporter (&sect;4.3) narrow this gap; they do not close it.</p>
+
         <p><strong>Verification class of the result (NEW in rc.2).</strong> A verification result produced by the exporting party over a chain whose seal is not externally anchored (&sect;4.3) carries the Asserted class (&sect;2.8) from the perspective of a bundle recipient. An externally anchored seal verified by a party other than the exporter yields a higher class. When witnessed rather than live keys were used for envelope verification (&sect;4.3), the result MUST record that fact in the envelope entry's <code>witnessed</code> member.</p>
 
         <div class="callout callout-note">
@@ -3216,6 +3250,7 @@
 
         <h3 id="s6-4">6.4 Network Evidence Renderers <span class="badge badge-blue" style="font-size:11px;margin-left:6px;">NEW in rc.2</span></h3>
         <p>Beyond the PSP field mappings of Appendix C, two network-facing renderer profiles are defined. Both draw dispute-usable identifier values from the raw plane per &sect;8.2.1.</p>
+        <p><strong>Scope (NEW in v1.0.3).</strong> The requirements of these profiles bind an Implementer that claims a network renderer profile (&sect;0.1). A chain produced without a raw plane remains a conformant chain; it cannot be rendered under these profiles, and an Implementer that does not claim them MUST NOT imply that it does.</p>
 
         <h4>Compelling-Evidence Renderer Profile (fraud reason codes)</h4>
         <p>Network compelling-evidence qualification is built on structured identity elements matched across the disputed transaction and prior undisputed transactions. The renderer MUST populate, from the raw plane:</p>
@@ -3447,6 +3482,8 @@ CREATE TRIGGER ehc_artifacts_immutability_delete
             <li><strong>Sealed disclosure log.</strong> Every re-disclosure of raw-plane values MUST be recorded as a sealed disclosure-log artifact, so that the disclosure trail is itself tamper-evident.</li>
             <li><strong>Erasure semantics.</strong> Erasure of a data subject's raw-plane values is performed by key-shred of the raw plane (GDPR Art. 17); the hash chain is retained under Art. 17(3)(e) (establishment, exercise, or defense of legal claims). The raw-plane retention clock MUST NOT exceed the chain retention clock (&sect;8.5).</li>
           </ol>
+          <p><strong>Scope of the role (NEW in v1.0.3).</strong> The obligations above bind an Implementer when it claims the Evidence Custodian role (&sect;0.1). Producing conformant chains does not require operating the raw plane or holding or delegating that role, and the absence of a raw plane does not affect chain validity (&sect;5). An Implementer that holds no raw plane MUST disclose that raw-plane capabilities are unavailable rather than imply them.</p>
+          <p><strong>Custodian independence (NEW in v1.0.3).</strong> The Evidence Custodian SHOULD be operationally independent of the party whose disputes it serves. Self-custody is permitted, and MUST be disclosed.</p>
           <p><em>Rationale:</em> card-network compelling-evidence programs require clear-text identifier values for element matching — hashed values do not qualify (&sect;6.4). The two-plane model preserves AEP's PII-minimal chain while making the chain's evidence usable in those programs.</p>
         </section>
 
@@ -3537,10 +3574,12 @@ function containsRawPaymentCredentials(payload: Record&lt;string, unknown&gt;): 
           <h3>8.6 Minimal Merchant Profile <span class="badge badge-blue" style="font-size:11px;margin-left:6px;">NEW in rc.2</span></h3>
           <p>A merchant MAY conform to AEP under a reduced profile consisting of the artifacts the merchant can emit from its own systems:</p>
           <ul>
-            <li><code>intent</code>, <code>cart</code>, and <code>authorization</code> artifacts (plus post-seal <code>fulfillment</code> and <code>refund</code>), merchant-signed per &sect;4.3;</li>
+            <li><code>intent</code>, <code>policy</code>, <code>cart</code>, and <code>authorization</code> artifacts (plus post-seal <code>fulfillment</code> and <code>refund</code>), merchant-signed per &sect;4.3;</li>
             <li><code>protocol</code> per &sect;3.9 as observed, or <code>GENERIC</code> when no protocol envelope is observed.</li>
           </ul>
           <p>Discovery, referral, and delegation artifacts are emitted by agent platforms and PSPs when available. Their absence MUST NOT penalize chain completeness for this profile: the expected artifact counts of &sect;2.2 apply only to the Full profile. A Minimal-profile chain is <code>chain_complete: true</code> when its own expected artifacts are present and verify.</p>
+          <p><strong>Policy artifact (NEW in v1.0.3).</strong> The <code>policy</code> artifact is part of this profile: it is emitted by the merchant's own systems, and &sect;3.4 requires it before authorization. The exemption above for artifacts emitted by agent platforms and PSPs does not extend to it. A merchant without a policy engine meets this requirement with an auto-generated policy artifact, which &sect;3.4 requires to be distinguishable from an evaluated one.</p>
+          <p><strong>Raw plane (NEW in v1.0.3).</strong> This profile does not require the merchant to operate the raw plane, or to hold or delegate the Evidence Custodian role (&sect;8.2.1). A Minimal-profile merchant that does neither still produces conformant chains, and discloses the raw-plane capabilities it does not claim (&sect;0.1).</p>
         </section>
 
         <section id="s8-platform-profile">
@@ -3890,6 +3929,35 @@ function expectedArtifactCount(type: TransactionType, protocol: string): number 
 /** Settlement rail on the Authorization payload (NEW in v1.0.3, §3.6) */
 type SettlementRail = 'card' | 'stablecoin' | 'account' | 'real_time_rails';
 
+/**
+ * Policy payload (§3.4). Optional members added in v1.0.3: deciding_rule,
+ * enforcement_result, escalation_target, auto_generated. risk_score is
+ * optional and nullable from v1.0.3.
+ */
+interface PolicyPayload {
+  decision_id: string;
+  policy_engine_vendor: string;
+  policy_version: string;
+  outcome: 'approved' | 'blocked' | 'escalated';
+  escalated: boolean;                                   // equals outcome === 'escalated' (spec_version 1.0.3+)
+  risk_score?: number | null;                           // integer 0–100; absent or null when no score was computed
+  rules_triggered: string[];                            // no ordering semantics
+  deciding_rule?: string;                               // NEW in v1.0.3
+  enforcement_result?: PolicyEnforcementResult;         // NEW in v1.0.3; descriptive only
+  escalation_target?: PolicyEscalationTarget;           // NEW in v1.0.3; absent unless outcome === 'escalated'
+  auto_generated?: boolean;                             // NEW in v1.0.3; true only without an engine evaluation
+  reason?: string;                                      // required if outcome is 'blocked' or 'escalated'
+  evaluated_at: string;
+  captured_at: string;
+  idempotency_key: string;
+}
+
+type PolicyEnforcementResult =
+  | 'enforced' | 'observed' | 'overridden'
+  | 'failed_open' | 'failed_closed' | 'not_applicable';
+
+type PolicyEscalationTarget = 'merchant' | 'consumer';
+
 // ───── Delegation sub-wrapper interfaces (§3.9) ─────
 
 interface DelegationProtocolMetadata {
@@ -4130,6 +4198,14 @@ Completed: 2026-06-21T14:08:19Z
                   <p><strong>Visa wrapper field corrections (#47):</strong> &sect;3.9.13 adds nullable <code>kid</code> / <code>alg</code> / <code>signature</code> to <code>consumer_recognition</code>, <code>payment_container</code> and <code>browsing_iou</code>; <code>payment_container.nonce</code>; <code>credential_hash</code> in <code>container_type</code>; <code>browsing_iou.uri</code> and <code>payment_service</code>; <code>card_metadata.last_four</code> and <code>short_description</code>; and an optional <code>id_token_claims</code> with <code>sub</code> restricted to the raw plane and a chain-plane digest. &sect;3.9.11 adds rule 13 (nonce equality, signature base, key selection by <code>kid</code>). &sect;3.9.13 remains PROVISIONAL.</p>
                   <p><strong>Settlement-neutral S-tier route (#59):</strong> the &sect;3.9.12 S-tier route through x402 requires a payment authorization verified under &sect;3.9.11 in place of a finalized on-chain <code>transaction_hash</code>, so settlement timing no longer determines the tier. Settlement posture as a separate export-time result, and tier recomputation across the full chain, remain targeted at v1.1.0.</p>
                   <p><strong>Surface binding (#42):</strong> &sect;3.9.21 <code>binding</code> gains an optional nullable <code>surface_binding</code> (<code>origin</code>, <code>content_digest</code>, <code>method</code>), populated when the issuer is independent or PSP-operated. The &sect;3.9.11 re-derivation rule and the <code>method</code> registry are deferred to v1.0.4.</p>
+                  <p><strong>Policy artifact in the Minimal Merchant Profile (#49):</strong> &sect;8.6 adds <code>policy</code> to the profile's artifact set, resolving the contradiction with the &sect;3.4 MUST. &sect;3.4 adds optional <code>auto_generated</code>, which for chains at <code>spec_version</code> 1.0.3 or later MUST be <code>true</code> on a policy artifact generated without an engine evaluation, so that auto-generated, absent and evaluated policy artifacts are distinguishable without relying on <code>policy_engine_vendor</code> or <code>policy_version</code>. Compatibility note: an rc.2 Minimal-profile chain without a policy artifact now reports <code>chain_complete: false</code> under &sect;8.6; <code>valid</code> is unaffected. Such a chain already departed from the &sect;3.4 MUST.</p>
+                  <p><strong>Optional <code>risk_score</code> (#50):</strong> &sect;3.4 <code>risk_score</code> becomes optional and nullable; for chains at <code>spec_version</code> 1.0.3 or later, a producer MUST NOT emit <code>0</code> in place of a score it did not compute. The pilot auto-generation path no longer emits <code>risk_score: 0</code>. A companion basis field is deferred to v1.0.4.</p>
+                  <p><strong>Enforcement result (#51):</strong> &sect;3.4 adds optional, descriptive-only <code>enforcement_result</code> (<code>enforced | observed | overridden | failed_open | failed_closed | not_applicable</code>) with a stated precedence, permitted pairings with <code>outcome</code>, and the statement that the value is the producer's own report, so an undetected degradation still reads <code>enforced</code>. It carries no gating semantics.</p>
+                  <p><strong>Escalation target (#53):</strong> &sect;3.4 adds optional <code>escalation_target</code> (<code>merchant | consumer</code>), absent unless <code>outcome</code> is <code>escalated</code>, Asserted, and recording routing only: <code>consumer</code> is not evidence that the buyer confirmed. For chains at <code>spec_version</code> 1.0.3 or later, <code>escalated</code> MUST equal <code>outcome == "escalated"</code>.</p>
+                  <p><strong>Rule ordering (#54):</strong> &sect;3.4 states that <code>rules_triggered</code> carries no ordering semantics and that consumers MUST NOT infer the deciding rule from array position; adds optional <code>deciding_rule</code>. Appendix B adds the <code>PolicyPayload</code> interface.</p>
+                  <p><strong>Chain-only conformance (#7):</strong> &sect;0.1 separates four conformance claims (core-chain producer, exporter, Evidence Custodian, network renderer). Core-chain conformance does not require operating the raw plane; &sect;8.2.1 obligations bind an Implementer claiming the custodian role and &sect;6.4 requirements an Implementer claiming a renderer profile; unclaimed capabilities MUST be disclosed. &sect;8.2.1 adds that the Evidence Custodian SHOULD be operationally independent of the party whose disputes it serves, with self-custody permitted and disclosed. &sect;8.6 states that the Minimal Merchant Profile does not require a raw plane.</p>
+                  <p><strong><code>did:web</code> key discovery (#36):</strong> &sect;4.3 adds informative guidance on publishing the verification key in a <code>did:web</code> DID document alongside the required well-known URL, and on carrying <code>signing_key_id</code> as a DID URL. The key-discovery methods registry, revocation-consumption profile and long-term archive verification are deferred to v1.0.4.</p>
+                  <p><strong>Completeness non-claim (#67, I67-b):</strong> &sect;5 states that a valid, sealed and complete chain is a tamper-evident record of what was submitted, not a complete account of the transaction, and MUST NOT be presented as one: AEP cannot detect an event that was never submitted, and dropping the most recent post-seal artifacts is not detectable from the chain alone.</p>
                   <p><strong>Pre-execution attestation (#27, D4-a):</strong> new optional &sect;3.9.21 <code>pre_execution_attestation</code> sub-wrapper with required <code>issuer</code>, <code>issuer_relationship</code>, external <code>anchor</code>, transaction <code>binding</code> and <code>expires_at</code>; a &sect;3.9.11 rule set (signature, anchor precedence, chain and cart binding, expiry, bounds conformance); &sect;2.8 classification; &sect;5 <code>pre_execution_attestation_checks</code>. Normative settlement gating is declined; AEP witnesses enforcement and never gates it. No tier uplift is defined.</p>
                 </td>
               </tr>

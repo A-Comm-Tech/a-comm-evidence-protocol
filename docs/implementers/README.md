@@ -1,6 +1,6 @@
 # Implementer Quickstarts
 
-Pick your role. Each quickstart tells you the **minimum conformant thing you can build**, what data you already have, and what you get for it. Section references (§) point into the [specification](../../spec/aep-v1.0.3-rc.2.html).
+Pick your role. Each quickstart tells you the **minimum conformant thing you can build**, what data you already have, and what you get for it. Section references (§) point into the [specification](../../spec/aep-v1.0.3.html).
 
 | Role | Start here | Effort profile |
 |---|---|---|

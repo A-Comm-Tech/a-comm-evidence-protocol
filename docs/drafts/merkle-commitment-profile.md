@@ -75,7 +75,8 @@ Line items keep the order in which the cart lists them (§3.5 `items`).
 today, so a disclosed record holds the same evidence a per-call chain would.
 
 `amount_atomic` is the charge, not the authorized maximum. Under `exact` it MUST equal
-`http_payment.amount_atomic`. Under `upto` and `batch-settlement`, x402 sets the charge after
+`http_payment.amount_atomic`, and a record under `exact` MUST carry that field so the rule
+can run. Under `upto` and `batch-settlement`, x402 sets the charge after
 the request, at or below the maximum the client authorized
 ([upto](https://github.com/x402-foundation/x402/blob/main/specs/schemes/upto/scheme_upto.md),
 [batch-settlement](https://github.com/x402-foundation/x402/blob/main/specs/schemes/batch-settlement/scheme_batch_settlement.md)).
@@ -92,7 +93,7 @@ A new nullable slot in §3.9.4 `protocol_metadata`:
   "tree_alg":            "'rfc9162-sha256' (required)",
   "root":                "string: 'sha256:...' (required)",
   "leaf_count":          "integer >= 1 (required)",
-  "network":             "string: CAIP-2, as in §3.9.10 (required)",
+  "network":             "string: CAIP-2, not a legacy alias (required)",
   "asset":               "string: token contract or mint, as in §3.9.10 (required)",
   "amount_total_atomic": "string: sum of amount_atomic over all leaves (required)"
 } | null
@@ -103,7 +104,11 @@ Rules:
 1. When `call_commitment` is present, `tool_invocation` and `http_payment` MUST be null.
    Each call's sub-wrappers are in its record.
 2. Every record's `http_payment.network`, normalized under the §3.9.10 alias table, MUST equal
-   `network`, and its `http_payment.asset` MUST equal `asset`.
+   `network`. The commitment's own `network` is not normalized, so it MUST be a CAIP-2
+   identifier, not a legacy name. Every record's `http_payment.asset` MUST equal
+   `asset`. On `eip155:` networks the two are compared as addresses, ignoring case, so an
+   [EIP-55](https://eips.ethereum.org/EIPS/eip-55) checksummed spelling and a lowercase
+   spelling of the same address match. On other networks they are compared as strings.
 3. `leaf_count` is the number of records. `amount_total_atomic` is the sum of their
    `amount_atomic` values.
 4. The commitment is written before the seal. The delegation artifact that carries it is
@@ -116,6 +121,19 @@ Rules:
    other layer populated, calls paid over x402 give `x402`.
 6. `call_commitment` is not a protocol envelope. Verifiers report it in `commitment_checks`
    (below), not in `protocol_envelopes_verified`.
+7. Two records in one commitment MUST NOT carry the same `tool_invocation.mcp_invocation_id`,
+   and two records under `exact` MUST NOT carry the same `http_payment.x402_payment_signature`.
+   The index in the leaf input makes a call recorded twice into two valid leaves, counted
+   twice in `amount_total_atomic`, and these identifiers are what show the repeat. Under
+   `exact` a settlement produces exactly one transfer and a consumed replay primitive fails,
+   so a repeated payload is one payment
+   ([exact](https://github.com/x402-foundation/x402/blob/main/specs/schemes/exact/scheme_exact.md)).
+   The payment payload is compared only under `exact`. Under `batch-settlement`, for
+   example, a voucher carries only the channel and a cumulative `maxClaimableAmount`, so
+   after a call charged 0 the next call can carry the same voucher
+   ([batch-settlement on EVM](https://github.com/x402-foundation/x402/blob/main/specs/schemes/batch-settlement/scheme_batch_settlement_evm.md)).
+   A verifier applies the rule to the disclosed records that carry these fields, so with
+   full disclosure it covers every such record in the commitment.
 
 A task that stops before it closes has no commitment, and its chain does not seal. That is
 the closure state deferred under D12-d. This draft does not change it.
@@ -127,15 +145,19 @@ A DisputeBundle (§6.1) carries disclosed records in a new optional member,
 hash-chained. Each entry is checked against a root in the sealed chain.
 
 ```jsonc
-"commitmentDisclosures": [
+"commitmentDisclosures": [                    // OPTIONAL; omitted when nothing is disclosed
   {
     "kind":           "'call' | 'line_item' (required)",
     "index":          "integer >= 0 (required)",
     "record":         { ... },                   // the committed record (required)
     "inclusion_path": ["string: 'sha256:...'"]   // RFC 9162 §2.1.3, leaf to root (required)
   }
-] | null
+]
 ```
+
+A bundle carries at most one disclosure per `kind` and `index`. If it carries more than one, a
+verifier treats every disclosure of that index as failed, so a failing copy cannot hide behind
+a passing one.
 
 For each disclosure, a verifier:
 
@@ -146,7 +168,8 @@ For each disclosure, a verifier:
    the result with `root`.
 4. For a call, checks call commitment rule 2, the `exact` amount rule, and that
    `completed_at` is not later than the delegation artifact's `captured_at`. Where several
-   calls are disclosed, it checks that their indexes follow the ordering rule.
+   calls are disclosed, it checks that their indexes follow the ordering rule and applies
+   call commitment rule 7 to them. Disclosures that share an identifier all fail.
 
 `tree_size` MUST be taken from the sealed `leaf_count`, never from the disclosure. An RFC 9162
 inclusion path does not fix the tree size on its own: in the worked example below, the path
@@ -189,9 +212,10 @@ A new member, echoed in the bundle's `verification` object like the other §5 me
 1. An inclusion proof shows that one record is in the committed set. It says nothing about
    the other records. A verifier, renderer or export MUST NOT present a commitment as
    verified as a whole unless `leaves_verified` equals `leaf_count`.
-2. A disclosure that fails counts in `leaves_disclosed` and not in `leaves_verified`. It does
-   not change `valid`, `hash_chain_intact`, `signatures_valid` or `chain_complete`, which
-   still describe the chain itself.
+2. A disclosure that fails counts in `leaves_disclosed` and not in `leaves_verified`. An index
+   disclosed more than once counts once in `leaves_disclosed` and not in `leaves_verified`
+   (see Partial disclosure). A failure does not change `valid`, `hash_chain_intact`,
+   `signatures_valid` or `chain_complete`, which still describe the chain itself.
 
 ## Line items (I38)
 
@@ -371,5 +395,9 @@ The proof fails for the disclosed record under another `chain_id`, at index 0 or
 `kind: "line_item"`, or with `amount_atomic` changed to `"1001"`, and with the path cut to
 one entry or `tree_size` 2. The schema rejects a `leaf_count` of 0, an amount with a leading
 zero, a root without the `sha256:` prefix, `call_commitment` next to a non-null
-`http_payment`, a `completed_at` with fractional seconds, and `amount_sum_matches` set while
-`amount_sum_checked` is false.
+`http_payment`, a `completed_at` with fractional seconds, `amount_sum_matches` set while
+`amount_sum_checked` is false, a legacy network name such as `base-sepolia` in
+`call_commitment`, an `exact` record without `http_payment.amount_atomic`, and an empty
+`commitmentDisclosures`. The address comparison of rule 2, the one-disclosure-per-index rule
+and rule 7 compare values across fields or entries, so they are verifier checks, not schema
+checks.

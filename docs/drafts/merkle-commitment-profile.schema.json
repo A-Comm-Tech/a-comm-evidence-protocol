@@ -9,7 +9,9 @@
     "chain_id": { "type": "string", "format": "uuid" },
     "protocol_metadata": { "$ref": "#/$defs/protocolMetadata" },
     "commitmentDisclosures": {
+      "description": "Optional. Omitted when nothing is disclosed.",
       "type": "array",
+      "minItems": 1,
       "items": { "$ref": "#/$defs/disclosure" }
     },
     "commitment_checks": {
@@ -62,7 +64,11 @@
         "tree_alg": { "const": "rfc9162-sha256" },
         "root": { "$ref": "#/$defs/sha256" },
         "leaf_count": { "type": "integer", "minimum": 1 },
-        "network": { "type": "string", "minLength": 1 },
+        "network": {
+          "description": "CAIP-2 chain identifier, syntax as in https://github.com/ChainAgnostic/CAIPs/blob/main/CAIPs/caip-2.md. Legacy x402 network names are not accepted here.",
+          "type": "string",
+          "pattern": "^[-a-z0-9]{3,8}:[-_a-zA-Z0-9]{1,32}$"
+        },
         "asset": { "type": "string", "minLength": 1 },
         "amount_total_atomic": { "$ref": "#/$defs/atomic" }
       }
@@ -79,9 +85,14 @@
           "type": ["object", "null"]
         },
         "http_payment": {
-          "description": "§3.9.10 object.",
+          "description": "§3.9.10 object. Under exact, amount_atomic is required, since the exact amount rule compares it with the record's amount_atomic.",
           "type": "object",
-          "required": ["scheme", "network", "asset"]
+          "required": ["scheme", "network", "asset"],
+          "if": {
+            "required": ["scheme"],
+            "properties": { "scheme": { "const": "exact" } }
+          },
+          "then": { "required": ["amount_atomic"] }
         }
       }
     },

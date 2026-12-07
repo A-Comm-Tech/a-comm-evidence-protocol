@@ -20,6 +20,57 @@ discovery → referral → intent → delegation → policy → cart → authori
 
 Each artifact is canonicalized (RFC 8785 JCS), SHA-256-linked to its predecessor, and the chain is sealed with an Ed25519 signature at authorization. The result exports as a **DisputeBundle**: a verifiable, dispute-grade evidence record that any party can independently re-verify.
 
+## Members
+
+AEP is developed in the open by its members.
+
+<table>
+  <tr>
+    <td align="center" width="25%"><a href="https://a-comm.ai"><img src="brand/members/a-comm-technologies.png" alt="A-Comm Technologies" width="160"></a><br><sub><a href="https://a-comm.ai">A-Comm Technologies</a></sub></td>
+    <td align="center" width="25%"><a href="https://actionstate.ai"><img src="brand/members/action-state-group.png" alt="Action State Group" width="160"></a><br><sub><a href="https://actionstate.ai">Action State Group</a></sub></td>
+    <td align="center" width="25%"><a href="https://aiprise.com"><img src="brand/members/aiprise.png" alt="AiPrise" width="160"></a><br><sub><a href="https://aiprise.com">AiPrise</a></sub></td>
+    <td align="center" width="25%"><a href="https://www.anchorage.com"><img src="brand/members/anchorage-digital.png" alt="Anchorage Digital" width="160"></a><br><sub><a href="https://www.anchorage.com">Anchorage Digital</a></sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="25%"><a href="https://astrasync.ai"><img src="brand/members/astrasync.png" alt="AstraSync" width="160"></a><br><sub><a href="https://astrasync.ai">AstraSync</a></sub></td>
+    <td align="center" width="25%"><a href="https://axorum.com"><img src="brand/members/axorum.png" alt="Axorum" width="160"></a><br><sub><a href="https://axorum.com">Axorum</a></sub></td>
+    <td align="center" width="25%"><a href="https://baselayer.com"><img src="brand/members/baselayer.png" alt="Baselayer" width="160"></a><br><sub><a href="https://baselayer.com">Baselayer</a></sub></td>
+    <td align="center" width="25%"><a href="https://basistheory.com"><img src="brand/members/basis-theory.png" alt="Basis Theory" width="160"></a><br><sub><a href="https://basistheory.com">Basis Theory</a></sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="25%"><a href="https://beltic.com"><img src="brand/members/beltic.png" alt="Beltic" width="160"></a><br><sub><a href="https://beltic.com">Beltic</a></sub></td>
+    <td align="center" width="25%"><a href="https://cartai.ai"><img src="brand/members/cartai.png" alt="CartAI" width="160"></a><br><sub><a href="https://cartai.ai">CartAI</a></sub></td>
+    <td align="center" width="25%"><a href="https://cartographintelligence.com"><img src="brand/members/cartograph.png" alt="Cartograph" width="160"></a><br><sub><a href="https://cartographintelligence.com">Cartograph</a></sub></td>
+    <td align="center" width="25%"><a href="https://www.chargeflow.io"><img src="brand/members/chargeflow.png" alt="Chargeflow" width="160"></a><br><sub><a href="https://www.chargeflow.io">Chargeflow</a></sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="25%"><a href="https://www.crossmint.com"><img src="brand/members/crossmint.png" alt="Crossmint" width="160"></a><br><sub><a href="https://www.crossmint.com">Crossmint</a></sub></td>
+    <td align="center" width="25%"><a href="https://www.firstcitizens.com/innovation"><img src="brand/members/first-citizens-innovation-banking.png" alt="First Citizens Innovation Banking" width="160"></a><br><sub><a href="https://www.firstcitizens.com/innovation">First Citizens Innovation Banking</a></sub></td>
+    <td align="center" width="25%"><a href="https://www.forter.com"><img src="brand/members/forter.png" alt="Forter" width="160"></a><br><sub><a href="https://www.forter.com">Forter</a></sub></td>
+    <td align="center" width="25%"><a href="https://www.globalpayments.com"><img src="brand/members/global-payments.png" alt="Global Payments" width="160"></a><br><sub><a href="https://www.globalpayments.com">Global Payments</a></sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="25%"><a href="https://gotab.com"><img src="brand/members/gotab.png" alt="GoTab" width="160"></a><br><sub><a href="https://gotab.com">GoTab</a></sub></td>
+    <td align="center" width="25%"><a href="https://kyance.com"><img src="brand/members/kyance.png" alt="Kyance" width="160"></a><br><sub><a href="https://kyance.com">Kyance</a></sub></td>
+    <td align="center" width="25%"><a href="https://loginid.io"><img src="brand/members/loginid.png" alt="LoginID" width="160"></a><br><sub><a href="https://loginid.io">LoginID</a></sub></td>
+    <td align="center" width="25%"><a href="https://nevermined.ai"><img src="brand/members/nevermined.png" alt="Nevermined" width="160"></a><br><sub><a href="https://nevermined.ai">Nevermined</a></sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="25%"><a href="https://peoplescourt.ai"><img src="brand/members/peoples-court.png" alt="People's Court" width="160"></a><br><sub><a href="https://peoplescourt.ai">People's Court</a></sub></td>
+    <td align="center" width="25%"><a href="https://rimark.io"><img src="brand/members/rimark.png" alt="Rimark" width="160"></a><br><sub><a href="https://rimark.io">Rimark</a></sub></td>
+    <td align="center" width="25%"><a href="https://sablepay.io"><img src="brand/members/sablepay.png" alt="SablePay" width="160"></a><br><sub><a href="https://sablepay.io">SablePay</a></sub></td>
+    <td align="center" width="25%"><a href="https://www.skyfire.xyz"><img src="brand/members/skyfire.png" alt="Skyfire" width="160"></a><br><sub><a href="https://www.skyfire.xyz">Skyfire</a></sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="25%"><a href="https://www.trulioo.com"><img src="brand/members/trulioo.png" alt="Trulioo" width="160"></a><br><sub><a href="https://www.trulioo.com">Trulioo</a></sub></td>
+    <td align="center" width="25%"><a href="https://wink.cloud"><img src="brand/members/wink.png" alt="Wink" width="160"></a><br><sub><a href="https://wink.cloud">Wink</a></sub></td>
+    <td width="25%"></td>
+    <td width="25%"></td>
+  </tr>
+</table>
+
+<sub>Logos are trademarks of their owners. Listing shows membership, not endorsement.</sub>
+
 ## AEP is a witness, not a competitor
 
 Agentic commerce already has protocols for identity, mandates, checkout, and settlement. AEP **wraps** them rather than replacing them. The `delegation` artifact carries sub-wrappers that preserve — verbatim or by digest — the signatures, mandates, tokens, and receipts of the protocols a transaction actually used, together with the key-discovery path that verified each one:

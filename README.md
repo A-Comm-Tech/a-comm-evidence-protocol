@@ -1,5 +1,7 @@
 # A-Comm Evidence Protocol (AEP)
 
+Members: see [MEMBERS.md](MEMBERS.md).
+
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 [![Spec: v1.0.3](https://img.shields.io/badge/spec-v1.0.3-green.svg)](spec/aep-v1.0.3.html)
 [![Comment round](https://img.shields.io/badge/comment_round-Jul_13_to_Aug_14_2026-brightgreen.svg)](COMMENT-ROUND.md)

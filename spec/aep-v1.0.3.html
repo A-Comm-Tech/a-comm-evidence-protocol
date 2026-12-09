@@ -1345,6 +1345,43 @@
           <p><strong>Multi-protocol chains.</strong> A single transaction MAY (and often does) carry multiple protocols simultaneously. The strongest evidence configurations combine wrappers from multiple layers: TAP (identity-transport) + AP2 (commerce-delegation) + x402 (settlement) is the S-tier-eligible composition. Implementations SHOULD capture every protocol envelope observed during the transaction.</p>
 
           <p><strong>Fallback behavior.</strong> Transactions that occur without any standard agentic protocol in play (for example, a consumer completing a traditional web checkout with no agent involvement) MUST set <code>protocol</code> to <code>GENERIC</code> and MUST omit the delegation artifact entirely. In this case, the chain proceeds directly from <code>intent</code> to <code>policy</code>.</p>
+        
+          <h4 id="s2-6-agent-pay">Mastercard Agent Pay (informative)</h4>
+          <div class="callout callout-note">
+            <div class="callout-icon">&#9432;</div>
+            <div class="callout-body">
+              <strong>Informative</strong>
+              This subsection adds no fields, values or conformance requirements. It records how AEP captures evidence from a Mastercard Agent Pay transaction using the artifacts and wrappers already defined in this specification.
+            </div>
+          </div>
+          <p>Mastercard Agent Pay is Mastercard&rsquo;s program for payments that an AI agent initiates on a consumer&rsquo;s behalf. It is a program, not a single wire protocol, so it has no value of its own in the <code>protocol</code> enum (&sect;3.9.5). As Mastercard has publicly described it, the program includes the elements below, and AEP records each of them today:</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Agent Pay element</th><th>Where AEP records it</th><th>Layer</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Agentic tokens.</strong> Tokenized Mastercard credentials provisioned for agent-initiated transactions and presented through standard card payment fields.</td>
+                  <td>&sect;3.6 Authorization records the PSP&rsquo;s token for the payment made with the agentic token (<code>payment_method_token</code>, never the PAN), with <code>card_brand</code> = <code>'mastercard'</code>, <code>network_transaction_id</code>, and the authentication results (<code>three_ds_result</code>, <code>aav_present</code>, <code>sca_status</code>). The agentic token itself is not recorded.</td>
+                  <td>authorization</td>
+                </tr>
+                <tr>
+                  <td><strong>Agent identification at the merchant.</strong> The agent signs its HTTP requests with Web Bot Auth (RFC 9421 HTTP Message Signatures) under Mastercard&rsquo;s acceptance framework.</td>
+                  <td>&sect;3.9.18 <code>web_bot_auth</code>, <code>protocol</code> value <code>WEB_BOT_AUTH</code>. <code>wba_tag</code> carries the tag value that Mastercard&rsquo;s framework registers, as &sect;3.9.18 already requires for every acceptance framework.</td>
+                  <td>identity-transport</td>
+                </tr>
+                <tr>
+                  <td><strong>Consumer intent.</strong> Mastercard Verifiable Intent: a layered SD-JWT credential chain from the credential provider to the user to the agent.</td>
+                  <td>&sect;3.9.15 <code>mastercard_verifiable_intent</code>, <code>protocol</code> value <code>MASTERCARD_VI</code> (PROVISIONAL).</td>
+                  <td>commerce-delegation</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p><strong>Recording an Agent Pay transaction.</strong> Following <em>Multi-protocol chains</em> above, populate every wrapper observed: <code>web_bot_auth</code> when the agent&rsquo;s request signature was captured, <code>mastercard_verifiable_intent</code> when a Verifiable Intent credential chain was presented, and the &sect;3.6 authorization fields for the tokenized credential. Set <code>protocol</code> as described in <em>Layer-Aware Composition</em> above.</p>
+          <p><strong>Not covered in v1.0.3.</strong> No v1.0.3 field binds an agentic token to the agent identity recorded in <code>web_bot_auth</code> or to the agent key in the Verifiable Intent chain, and AEP does not validate network token cryptograms (for example, the DSRP cryptogram in the Agent Pay payment payload). Mastercard&rsquo;s documentation also describes an Agent User Identity object and a Payment Data object that v1.0.3 does not record. A normative binding, and any recording of those objects, is carried to v1.0.4.</p>
+          <p class="note-sm">This subsection describes Mastercard&rsquo;s program as publicly documented when v1.0.3 was published. Implementers should rely on Mastercard&rsquo;s own documentation for current details. Naming a program implies no endorsement, and AEP assigns no outcome or liability to any Agent Pay element.</p>
         </section>
 
         <section id="s2-7">
@@ -4223,6 +4260,7 @@ Completed: 2026-06-21T14:08:19Z
                   <p><strong>Type:</strong> final release of v1.0.3, superseding v1.0.3-rc.2 (MINOR; additive). v1.0.2 chains remain verifiable under v1.0.2 rules. The new requirements on the &sect;2.7 chain-level fields in hashed <code>metadata</code> and on payload-level <code>captured_at</code> and <code>idempotency_key</code> on delegation apply only to chains at <code>spec_version</code> 1.0.3 or later, so rc.2 chains stay valid. Two changes are not gated and can change the <code>chain_complete</code> result for an earlier chain, with <code>valid</code> unaffected: the &sect;5 layer rule (#98) and the policy artifact in the Minimal Merchant Profile (#49). Freeze rule: v1.0.3 carries the retail baseline and non-breaking polish; submissions filed after November 2, 2026 are carried to v1.0.4. Each change is itemized, with its ref, in the next row.</p>
                   <p><strong>Errata and conformance vectors (PR #130):</strong> empty GENERIC delegation and expected counts, with an empty GENERIC delegation reported as a warning (#96); cross-artifact field names and where each field lives, with the chain-level fields in hashed <code>metadata</code> (I3) and payload-level <code>captured_at</code> and <code>idempotency_key</code> on delegation, both required at <code>spec_version</code> 1.0.3 or later (#97); layer rule for <code>chain_complete</code>, a behavioral change (#98), and optional discovery (#103); verifier-result clarifications and unpadded <code>base64url</code> (#99); fulfillment address-match limit wording (#100); RFC 8785 key ordering by UTF-16 code unit (I17, #17). <code>vectors/v1.0.3</code> ships (a), (b) and (h): (a) is unchanged from rc.2, (b) is regenerated once for 1.0.3, and (h) adds a non-BMP case; the remaining classes follow in v1.0.4 (&sect;6.3).</p>
                   <p><strong>Retail policy and conformance polish (PR #131):</strong> &sect;3.4 policy artifact: <code>auto_generated</code> marker and Minimal Merchant Profile policy (I49), optional nullable <code>risk_score</code> (I50), descriptive-only <code>enforcement_result</code> (I51), <code>escalation_target</code> (I53), no ordering semantics for <code>rules_triggered</code> and optional <code>deciding_rule</code> (I54). Conformance Claims in &sect;0.1 (I7); informative did:web key discovery guidance in &sect;4.3 (I36); completeness non-claim in &sect;5, referenced from the Abstract and the &sect;2.3 table (I67-b).</p>
+                  <p><strong>Mastercard Agent Pay (informative):</strong> &sect;2.6 adds an informative subsection that maps Mastercard Agent Pay (agentic tokens, agent identification with Web Bot Auth, and Verifiable Intent) to &sect;3.6, &sect;3.9.18 and &sect;3.9.15. No new fields, values or conformance requirements. A normative binding of an agentic token to the agent identity is carried to v1.0.4.</p>
                   <p><strong>Disposition log close-out (PR #129):</strong> <a href="https://github.com/A-Comm-Tech/a-comm-evidence-protocol/blob/main/COMMENT-ROUND.md">COMMENT-ROUND.md</a> records dispositions for I64, I65, D66, I67-a to I67-d, I68, I69, I70-a to I70-d, I71, I72, D73, I77 and I79, and retargets the remaining deferred refs to v1.0.4. That PR changes no specification text.</p>
                   <p><strong>Earlier v1.0.3-final edits:</strong> #15, #21, #23, #24, #25, #27, #42, #46, #47, #56, #58, #59, #60, #68, #69 and #70 item a, itemized in the next row.</p>
                   <p><strong>Known open items carried to v1.0.4:</strong> the dispositions deferred in COMMENT-ROUND.md, including the expected-artifact-count and per-artifact disclosure manifest rework, service and delivery fulfillment evidence, the policy snapshot, the dispute record artifact, the verified-identity enrollment object, the evidence-environment marker, the key-discovery registry and revocation profile, test vector classes (c) to (g) and (i) to (m), and every submission filed after November 2, 2026. Items targeted at v1.1.0, including the B2B profile, are unchanged.</p>

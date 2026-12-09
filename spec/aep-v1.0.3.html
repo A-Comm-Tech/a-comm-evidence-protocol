@@ -1354,7 +1354,7 @@
               This subsection adds no fields, values or conformance requirements. It records how AEP captures evidence from a Mastercard Agent Pay transaction using the artifacts and wrappers already defined in this specification.
             </div>
           </div>
-          <p>Mastercard Agent Pay is Mastercard&rsquo;s program for payments that an AI agent initiates on a consumer&rsquo;s behalf. It is a program, not a single wire protocol, so it has no value of its own in the <code>protocol</code> enum (&sect;3.9.5). As Mastercard has publicly described it, the program combines three elements, and AEP records each of them today:</p>
+          <p>Mastercard Agent Pay is Mastercard&rsquo;s program for payments that an AI agent initiates on a consumer&rsquo;s behalf. It is a program, not a single wire protocol, so it has no value of its own in the <code>protocol</code> enum (&sect;3.9.5). As Mastercard has publicly described it, the program includes the elements below, and AEP records each of them today:</p>
           <div class="table-wrap">
             <table>
               <thead>
@@ -1362,8 +1362,8 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>Agentic tokens.</strong> Tokenized Mastercard credentials issued for use by a specific agent and presented through standard card payment fields.</td>
-                  <td>&sect;3.6 Authorization: <code>payment_method_token</code> (never the PAN), <code>card_brand</code> = <code>'mastercard'</code>, <code>network_transaction_id</code>, and the authentication results (<code>three_ds_result</code>, <code>aav_present</code>, <code>sca_status</code>).</td>
+                  <td><strong>Agentic tokens.</strong> Tokenized Mastercard credentials provisioned for agent-initiated transactions and presented through standard card payment fields.</td>
+                  <td>&sect;3.6 Authorization records the PSP&rsquo;s token for the payment made with the agentic token (<code>payment_method_token</code>, never the PAN), with <code>card_brand</code> = <code>'mastercard'</code>, <code>network_transaction_id</code>, and the authentication results (<code>three_ds_result</code>, <code>aav_present</code>, <code>sca_status</code>). The agentic token itself is not recorded.</td>
                   <td>authorization</td>
                 </tr>
                 <tr>
@@ -1380,7 +1380,7 @@
             </table>
           </div>
           <p><strong>Recording an Agent Pay transaction.</strong> Following <em>Multi-protocol chains</em> above, populate every wrapper observed: <code>web_bot_auth</code> when the agent&rsquo;s request signature was captured, <code>mastercard_verifiable_intent</code> when a Verifiable Intent credential chain was presented, and the &sect;3.6 authorization fields for the tokenized credential. Set <code>protocol</code> as described in <em>Layer-Aware Composition</em> above.</p>
-          <p><strong>Not covered in v1.0.3.</strong> No v1.0.3 field binds an agentic token to the agent identity recorded in <code>web_bot_auth</code> or to the agent key in the Verifiable Intent chain, and AEP does not validate network token cryptograms. A normative binding is carried to v1.0.4.</p>
+          <p><strong>Not covered in v1.0.3.</strong> No v1.0.3 field binds an agentic token to the agent identity recorded in <code>web_bot_auth</code> or to the agent key in the Verifiable Intent chain, and AEP does not validate network token cryptograms (for example, the DSRP cryptogram in the Agent Pay payment payload). Mastercard&rsquo;s documentation also describes an Agent User Identity object and a Payment Data object that v1.0.3 does not record. A normative binding, and any recording of those objects, is carried to v1.0.4.</p>
           <p class="note-sm">This subsection describes Mastercard&rsquo;s program as publicly documented when v1.0.3 was published. Implementers should rely on Mastercard&rsquo;s own documentation for current details. Naming a program implies no endorsement, and AEP assigns no outcome or liability to any Agent Pay element.</p>
         </section>
 

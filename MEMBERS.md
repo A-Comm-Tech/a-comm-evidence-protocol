@@ -1,8 +1,8 @@
 # Members
 
-The A-Comm Evidence Protocol (AEP) Consortium has 25 members.
+The A-Comm Evidence Protocol (AEP) Consortium has 26 members.
 
-![AEP Consortium Members (25)](aep-members-logo-board.png)
+![AEP Consortium Members (26)](aep-members-logo-board.png)
 
 - [A-Comm Technologies](https://a-comm.ai)
 - [Action State Group](https://actionstate.ai)
@@ -19,6 +19,7 @@ The A-Comm Evidence Protocol (AEP) Consortium has 25 members.
 - [First Citizens Innovation Banking](https://www.firstcitizens.com/innovation)
 - [Forter](https://www.forter.com)
 - [Global Payments](https://www.globalpayments.com)
+- [interkind](https://interkind.ai)
 - [Kyance](https://kyance.com)
 - [LoginID](https://loginid.io)
 - [Nevermined](https://nevermined.ai)

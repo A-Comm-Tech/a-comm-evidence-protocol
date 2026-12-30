@@ -1,8 +1,8 @@
 # Members
 
-The A-Comm Evidence Protocol (AEP) Consortium has 26 members.
+The A-Comm Evidence Protocol (AEP) Consortium has 27 members.
 
-![AEP Consortium Members (26)](aep-members-logo-board.png)
+![AEP Consortium Members (27)](aep-members-logo-board.png)
 
 - [A-Comm Technologies](https://a-comm.ai)
 - [Action State Group](https://actionstate.ai)
@@ -27,6 +27,7 @@ The A-Comm Evidence Protocol (AEP) Consortium has 26 members.
 - [Rimark](https://rimark.io)
 - [SablePay](https://sablepay.io)
 - [Sardine](https://www.sardine.ai)
+- [Sharp Labs](https://sharp-labs.com)
 - [Skyfire](https://www.skyfire.xyz)
 - [Trulioo](https://www.trulioo.com)
 - [Wink](https://wink.cloud)
